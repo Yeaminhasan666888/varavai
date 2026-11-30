@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="bn" data-lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B6B4F" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1714" media="(prefers-color-scheme: dark)">
+<meta name="description" content="ভাড়া ভাই: সাভার ও ডিআইইউ এলাকায় রিকশা, সিএনজি, বাইক ও গাড়ির ন্যায্য ভাড়া ওঠার আগেই জানুন। বেশি ভাড়া বা খারাপ ব্যবহারের রিপোর্ট করুন।">
+<title>ভাড়া ভাই | VaraBhai</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>
+(function(){var l=null;try{l=localStorage.getItem("varabondhu-lang");}catch(e){}
+if(l!=="en")l="bn";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l;})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0B6B4F;--green-d:#08513C;--green-l:#E3F1EB;
+  --red:#D7322B;--red-l:#FCE9E7;
+  --gold:#F2A900;--gold-l:#FFF4D6;
+  --ink:#16211C;--ink-2:#4A5751;--ink-3:#6F7C76;
+  --paper:#FFFFFF;--mist:#F1F5F3;--line:#DCE4E0;
+  --plate:#FFFFFF;--on-green:#fff;
+  --trim:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--gold) 10px 20px,var(--green) 20px 30px,var(--paper) 30px 34px);
+  --r-lg:22px;
+  --bn:"Hind Siliguri","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif;
+  --en:"Bricolage Grotesque","Hind Siliguri",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --green:#2FB283;--green-d:#5CCB9F;--green-l:#12302A;
+  --red:#F0554D;--red-l:#3A1716;--gold:#F5B82E;--gold-l:#3A2E0E;
+  --ink:#ECF2EF;--ink-2:#B5C1BC;--ink-3:#8D9A94;
+  --paper:#0F1714;--mist:#16211D;--line:#26342E;--plate:#F7F9F8;--on-green:#05261C;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--bn);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[data-lang="bn"] .en,html[data-lang="en"] .bn{display:none!important}
+h1,h2,h3{line-height:1.15;font-weight:700;text-wrap:balance}
+html[data-lang="en"] h1,html[data-lang="en"] h2{font-family:var(--en);letter-spacing:-.02em}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+[hidden]{display:none!important}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
+.mark{width:38px;height:38px;border-radius:11px;background:var(--green);display:grid;place-items:center;position:relative;overflow:hidden}
+.mark:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--trim)}
+.mark b{color:#fff;font-size:21px;font-weight:700;margin-top:-5px}
+.word{font-weight:700;font-size:23px}
+.nav{display:flex;gap:4px;margin-left:12px}
+.nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2);padding:8px 12px;border-radius:999px}
+.nav a:hover{background:var(--mist);color:var(--ink)}
+.tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;padding:2px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink-3);min-height:36px}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;min-height:46px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55;cursor:wait}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--green)}
+.btn-green{background:var(--green);color:var(--on-green)}
+.btn-green:hover{background:var(--green-d)}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{padding:8px 14px;font-size:14px;border-radius:10px;min-height:40px}
+
+/* hero */
+.hero{padding:52px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:56px;align-items:start}
+.hero h1{font-size:clamp(40px,5.6vw,66px);margin-top:6px}
+html[data-lang="en"] .hero h1{font-weight:800}
+.lede{font-size:19px;color:var(--ink-2);max-width:30em;margin:20px 0 28px}
+.where{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--green);background:var(--green-l);padding:6px 14px 6px 10px;border-radius:999px}
+.where svg{width:16px;height:16px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px dashed var(--line)}
+.facts div{font-size:14px;color:var(--ink-3);line-height:1.35}
+.facts b{display:block;font-size:26px;color:var(--ink)}
+
+/* rickshaw-trim fare card */
+.trim{background:var(--trim);padding:7px;border-radius:calc(var(--r-lg) + 7px);box-shadow:0 30px 60px -30px rgba(11,107,79,.45)}
+.fc{background:var(--paper);border-radius:var(--r-lg);padding:24px}
+.fc h2{font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fc h2 small{font-size:13px;font-weight:500;color:var(--ink-3);font-family:var(--bn);text-align:right}
+.route{margin:18px 0 6px;position:relative;border:1.5px solid var(--line);border-radius:14px}
+.route .row{display:flex;align-items:center;gap:12px;padding:6px 56px 6px 14px;position:relative}
+.route .row+.row{border-top:1.5px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px;border:3px solid var(--green)}
+.row.to .dot{border-radius:3px;border-color:var(--red)}
+.route label{font-size:12px;color:var(--ink-3);display:block;line-height:1;margin-top:6px}
+.pick{width:100%;border:0;background:transparent;font-weight:600;font-size:17px;padding:2px 0 6px;outline:none}
+.pick::placeholder{color:var(--ink-3);font-weight:500}
+.sugg{position:absolute;left:8px;right:8px;top:100%;z-index:20;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);max-height:260px;overflow:auto;padding:4px}
+.sugg button{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:16px;min-height:44px;align-items:center}
+.sugg button small{color:var(--ink-3);font-size:13px}
+.sugg button:hover,.sugg button.hi{background:var(--mist)}
+.sugg .none{padding:10px 12px;color:var(--ink-3);font-size:14px}
+.swap{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center;z-index:2}
+.swap svg{width:18px;height:18px}
+.lbl{font-size:14px;font-weight:600;color:var(--ink-2);margin:16px 0 8px}
+.vpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px}
+.vp{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink-2);min-height:64px}
+.vp svg{width:26px;height:26px}
+.vp[aria-pressed="true"]{border-color:var(--green);background:var(--green-l);color:var(--green)}
+.opts{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 16px;flex-wrap:wrap}
+.people{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
+.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px}
+.step button{width:40px;height:40px;border:0;background:none;cursor:pointer;font-size:18px;font-weight:700}
+.step output{min-width:22px;text-align:center;font-weight:700}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--green);flex:0 0 20px}
+.go{width:100%}
+.status{font-size:14px;color:var(--red);margin-top:8px}
+.status:empty{display:none}
+
+/* number plate result */
+.result{margin-top:18px}
+.result.show{animation:plateIn .35s ease}
+@keyframes plateIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.plate{background:var(--plate);color:#111;border:3px solid #111;border-radius:12px;padding:10px 16px 12px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px #111}
+.plate .pl-top{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;border-bottom:1.5px solid #111;padding-bottom:4px;color:#333}
+.plate .amt{font-size:48px;font-weight:700;line-height:1;white-space:nowrap}
+.plate .lab{font-size:13px;color:#444}
+.plate .pp{font-size:14px;text-align:right;color:#333;line-height:1.3}
+.plate .pp b{display:block;font-size:20px;color:#111;white-space:nowrap}
+.tag-fixed{display:inline-block;background:#111;color:#fff;border-radius:6px;font-size:12px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.trip-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--ink-2);margin:12px 2px}
+.trip-meta b{color:var(--ink)}
+.crowd{background:var(--gold-l);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.crowd:empty{display:none}
+details.bd{border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
+details.bd summary{cursor:pointer;padding:11px 0;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;min-height:44px;align-items:center}
+details.bd summary::-webkit-details-marker{display:none}
+details.bd summary:after{content:"+";font-weight:700;color:var(--ink-3)}
+details.bd[open] summary:after{content:"–"}
+.bdr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+.bdr small{display:block;color:var(--ink-3);font-size:13px}
+.bdr b{white-space:nowrap}
+.bdr.zero{color:var(--ink-3)}
+.paid{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
+.paid input{width:110px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper);font-size:16px;min-height:40px}
+.paid .ok{color:var(--green);font-weight:600}
+.res-acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.res-acts .btn{flex:1 1 130px}
+.note{font-size:13px;color:var(--ink-3);margin-top:10px;line-height:1.5}
+
+/* sections */
+section.s{padding:84px 0}
+section.alt{background:var(--mist)}
+.sh{max-width:640px;margin-bottom:36px}
+.sh h2{font-size:clamp(30px,3.6vw,42px)}
+.sh p{color:var(--ink-2);margin-top:10px;font-size:18px}
+.fixed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.fx{background:var(--plate);color:#111;border:2.5px solid #111;border-radius:12px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:transform .12s}
+.fx:hover{transform:translateY(-3px)}
+.fx span{font-size:13px;color:#555;border-bottom:1.5px solid #111;padding-bottom:4px;margin-bottom:4px}
+.fx b{font-size:20px}
+.fx strong{font-size:34px;line-height:1.1}
+.fx em{font-style:normal;font-size:13px;color:#555}
+.muted{color:var(--ink-3);font-size:15px}
+.veh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
+.vh{padding:22px 18px;border-right:1px solid var(--line)}
+.vh:first-child{padding-left:0}
+.vh:last-child{border-right:0}
+.vh svg{width:40px;height:40px;color:var(--green)}
+.vh h3{font-size:22px;margin:10px 0 2px}
+.vh .rate{font-size:15px;color:var(--ink-2)}
+.vh .rate b{color:var(--ink);font-size:18px;white-space:nowrap}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px}
+.rules h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.rules h3 i{font-style:normal;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--gold-l);color:var(--ink)}
+.rules p{font-size:15px;color:var(--ink-2);margin-top:6px}
+.safe{display:grid;grid-template-columns:1fr 1fr 340px;gap:36px;align-items:start}
+.safe h3{font-size:20px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.safe ul{list-style:none;display:grid;gap:14px}
+.safe li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;color:var(--ink-2)}
+.safe li svg{width:24px;height:24px;color:var(--green);margin-top:2px}
+.safe li b{color:var(--ink);display:block;font-size:16px}
+.call-panel{background:var(--red);color:#fff;border-radius:var(--r-lg);padding:26px}
+.call-panel h3{border-color:rgba(255,255,255,.4);font-size:24px}
+.call-panel p{font-size:15px;opacity:.92;margin-bottom:18px}
+.call-panel .btn{background:#fff;color:#B3261E;width:100%;font-size:20px}
+.call-panel .num{display:block;text-align:center;margin-top:10px;font-size:14px;opacity:.9}
+
+/* report */
+.rep{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:start}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f label,.f .lab2{font-size:14px;font-weight:600;color:var(--ink-2)}
+.f input,.f select,.f textarea{border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--paper);font-size:16px;outline:none;width:100%;min-height:46px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--green)}
+.f textarea{resize:vertical}
+.opt{font-weight:400;color:var(--ink-3)}
+.kinds{display:flex;gap:8px;flex-wrap:wrap}
+.kinds button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
+.kinds button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.photo-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.prev{position:relative}
+.prev img{width:72px;height:72px;border-radius:10px;object-fit:cover;display:block}
+.prev button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+.hint{font-size:13px;color:var(--ink-3)}
+.msg{grid-column:1/-1;font-size:15px;font-weight:600;padding:12px 14px;border-radius:10px}
+.msg:empty{display:none}
+.msg.ok{background:var(--green-l);color:var(--green)}
+.msg.err{background:var(--red-l);color:var(--red)}
+.receipt{grid-column:1/-1;border:2px dashed var(--green);border-radius:12px;padding:14px;font-size:15px}
+.receipt code{font-size:15px;font-weight:700;background:var(--mist);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.mine h3{font-size:20px;margin-bottom:12px}
+.mine .item{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px}
+.mine .item b{font-size:15px}
+.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--mist);color:var(--ink-2)}
+.pill.verified{background:var(--green-l);color:var(--green)}
+.pill.rejected{background:var(--red-l);color:var(--red)}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--ink-3);font-size:15px}
+.mine .look{display:flex;gap:8px;margin-top:16px}
+.mine .look input{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);font-size:15px;min-height:44px}
+
+/* faq */
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:600;font-size:18px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"";position:absolute;right:6px;top:26px;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(-135deg);top:30px}
+.faq p{padding:0 0 18px;color:var(--ink-2);font-size:16px}
+
+.closing{background:var(--green);color:#fff;padding:72px 0;position:relative}
+.closing:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--trim)}
+.closing .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.closing h2{font-size:clamp(30px,4vw,48px);max-width:16em}
+.closing .btn{background:#fff;color:#08513C}
+@media (prefers-color-scheme:dark){.closing{background:#0A3D2E}}
+footer{background:var(--ink);color:var(--paper);padding:48px 0 110px}
+@media (prefers-color-scheme:dark){footer{background:#070C0A;color:var(--ink)}}
+footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+footer h4{font-size:15px;margin-bottom:10px;opacity:.6;font-weight:600}
+footer a{display:block;text-decoration:none;font-size:15px;padding:4px 0;opacity:.9}
+footer a:hover{opacity:1;text-decoration:underline}
+footer p.small{font-size:14px;opacity:.7;margin-top:12px;max-width:26em}
+.tabbar{display:none}
+.lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}.lb img{max-width:100%;max-height:90vh;border-radius:12px}
+
+@media (max-width:1020px){
+  .nav{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .trim{max-width:560px}
+  .safe{grid-template-columns:1fr 1fr}.call-panel{grid-column:1/-1}
+  .veh{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vh:nth-child(2){border-right:0}.vh:nth-child(3){padding-left:0}.vh:nth-child(n+3){border-top:1px solid var(--line)}
+  .rep{grid-template-columns:1fr}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .facts{display:none}
+  .wrap{padding:0 16px}
+  .top .wrap{height:60px;gap:10px}
+  .hero{padding:24px 0 48px}
+  .lede{font-size:17px}
+  .fc{padding:18px}
+  .plate .amt{font-size:40px}
+  section.s{padding:56px 0}
+  .rules,.safe,.form{grid-template-columns:1fr}
+  .vh,.vh:first-child,.vh:nth-child(3){padding:18px 12px 18px 0}
+  .vh:nth-child(even){padding-left:14px}
+  footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--paper);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;text-decoration:none;color:var(--ink-2);padding:4px 0;min-height:44px}
+  .tabbar svg{width:22px;height:22px}
+  .tabbar .call{color:var(--red)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M5.5 16.5l4-6h5l4 6M9.5 10.5L8 7.5H5.5M14.5 10.5l-1.2-3.5H16"/></symbol>
+  <symbol id="i-cng" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V9.5C3 7 5 5.5 8 5.5h6c2.5 0 4 1 5 3l2 3.5V16z"/><path d="M8 5.5V12h13M3 12h5"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+  <symbol id="i-rickshaw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M4 9.5c0-3.5 2.5-5 5-5s4 1.5 4 5"/><path d="M4 9.5h9v4H6.5M13 13.5l5.5 3.5M16.5 9.5l2 7.5M15.5 9.5h2.5"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5v-3.5l2-5h13l2 5v3.5z"/><path d="M3.5 13h17"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0113 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#fare"><span class="mark"><b>৳</b></span><span class="word"><span class="bn">ভাড়া ভাই</span><span class="en">VaraBhai</span></span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#fare"><span class="bn">ভাড়া হিসাব</span><span class="en">Fare check</span></a>
+      <a href="#fixed"><span class="bn">নির্ধারিত ভাড়া</span><span class="en">Fixed fares</span></a>
+      <a href="#vehicles"><span class="bn">যানবাহন</span><span class="en">Vehicles</span></a>
+      <a href="#safety"><span class="bn">নিরাপত্তা</span><span class="en">Safety</span></a>
+      <a href="#report"><span class="bn">রিপোর্ট</span><span class="en">Report</span></a>
+    </nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Language"><button type="button" id="lBn">বাং</button><button type="button" id="lEn">EN</button></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="fare">
+  <div class="wrap">
+    <div>
+      <span class="where"><svg><use href="#i-pin"/></svg><span class="bn">সাভার, আশুলিয়া ও ডিআইইউ এলাকা</span><span class="en">Savar, Ashulia and the DIU area</span></span>
+      <h1><span class="bn">ওঠার আগেই জেনে নিন ন্যায্য ভাড়া।</span><span class="en">Know the fair fare before you get in.</span></h1>
+      <p class="lede"><span class="bn">কোথা থেকে কোথায় যাবেন লিখুন। রিকশা, সিএনজি, বাইক বা গাড়িতে কত লাগা উচিত দেখুন। কেউ বেশি চাইলে বা খারাপ ব্যবহার করলে ছবিসহ রিপোর্ট করুন।</span><span class="en">Type where you're going and see what a rickshaw, CNG, bike or car should cost. If someone overcharges or mistreats you, report it with a photo.</span></p>
+      <div class="hero-ctas">
+        <a class="btn btn-ink" href="#report"><span class="bn">রিপোর্ট করুন</span><span class="en">Make a report</span></a>
+        <a class="btn btn-ghost" href="#fixed"><span class="bn">নির্ধারিত ভাড়ার তালিকা</span><span class="en">Fixed fare list</span></a>
+      </div>
+      <div class="facts">
+        <div><b id="fPlaces">–</b><span class="bn">টি জায়গা</span><span class="en">places</span></div>
+        <div><b id="fVeh">–</b><span class="bn">ধরনের যানবাহন</span><span class="en">vehicle types</span></div>
+        <div><b id="fFixed">–</b><span class="bn">টি নির্ধারিত রুট</span><span class="en">fixed-fare routes</span></div>
+      </div>
+    </div>
+
+    <div class="trim">
+      <div class="fc">
+        <h2><span><span class="bn">ভাড়া দেখুন</span><span class="en">Check a fare</span></span><small id="clock"></small></h2>
+        <div class="route">
+          <div class="row from"><span class="dot"></span><div style="flex:1"><label for="fromIn"><span class="bn">কোথা থেকে</span><span class="en">From</span></label><input class="pick" id="fromIn" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fromList"><div class="sugg" id="fromList" role="listbox" hidden></div></div></div>
+          <div class="row to"><span class="dot"></span><div style="flex:1"><label for="toIn"><span class="bn">কোথায়</span><span class="en">To</span></label><input class="pick" id="toIn" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toList"><div class="sugg" id="toList" role="listbox" hidden></div></div></div>
+          <button class="swap" type="button" id="swapBtn" aria-label="Swap from and to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 4L3.5 7.5M7 4l3.5 3.5M17 20V4M17 20l-3.5-3.5M17 20l3.5-3.5"/></svg></button>
+        </div>
+        <div class="lbl"><span class="bn">যানবাহন</span><span class="en">Vehicle</span></div>
+        <div class="vpick" id="vpick"></div>
+        <div class="opts">
+          <div class="people"><span class="bn">কতজন</span><span class="en">People</span>
+            <div class="step"><button type="button" id="pMinus" aria-label="Fewer people">−</button><output id="pplOut">১</output><button type="button" id="pPlus" aria-label="More people">+</button></div>
+          </div>
+          <label class="chk"><input type="checkbox" id="lug"><span class="bn">ভারী মালপত্র (+৳২০)</span><span class="en">Heavy luggage (+৳20)</span></label>
+        </div>
+        <button class="btn btn-green go" id="goBtn" type="button"><span class="bn">ভাড়া দেখুন</span><span class="en">See fare</span></button>
+        <div class="status" id="status" role="status"></div>
+
+        <div class="result" id="result" aria-live="polite" hidden>
+          <div class="plate">
+            <div class="pl-top"><span id="plRoute"></span><span id="plVeh"></span></div>
+            <div><div class="lab" id="plLabel"></div><div class="amt" id="plAmt">—</div></div>
+            <div class="pp" id="plPP"></div>
+          </div>
+          <div class="trip-meta"><span><span class="bn">দূরত্ব</span><span class="en">Distance</span> <b id="mKm">—</b></span><span><span class="bn">সময়</span><span class="en">Time</span> <b id="mMin">—</b></span></div>
+          <div class="crowd" id="crowd"></div>
+          <details class="bd" id="bd"><summary><span class="bn">ভাড়া কীভাবে হিসাব হলো</span><span class="en">How this fare adds up</span></summary><div id="bdBody"></div></details>
+          <div class="paid" id="paidBox">
+            <label for="paidIn"><span class="bn">এই রুটে আপনি কত দিয়েছেন?</span><span class="en">What did you pay on this route?</span></label>
+            <input id="paidIn" type="number" inputmode="numeric" min="1" max="20000" placeholder="৳">
+            <button class="btn btn-ghost btn-sm" type="button" id="paidBtn"><span class="bn">জানান</span><span class="en">Share</span></button>
+            <span id="paidMsg" class="ok" role="status"></span>
+          </div>
+          <div class="res-acts">
+            <a class="btn btn-ghost btn-sm" id="shareWa" href="#" target="_blank" rel="noopener"><span class="bn">হোয়াটসঅ্যাপে পাঠান</span><span class="en">Send on WhatsApp</span></a>
+            <a class="btn btn-ghost btn-sm" id="gmDir" href="https://www.google.com/maps" target="_blank" rel="noopener"><span class="bn">ম্যাপে রুট</span><span class="en">Route on map</span></a>
+            <a class="btn btn-ghost btn-sm" href="#report" id="repJump"><span class="bn">বেশি চেয়েছে? রিপোর্ট</span><span class="en">Overcharged? Report</span></a>
+          </div>
+          <p class="note" id="estNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="fixed">
+  <div class="wrap">
+    <div class="sh">
+      <h2><span class="bn">নির্ধারিত ভাড়া</span><span class="en">Fixed fares</span></h2>
+      <p><span class="bn">এই রুটগুলোর ভাড়া ঠিক করা আছে, দরদামের দরকার নেই। যেকোনোটিতে ট্যাপ করলে ওপরের হিসাবে বসে যাবে।</span><span class="en">These routes have a set fare, so there's nothing to bargain over. Tap one to load it into the calculator.</span></p>
+    </div>
+    <div class="fixed-grid" id="fixedGrid"></div>
+    <p class="muted" id="dataNote" style="margin-top:18px"></p>
+  </div>
+</section>
+
+<section class="s" id="vehicles">
+  <div class="wrap">
+    <div class="sh">
+      <h2><span class="bn">কোন যানে কত, আগে থেকেই জানা</span><span class="en">Every vehicle, priced in the open</span></h2>
+      <p><span class="bn">নির্ধারিত ভাড়া না থাকলে এই রেট আর রাস্তার দূরত্ব ধরে আনুমানিক ভাড়া হিসাব হয়।</span><span class="en">Where there's no fixed fare, the estimate uses these rates and the road distance.</span></p>
+    </div>
+    <div class="veh" id="vehGrid"></div>
+    <div class="rules">
+      <div><h3><span class="bn">ব্যস্ত সময়</span><span class="en">Rush hour</span> <i>+10%</i></h3><p><span class="bn">সকাল ৭–১০টা ও বিকাল ৪–৮টা।</span><span class="en">7–10 AM and 4–8 PM.</span></p></div>
+      <div><h3><span class="bn">রাতের চার্জ</span><span class="en">Night</span> <i>+20%</i></h3><p><span class="bn">রাত ১০টা থেকে ভোর ৫টা।</span><span class="en">10 PM to 5 AM.</span></p></div>
+      <div><h3><span class="bn">ভারী মালপত্র</span><span class="en">Heavy luggage</span> <i>+৳20</i></h3><p><span class="bn">বড় ব্যাগ বা বাক্স থাকলে একবারের চার্জ।</span><span class="en">A one-time charge for big bags or boxes.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="safety">
+  <div class="wrap">
+    <div class="sh"><h2><span class="bn">নিরাপদে পৌঁছানোই আসল কথা</span><span class="en">Getting there safely comes first</span></h2></div>
+    <div class="safe">
+      <div>
+        <h3><span class="bn">ওঠার আগে</span><span class="en">Before you ride</span></h3>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">নম্বর প্লেট দেখুন</span><span class="en">Check the plate</span></b><span class="bn">গাড়ির নম্বর মনে রাখুন বা ছবি তুলে রাখুন। রিপোর্টে এটাই সবচেয়ে কাজে লাগে।</span><span class="en">Note the number or take a photo. It's the most useful detail in a report.</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">আগে ভাড়া ঠিক করুন</span><span class="en">Agree the fare first</span></b><span class="bn">রওনা দেওয়ার আগে ভাড়া মিটিয়ে নিন। এই সাইটের হিসাব দেখিয়ে কথা বলুন।</span><span class="en">Settle the price before you set off. Show this site's figure if it helps.</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">অনিরাপদ যানে উঠবেন না</span><span class="en">Skip unsafe rides</span></b><span class="bn">অতিরিক্ত যাত্রী, ভাঙা যান বা বেপরোয়া চালক হলে পরেরটার জন্য অপেক্ষা করুন।</span><span class="en">Overloaded, damaged or a reckless driver? Wait for the next one.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span class="bn">চলার পথে</span><span class="en">During the ride</span></h3>
+        <ul>
+          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">হেলমেট ও সিটবেল্ট</span><span class="en">Helmet and seat belt</span></b><span class="bn">বাইকে হেলমেট, গাড়িতে সিটবেল্ট, প্রতিবার।</span><span class="en">Helmet on a bike, seat belt in a car, every time.</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">যাত্রার কথা জানান</span><span class="en">Tell someone</span></b><span class="bn">কোথায় যাচ্ছেন, কখন পৌঁছাবেন পরিবার বা বন্ধুকে জানান।</span><span class="en">Let family or a friend know where you're going and when you'll arrive.</span></div></li>
+          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">রাতে বুঝে চলুন</span><span class="en">Be careful at night</span></b><span class="bn">গভীর রাতে একা না চলাই ভালো। আলোকিত, ভিড়ের জায়গায় অপেক্ষা করুন।</span><span class="en">Avoid travelling alone late. Wait somewhere lit and busy.</span></div></li>
+        </ul>
+      </div>
+      <div class="call-panel">
+        <h3><span class="bn">বিপদে পড়লে</span><span class="en">If you're in danger</span></h3>
+        <p><span class="bn">আগে নিজের নিরাপত্তা। পুলিশ, ফায়ার সার্ভিস বা অ্যাম্বুলেন্সের জন্য জাতীয় জরুরি সেবায় কল করুন।</span><span class="en">Your safety first. Call the national emergency service for police, fire or ambulance.</span></p>
+        <a class="btn" href="tel:999"><svg width="22" height="22"><use href="#i-phone"/></svg><span class="bn">৯৯৯-এ কল করুন</span><span class="en">Call 999</span></a>
+        <span class="num"><span class="bn">নম্বর: ৯৯৯ (বিনামূল্যে)</span><span class="en">Number: 999 (free)</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="report">
+  <div class="wrap">
+    <div class="sh">
+      <h2><span class="bn">বেশি ভাড়া বা খারাপ ব্যবহার? রিপোর্ট করুন।</span><span class="en">Overcharged or mistreated? Report it.</span></h2>
+      <p><span class="bn">আপনার রিপোর্ট সরাসরি অ্যাডমিনের কাছে যায়। ছবি শুধু অ্যাডমিন দেখতে পারেন, সাধারণ কেউ না। অ্যাকাউন্ট লাগবে না।</span><span class="en">Your report goes straight to the admin. Only the admin can see photos, not the public. No account needed.</span></p>
+    </div>
+    <div class="rep">
+      <form class="form" id="repForm" novalidate>
+        <div class="f full"><span class="lab2"><span class="bn">কী হয়েছে?</span><span class="en">What happened?</span></span>
+          <div class="kinds" id="kinds">
+            <button type="button" data-k="overcharge" aria-pressed="true"><span class="bn">বেশি ভাড়া চেয়েছে</span><span class="en">Asked for too much</span></button>
+            <button type="button" data-k="misbehavior" aria-pressed="false"><span class="bn">খারাপ ব্যবহার</span><span class="en">Mistreated me</span></button>
+            <button type="button" data-k="other" aria-pressed="false"><span class="bn">অন্য কিছু</span><span class="en">Something else</span></button>
+          </div>
+        </div>
+        <div class="f"><label for="rVeh"><span class="bn">যানবাহন</span><span class="en">Vehicle</span></label><select id="rVeh"></select></div>
+        <div class="f"><label for="rPlate"><span class="bn">গাড়ির নম্বর</span><span class="en">Vehicle number</span> <span class="opt"><span class="bn">(জানা থাকলে)</span><span class="en">(if known)</span></span></label><input id="rPlate" maxlength="30" autocomplete="off" data-ph-bn="যেমন ১২-৩৪৫৬" data-ph-en="e.g. 12-3456"></div>
+        <div class="f"><label for="rFrom"><span class="bn">কোথা থেকে</span><span class="en">From</span></label><select id="rFrom"></select></div>
+        <div class="f"><label for="rTo"><span class="bn">কোথায়</span><span class="en">To</span></label><select id="rTo"></select></div>
+        <div class="f" id="amtWrap"><label for="rAmt"><span class="bn">কত চেয়েছে (৳)</span><span class="en">Amount asked (৳)</span></label><input id="rAmt" type="number" inputmode="numeric" min="0" max="100000"></div>
+        <div class="f"><label for="rWhen"><span class="bn">কখন</span><span class="en">When</span></label><input id="rWhen" type="datetime-local"></div>
+        <div class="f full"><label for="rDesc"><span class="bn">বিস্তারিত</span><span class="en">Details</span></label><textarea id="rDesc" rows="4" maxlength="1000" data-ph-bn="কী হয়েছে লিখুন: জায়গা, চালক কী বলেছে বা করেছে…" data-ph-en="Describe what happened: where, what the driver said or did…"></textarea></div>
+        <div class="f full"><span class="lab2"><span class="bn">ছবি</span><span class="en">Photo</span> <span class="opt"><span class="bn">(ঐচ্ছিক: চালক, গাড়ি বা নম্বর প্লেট)</span><span class="en">(optional: driver, vehicle or plate)</span></span></span>
+          <div class="photo-row">
+            <button class="btn btn-ghost btn-sm" type="button" id="camBtn"><span class="bn">ছবি তুলুন</span><span class="en">Take photo</span></button>
+            <button class="btn btn-ghost btn-sm" type="button" id="galBtn"><span class="bn">গ্যালারি থেকে</span><span class="en">From gallery</span></button>
+            <div class="prev" id="prev" hidden><img id="prevImg" alt=""><button type="button" id="prevX" aria-label="Remove photo">×</button></div>
+          </div>
+          <input id="camIn" type="file" accept="image/*" capture="environment" hidden><input id="galIn" type="file" accept="image/*" hidden>
+          <span class="hint"><span class="bn">নিরাপদ মনে হলে তবেই ছবি তুলুন। ঝগড়ায় জড়াবেন না।</span><span class="en">Only take a photo if it's safe. Don't get into an argument.</span></span>
+        </div>
+        <div class="f full"><label for="rContact"><span class="bn">আপনার ফোন বা ইমেইল</span><span class="en">Your phone or email</span> <span class="opt"><span class="bn">(ঐচ্ছিক, অ্যাডমিন যোগাযোগ করতে পারবে)</span><span class="en">(optional, so the admin can follow up)</span></span></label><input id="rContact" maxlength="60" autocomplete="tel"></div>
+        <label class="chk full" style="grid-column:1/-1"><input type="checkbox" id="rTrue"><span class="bn">আমি যা লিখেছি তা সত্য। ভুয়া রিপোর্ট বাতিল করা হবে।</span><span class="en">What I've written is true. False reports are rejected.</span></label>
+        <div class="msg" id="rMsg" role="status"></div>
+        <div class="receipt" id="receipt" hidden></div>
+        <button class="btn btn-ink" type="submit" id="rSubmit" style="grid-column:1/-1"><span class="bn">রিপোর্ট পাঠান</span><span class="en">Send report</span></button>
+      </form>
+      <aside class="mine">
+        <h3><span class="bn">আমার রিপোর্ট</span><span class="en">My reports</span></h3>
+        <div id="mineList"></div>
+        <div class="look"><input id="lookIn" data-ph-bn="রিপোর্ট আইডি দিয়ে খুঁজুন" data-ph-en="Look up by report ID" autocomplete="off"><button class="btn btn-ghost btn-sm" type="button" id="lookBtn"><span class="bn">দেখুন</span><span class="en">Check</span></button></div>
+        <p class="hint" id="lookMsg" style="margin-top:8px"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="s alt" id="faq">
+  <div class="wrap">
+    <div class="sh"><h2><span class="bn">সাধারণ প্রশ্ন</span><span class="en">Common questions</span></h2></div>
+    <div class="faq">
+      <details><summary><span class="bn">ভাড়ার হিসাব কোথা থেকে আসে?</span><span class="en">Where do the fares come from?</span></summary><p><span class="bn">যেসব রুটে নির্ধারিত ভাড়া আছে সেখানে সেটাই দেখানো হয়। বাকি রুটে রাস্তার দূরত্ব আর প্রতিটি যানের রেট ধরে আনুমানিক হিসাব হয়। যথেষ্ট যাত্রী জানালে তারা গড়ে কত দিয়েছেন সেটাও দেখায়।</span><span class="en">Routes with a fixed fare show that fare. Others are estimated from road distance and each vehicle's rate. Once enough riders share what they paid, the typical amount shows too.</span></p></details>
+      <details><summary><span class="bn">রিপোর্টের পর কী হয়?</span><span class="en">What happens after I report?</span></summary><p><span class="bn">অ্যাডমিন রিপোর্ট দেখে যাচাই করেন। আপনি একটি রিপোর্ট আইডি পাবেন, সেটা দিয়ে অবস্থা দেখতে পারবেন: নতুন, যাচাই হয়েছে বা বাতিল।</span><span class="en">The admin reviews and checks it. You get a report ID you can use to see its status: new, verified or rejected.</span></p></details>
+      <details><summary><span class="bn">আমার ছবি বা তথ্য কে দেখতে পারে?</span><span class="en">Who can see my photo or details?</span></summary><p><span class="bn">শুধু অ্যাডমিন। রিপোর্ট বা ছবি সাইটে প্রকাশ করা হয় না। ফোন নম্বর দেওয়া ঐচ্ছিক।</span><span class="en">Only the admin. Reports and photos are never published on the site. Your phone number is optional.</span></p></details>
+      <details><summary><span class="bn">অ্যাকাউন্ট লাগবে?</span><span class="en">Do I need an account?</span></summary><p><span class="bn">না। ভাড়া দেখা আর রিপোর্ট করা দুটোই অ্যাকাউন্ট ছাড়া করা যায়।</span><span class="en">No. Checking fares and reporting both work without one.</span></p></details>
+      <details><summary><span class="bn">ফোনে অ্যাপের মতো রাখা যায়?</span><span class="en">Can I keep it on my phone like an app?</span></summary><p><span class="bn">হ্যাঁ। ব্রাউজারের মেনু থেকে “Add to Home screen” চাপুন। ইন্টারনেট দুর্বল থাকলেও শেষ দেখা ভাড়ার তালিকা খুলবে।</span><span class="en">Yes. Use “Add to Home screen” in your browser menu. The last fare list you saw opens even on a weak connection.</span></p></details>
+      <details><summary><span class="bn">নতুন জায়গা যোগ হবে?</span><span class="en">Will more places be added?</span></summary><p><span class="bn">হ্যাঁ। কোন জায়গা চান তা রিপোর্ট ফর্মে “অন্য কিছু” বেছে লিখে জানান।</span><span class="en">Yes. Pick “Something else” in the report form and tell us which place.</span></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2><span class="bn">পরের যাত্রায় দরদাম নয়, আগেই জেনে নিন।</span><span class="en">Next ride, skip the haggling. Check first.</span></h2>
+    <a class="btn" href="#fare"><span class="bn">ভাড়া দেখুন</span><span class="en">See fare</span></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand"><span class="mark"><b>৳</b></span><span class="word"><span class="bn">ভাড়া ভাই</span><span class="en">VaraBhai</span></span></div>
+      <p class="small"><span class="bn">সাভার ও আশুলিয়ার যাত্রীদের জন্য ন্যায্য ভাড়ার গাইড। বানিয়েছেন ইয়ামিন, সফটওয়্যার ইঞ্জিনিয়ারিং, ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি।</span><span class="en">A fair-fare guide for riders around Savar and Ashulia. Built by Yeamin, Software Engineering, Daffodil International University.</span></p>
+    </div>
+    <div>
+      <h4><span class="bn">পেজ</span><span class="en">Pages</span></h4>
+      <a href="#fare"><span class="bn">ভাড়া হিসাব</span><span class="en">Fare check</span></a>
+      <a href="#fixed"><span class="bn">নির্ধারিত ভাড়া</span><span class="en">Fixed fares</span></a>
+      <a href="#report"><span class="bn">রিপোর্ট</span><span class="en">Report</span></a>
+    </div>
+    <div>
+      <h4><span class="bn">অন্যান্য</span><span class="en">More</span></h4>
+      <a href="tel:999"><span class="bn">জরুরি: ৯৯৯</span><span class="en">Emergency: 999</span></a>
+      <a href="admin.html"><span class="bn">অ্যাডমিন</span><span class="en">Admin</span></a>
+      <p class="small">© <span id="yr"></span> <span class="bn">ভাড়া ভাই</span><span class="en">VaraBhai</span></p>
+    </div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Quick">
+  <a href="#fare"><svg><use href="#i-pin"/></svg><span class="bn">ভাড়া</span><span class="en">Fare</span></a>
+  <a href="#fixed"><svg><use href="#i-rickshaw"/></svg><span class="bn">নির্ধারিত</span><span class="en">Fixed</span></a>
+  <a href="#safety"><svg><use href="#i-check"/></svg><span class="bn">নিরাপত্তা</span><span class="en">Safety</span></a>
+  <a href="#report"><svg><use href="#i-flag"/></svg><span class="bn">রিপোর্ট</span><span class="en">Report</span></a>
+  <a class="call" href="tel:999"><svg><use href="#i-phone"/></svg><span class="bn">৯৯৯</span><span class="en">999</span></a>
+</nav>
+
+<script>
+{
+/* ---------- config ---------- */
+const SB_URL="https://bmndfjgafyihqofcterm.supabase.co";
+const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJtbmRmamdhZnlpaHFvZmN0ZXJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMzE0MDMsImV4cCI6MjExMTYwNzQwM30.5rj6Ae1Dk01vJ-noN6jbVxLNKdX0q9WvgiSiJZbkWD8";
+const H={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY};
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const BND="০১২৩৪৫৬৭৮৯";
+const isBn=()=>document.documentElement.dataset.lang==="bn";
+const bnd=s=>String(s).replace(/[0-9]/g,d=>BND[d]);
+const num=s=>isBn()?bnd(s):String(s);
+const T=(en,bn)=>isBn()?bn:en;
+const money=n=>num("৳"+Math.round(n));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+
+async function rest(path,opt){
+  const r=await fetch(SB_URL+path,Object.assign({},opt,{headers:Object.assign({},H,(opt&&opt.headers)||{})}));
+  if(!r.ok){let m="";try{const j=await r.json();m=j.message||j.error||"";}catch(e){}throw new Error(m||("HTTP "+r.status));}
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+
+/* ---------- data (built-in copy is used offline until the database answers) ---------- */
+const FALLBACK={
+  places:[["diu-campus","DIU Main Campus","ডিআইইউ মূল ক্যাম্পাস","Daffodil International University, Birulia, Savar, Bangladesh"],["khagan","Khagan","খাগান","Khagan, Savar, Bangladesh"],["akrain","Akrain","আকরাইন","Akrain, Savar, Bangladesh"],["cnb","CNB","সিএনবি","CNB, Savar, Bangladesh"],["ponchoboti","Ponchoboti","পঞ্চবটী","Ponchoboti, Savar, Bangladesh"],["changaon","Changaon","চাঁনগাঁও","Changaon, Savar, Bangladesh"],["ashulia","Ashulia","আশুলিয়া","Ashulia, Savar, Bangladesh"],["jamgora","Jamgora","জামগড়া","Jamgora, Ashulia, Bangladesh"],["baipayl","Baipayl","বাইপাইল","Baipayl, Ashulia, Bangladesh"],["nabinagar","Nabinagar","নবীনগর","Nabinagar, Savar, Bangladesh"],["savar-bus-stand","Savar Bus Stand","সাভার বাস স্ট্যান্ড","Savar Bus Stand, Savar, Bangladesh"],["uttara","Uttara","উত্তরা","Uttara, Dhaka, Bangladesh"],["hemayetpur","Hemayetpur","হেমায়েতপুর","Hemayetpur, Savar, Bangladesh"]].map(a=>({id:a[0],name_en:a[1],name_bn:a[2],search_q:a[3],lat:null,lng:null})),
+  vehicles:[{id:"rickshaw",name_en:"Rickshaw",name_bn:"রিকশা",base_fare:0,per_km:10,speed_kmh:9},{id:"cng",name_en:"CNG",name_bn:"সিএনজি",base_fare:40,per_km:25,speed_kmh:18},{id:"bike",name_en:"Bike",name_bn:"বাইক",base_fare:20,per_km:15,speed_kmh:28},{id:"car",name_en:"Car",name_bn:"গাড়ি",base_fare:80,per_km:35,speed_kmh:30}],
+  fares:[["khagan",10],["akrain",20],["cnb",30],["ponchoboti",40]].map(a=>({from_place:"diu-campus",to_place:a[0],vehicle_id:null,amount:a[1],both_ways:false,note:null,updated_at:null}))
+};
+let DATA=store.get("varabhai-data",null)||FALLBACK;let live=false;
+const place=id=>DATA.places.find(p=>p.id===id);
+const pname=id=>{const p=place(id);return p?(isBn()?p.name_bn:p.name_en):"";};
+const veh=id=>DATA.vehicles.find(v=>v.id===id);
+const vname=id=>{const v=veh(id);return v?(isBn()?v.name_bn:v.name_en):"";};
+const VICON={rickshaw:"i-rickshaw",cng:"i-cng",bike:"i-bike",car:"i-car"};
+async function loadData(){
+  try{
+    const [places,vehicles,fares]=await Promise.all([
+      rest("/rest/v1/places?select=id,name_en,name_bn,search_q,lat,lng&active=eq.true&order=sort,name_en"),
+      rest("/rest/v1/vehicles?select=id,name_en,name_bn,base_fare,per_km,speed_kmh&active=eq.true&order=sort"),
+      rest("/rest/v1/fares?select=from_place,to_place,vehicle_id,amount,both_ways,note,updated_at")]);
+    if(places.length&&vehicles.length){DATA={places,vehicles:vehicles.map(v=>Object.assign(v,{per_km:+v.per_km,speed_kmh:+v.speed_kmh})),fares};live=true;store.set("varabhai-data",DATA);}
+  }catch(e){live=false;}
+  if(!veh(state.veh))state.veh=DATA.vehicles[0].id;
+  renderAll();
+}
+
+/* ---------- fare logic ---------- */
+function fixedFare(from,to,vid){
+  const m=f=>(f.from_place===from&&f.to_place===to)||(f.both_ways&&f.from_place===to&&f.to_place===from);
+  return DATA.fares.find(f=>m(f)&&f.vehicle_id===vid)||DATA.fares.find(f=>m(f)&&f.vehicle_id==null)||null;
+}
+function surcharge(hour){if(hour>=22||hour<5)return {pct:.2,kind:"night"};if((hour>=7&&hour<10)||(hour>=16&&hour<20))return {pct:.1,kind:"rush"};return {pct:0,kind:"none"};}
+function estimate(v,km,hour,lug){
+  const kmR=Math.round(km*10)/10,base=v.base_fare,dist=Math.round(kmR*v.per_km),s=surcharge(hour),time=Math.round((base+dist)*s.pct),l=lug?20:0;
+  return {kmR,base,dist,time,kind:s.kind,lug:l,total:base+dist+time+l};
+}
+const geo=store.get("varabhai-geo",{});
+async function coords(p){
+  if(p.lat!=null&&p.lng!=null)return {lat:p.lat,lon:p.lng};
+  if(geo[p.search_q])return geo[p.search_q];
+  const r=await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&q="+encodeURIComponent(p.search_q||p.name_en),{headers:{"Accept-Language":"en"}});
+  const d=await r.json();if(!d.length)throw 0;
+  geo[p.search_q]={lat:+d[0].lat,lon:+d[0].lon};store.set("varabhai-geo",geo);return geo[p.search_q];
+}
+async function roadDistance(a,b){
+  const [x,y]=await Promise.all([coords(place(a)),coords(place(b))]);
+  const r=await fetch("https://router.project-osrm.org/route/v1/driving/"+x.lon+","+x.lat+";"+y.lon+","+y.lat+"?overview=false");
+  const d=await r.json();if(d.code!=="Ok")throw 0;
+  return {km:d.routes[0].distance/1000,min:d.routes[0].duration/60};
+}
+
+/* ---------- place search boxes ---------- */
+const state={from:"diu-campus",to:"uttara",veh:"rickshaw",people:1,trip:null};
+function norm(s){return String(s||"").toLowerCase().replace(/\s+/g,"");}
+function combo(inId,listId,key){
+  const inp=$(inId),list=$(listId);let hi=-1,items=[];
+  function close(){list.hidden=true;inp.setAttribute("aria-expanded","false");}
+  function show(){
+    const q=norm(inp.value),cur=state[key];
+    items=DATA.places.filter(p=>!q||p.id===cur&&inp.value===pname(cur)||norm(p.name_en).includes(q)||norm(p.name_bn).includes(q));
+    if(inp.value===pname(cur))items=DATA.places.slice();
+    hi=-1;
+    list.innerHTML=items.length?items.map((p,i)=>'<button type="button" role="option" data-i="'+i+'"><span>'+esc(isBn()?p.name_bn:p.name_en)+'</span><small>'+esc(isBn()?p.name_en:p.name_bn)+'</small></button>').join(""):'<div class="none">'+esc(T("No place by that name yet.","এই নামে কোনো জায়গা এখনও নেই।"))+'</div>';
+    list.hidden=false;inp.setAttribute("aria-expanded","true");
+  }
+  function choose(p){state[key]=p.id;inp.value=isBn()?p.name_bn:p.name_en;close();resetResult();}
+  inp.addEventListener("focus",()=>{inp.select();show();});
+  inp.addEventListener("input",show);
+  inp.addEventListener("keydown",e=>{
+    const b=list.querySelectorAll("button");
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(list.hidden)show();hi=(hi+(e.key==="ArrowDown"?1:-1)+b.length)%b.length;b.forEach((x,i)=>x.classList.toggle("hi",i===hi));}
+    else if(e.key==="Enter"){e.preventDefault();if(items[hi>=0?hi:0])choose(items[hi>=0?hi:0]);}
+    else if(e.key==="Escape")close();
+  });
+  list.addEventListener("mousedown",e=>e.preventDefault());
+  list.addEventListener("click",e=>{const b=e.target.closest("button");if(b)choose(items[+b.dataset.i]);});
+  inp.addEventListener("blur",()=>{setTimeout(()=>{close();inp.value=pname(state[key]);},120);});
+}
+combo("fromIn","fromList","from");combo("toIn","toList","to");
+
+/* ---------- renders ---------- */
+function renderPicks(){$("fromIn").value=pname(state.from);$("toIn").value=pname(state.to);}
+function renderVehPick(){
+  $("vpick").innerHTML=DATA.vehicles.map(v=>'<button type="button" class="vp" data-v="'+esc(v.id)+'" aria-pressed="'+(state.veh===v.id)+'"><svg><use href="#'+(VICON[v.id]||"i-car")+'"/></svg>'+esc(isBn()?v.name_bn:v.name_en)+'</button>').join("");
+}
+function renderFixed(){
+  const g=$("fixedGrid");
+  if(!DATA.fares.length){g.innerHTML='<p class="muted">'+esc(T("No fixed fares yet.","এখনও কোনো নির্ধারিত ভাড়া নেই।"))+'</p>';return;}
+  g.innerHTML=DATA.fares.map((f,i)=>'<button type="button" class="fx" data-i="'+i+'"><span>'+esc(pname(f.from_place))+(f.both_ways?" ⇄":" →")+'</span><b>'+esc(pname(f.to_place))+'</b><strong>'+money(f.amount)+'</strong><em>'+esc(f.vehicle_id?vname(f.vehicle_id):T("Any vehicle","যেকোনো যান"))+'</em></button>').join("");
+  const latest=DATA.fares.map(f=>f.updated_at).filter(Boolean).sort().pop();
+  $("dataNote").textContent=latest?T("Fares last updated ","ভাড়া শেষ আপডেট: ")+new Date(latest).toLocaleDateString(isBn()?"bn-BD":"en-GB",{day:"numeric",month:"long",year:"numeric"}):(live?"":T("Showing the saved fare list because the database couldn't be reached.","ডেটাবেসে যোগাযোগ করা যায়নি, তাই সংরক্ষিত তালিকা দেখানো হচ্ছে।"));
+}
+function renderVehGrid(){
+  $("vehGrid").innerHTML=DATA.vehicles.map(v=>'<div class="vh"><svg><use href="#'+(VICON[v.id]||"i-car")+'"/></svg><h3>'+esc(isBn()?v.name_bn:v.name_en)+'</h3><div class="rate">'+esc(T("Start ","শুরু "))+'<b>'+money(v.base_fare)+'</b> + <b>'+money(v.per_km)+esc(T("/km","/কিমি"))+'</b></div></div>').join("");
+}
+function renderSelects(){
+  const opts=(blank)=>(blank?'<option value="">'+esc(T("Not sure","জানা নেই"))+'</option>':"")+DATA.places.map(p=>'<option value="'+esc(p.id)+'">'+esc(isBn()?p.name_bn:p.name_en)+'</option>').join("");
+  ["rFrom","rTo"].forEach(id=>{const s=$(id),v=s.value;s.innerHTML=opts(true);s.value=v;});
+  const rv=$("rVeh"),vv=rv.value;rv.innerHTML=DATA.vehicles.map(v=>'<option value="'+esc(v.id)+'">'+esc(isBn()?v.name_bn:v.name_en)+'</option>').join("")+'<option value="">'+esc(T("Other","অন্য"))+'</option>';if(vv!=="")rv.value=vv||state.veh;
+}
+function renderFacts(){$("fPlaces").textContent=num(DATA.places.length);$("fVeh").textContent=num(DATA.vehicles.length);$("fFixed").textContent=num(DATA.fares.length);}
+function tickClock(){const s=surcharge(new Date().getHours()).kind;$("clock").textContent=s==="night"?T("Night rate now","এখন রাতের রেট"):s==="rush"?T("Rush hour now","এখন ব্যস্ত সময়"):T("Normal hours","সাধারণ সময়");}
+function renderAll(){renderPicks();renderVehPick();renderFixed();renderVehGrid();renderSelects();renderFacts();tickClock();renderResult();renderMine();}
+
+/* ---------- calculator ---------- */
+function setStatus(en,bn){const s=$("status");s.dataset.en=en||"";s.dataset.bn=bn||"";s.textContent=en?T(en,bn):"";}
+function resetResult(){state.trip=null;$("result").hidden=true;setStatus("");}
+async function calculate(){
+  if(!state.from||!state.to){setStatus("Choose both places.","দুটি জায়গাই বেছে নিন।");return;}
+  if(state.from===state.to){setStatus("Pick two different places.","দুটি আলাদা জায়গা বেছে নিন।");return;}
+  setStatus("");
+  const trip=state.trip={from:state.from,to:state.to,km:null,min:null,failed:false,hour:new Date().getHours(),crowd:null};
+  const r=$("result");r.hidden=false;r.classList.remove("show");void r.offsetWidth;r.classList.add("show");
+  $("paidMsg").textContent="";$("paidIn").value="";
+  renderResult();
+  const a=place(trip.from),b=place(trip.to);
+  $("gmDir").href="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(a.search_q||a.name_en)+"&destination="+encodeURIComponent(b.search_q||b.name_en);
+  loadCrowd(trip);
+  try{const d=await roadDistance(trip.from,trip.to);if(state.trip!==trip)return;trip.km=d.km;trip.min=d.min;}
+  catch(e){if(state.trip===trip)trip.failed=true;}
+  if(state.trip===trip)renderResult();
+}
+async function loadCrowd(trip){
+  try{
+    const r=await rest("/rest/v1/rpc/community_fare",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({p_from:trip.from,p_to:trip.to,p_vehicle:state.veh})});
+    const row=r&&r[0];if(state.trip!==trip)return;trip.crowd=row&&row.median_amount!=null?{amt:row.median_amount,n:row.reports,veh:state.veh}:null;renderResult();
+  }catch(e){}
+}
+function bdRow(en,bn,sen,sbn,amt){return '<div class="bdr'+(amt?'':' zero')+'"><div>'+esc(T(en,bn))+(sen?'<small>'+esc(T(sen,sbn))+'</small>':'')+'</div><b>'+money(amt)+'</b></div>';}
+function renderResult(){
+  const t=state.trip;if(!t)return;
+  const v=veh(state.veh),km=isBn()?" কিমি":" km",mn=isBn()?" মিনিট":" min";
+  const fx=fixedFare(t.from,t.to,state.veh),lug=$("lug").checked;
+  $("plRoute").textContent=pname(t.from)+" – "+pname(t.to);$("plVeh").textContent=vname(state.veh);
+  let total=null,share="";
+  if(t.km!=null){$("mKm").textContent=num((Math.round(t.km*10)/10).toFixed(1))+km;$("mMin").textContent=num(Math.round(Math.max(1,t.min*(28/v.speed_kmh))))+mn;}
+  else{$("mKm").textContent=t.failed?"—":"…";$("mMin").textContent=t.failed?"—":"…";}
+  if(fx){
+    total=fx.amount+(lug?20:0);
+    $("plLabel").innerHTML=esc(T("Fixed fare","নির্ধারিত ভাড়া"))+'<span class="tag-fixed">'+esc(T("set","ঠিক করা"))+'</span>';
+    $("bdBody").innerHTML=bdRow("Fixed fare for this route","এই রুটের নির্ধারিত ভাড়া",fx.vehicle_id?vname(fx.vehicle_id):"Any vehicle",fx.vehicle_id?vname(fx.vehicle_id):"যেকোনো যান",fx.amount)+bdRow("Heavy luggage","ভারী মালপত্র",lug?"Flat charge":"Not added",lug?"নির্দিষ্ট চার্জ":"যোগ করা হয়নি",lug?20:0);
+    $("estNote").textContent=T("This route has a set fare. Don't pay more than this.","এই রুটের ভাড়া ঠিক করা আছে। এর বেশি দেবেন না।");
+  }else if(t.km!=null){
+    const p=estimate(v,t.km,t.hour,lug);total=p.total;
+    $("plLabel").textContent=T("Estimated total","আনুমানিক মোট ভাড়া");
+    let h=bdRow("Base fare","বেস ভাড়া",p.base?"Starting charge":"No starting charge",p.base?"শুরুর চার্জ":"শুরুর চার্জ নেই",p.base);
+    h+=bdRow("Distance","দূরত্ব চার্জ",p.kmR+" km × ৳"+v.per_km,bnd(p.kmR)+" কিমি × ৳"+bnd(v.per_km),p.dist);
+    if(p.kind==="night")h+=bdRow("Night charge","রাতের চার্জ","+20%, 10 PM–5 AM","+২০%, রাত ১০টা–ভোর ৫টা",p.time);
+    else if(p.kind==="rush")h+=bdRow("Rush-hour charge","ব্যস্ত সময়ের চার্জ","+10%, 7–10 AM, 4–8 PM","+১০%, সকাল ৭–১০টা, বিকাল ৪–৮টা",p.time);
+    else h+=bdRow("Night or rush hour","রাত বা ব্যস্ত সময়","Doesn't apply right now","এখন প্রযোজ্য নয়",0);
+    h+=bdRow("Heavy luggage","ভারী মালপত্র",lug?"Flat charge":"Not added",lug?"নির্দিষ্ট চার্জ":"যোগ করা হয়নি",p.lug);
+    $("bdBody").innerHTML=h;
+    $("estNote").textContent=T("An estimate from road distance. Agree the fare with the driver before you start.","রাস্তার দূরত্ব ধরে আনুমানিক হিসাব। যাত্রার আগে চালকের সাথে ভাড়া ঠিক করে নিন।");
+  }else{
+    $("plLabel").textContent=t.failed?T("Couldn't load the distance","দূরত্ব লোড করা যায়নি"):T("Working out the distance…","দূরত্ব হিসাব হচ্ছে…");
+    $("bdBody").innerHTML=t.failed?'<p class="note" style="padding-bottom:10px">'+esc(T("Check your internet connection and press See fare again.","ইন্টারনেট সংযোগ দেখে আবার “ভাড়া দেখুন” চাপুন।"))+'</p>':"";
+    $("estNote").textContent="";
+  }
+  $("plAmt").textContent=total==null?"—":money(total);
+  $("plPP").innerHTML=total!=null&&state.people>1?'<b>'+money(Math.ceil(total/state.people))+'</b>'+esc(T("each, for ","জনপ্রতি, ")+num(state.people)+T(" people"," জন")):"";
+  const c=t.crowd;
+  $("crowd").textContent=c&&c.veh===state.veh?T("Riders usually paid ","যাত্রীরা সাধারণত দিয়েছেন ")+money(c.amt)+T(" ("+c.n+" riders, last 4 months)"," (গত ৪ মাসে "+bnd(c.n)+" জন)"):"";
+  if(total!=null)share=vname(state.veh)+" "+pname(t.from)+" → "+pname(t.to)+": "+(fx?T("fixed fare ","নির্ধারিত ভাড়া "):T("about ","প্রায় "))+money(total)+(state.people>1?" ("+money(Math.ceil(total/state.people))+T(" each"," জনপ্রতি")+")":"");
+  $("shareWa").href="https://wa.me/?text="+encodeURIComponent((share||pname(t.from)+" → "+pname(t.to))+"\n— "+T("VaraBhai","ভাড়া ভাই")+" "+location.href.split("#")[0]);
+}
+async function sharePaid(){
+  const t=state.trip,amt=Math.round(+$("paidIn").value);
+  if(!t)return;
+  if(!amt||amt<1||amt>20000){$("paidMsg").textContent=T("Enter the amount you paid.","যত টাকা দিয়েছেন লিখুন।");return;}
+  const k="paid:"+t.from+":"+t.to+":"+state.veh,last=store.get("varabhai-paid",{});
+  if(last[k]&&Date.now()-last[k]<6*3600e3){$("paidMsg").textContent=T("You've already shared this route today. Thank you.","আজ এই রুটে আগেই জানিয়েছেন। ধন্যবাদ।");return;}
+  $("paidBtn").disabled=true;
+  try{await rest("/rest/v1/paid_fares",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({from_place:t.from,to_place:t.to,vehicle_id:state.veh,amount:amt})});
+    last[k]=Date.now();store.set("varabhai-paid",last);$("paidMsg").textContent=T("Thanks, that helps other riders.","ধন্যবাদ, এতে অন্য যাত্রীদের সুবিধা হবে।");$("paidIn").value="";}
+  catch(e){$("paidMsg").textContent=T("Couldn't send it. Check your connection.","পাঠানো যায়নি। ইন্টারনেট দেখুন।");}
+  $("paidBtn").disabled=false;
+}
+
+/* ---------- report ---------- */
+let kind="overcharge",photo=null;
+function rMsg(type,en,bn){const m=$("rMsg");m.className="msg"+(type?" "+type:"");m.textContent=en?T(en,bn):"";}
+function setKind(k){kind=k;$("kinds").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("amtWrap").hidden=k!=="overcharge";}
+function compress(file){
+  return new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=rej;fr.onload=()=>{const img=new Image();img.onerror=rej;img.onload=()=>{const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),"image/jpeg",.75);};img.src=fr.result;};fr.readAsDataURL(file);});
+}
+async function pickPhoto(inp){
+  const f=inp.files&&inp.files[0];inp.value="";if(!f)return;
+  if(!/^image\//.test(f.type))return rMsg("err","Choose an image file.","একটি ছবি বেছে নিন।");
+  try{photo=await compress(f);if(photo.size>1.5*1024*1024)throw 0;$("prevImg").src=URL.createObjectURL(photo);$("prev").hidden=false;rMsg("");}
+  catch(e){photo=null;rMsg("err","That photo couldn't be used. Try another one.","ছবিটি ব্যবহার করা যায়নি। অন্য একটি দিন।");}
+}
+function clearPhoto(){photo=null;$("prev").hidden=true;$("prevImg").removeAttribute("src");}
+async function submitReport(e){
+  e.preventDefault();
+  const desc=$("rDesc").value.trim(),plate=$("rPlate").value.trim(),amtRaw=$("rAmt").value.trim();
+  if(desc.length<10)return rMsg("err","Describe what happened in at least 10 characters.","কী হয়েছে কমপক্ষে ১০ অক্ষরে লিখুন।");
+  const amt=kind==="overcharge"&&amtRaw!==""?Math.round(+amtRaw):null;
+  if(amt!=null&&(!isFinite(amt)||amt<0||amt>100000))return rMsg("err","Enter the amount as a number.","টাকার পরিমাণ সংখ্যায় লিখুন।");
+  if($("rFrom").value&&$("rFrom").value===$("rTo").value)return rMsg("err","From and To can't be the same place.","কোথা থেকে আর কোথায় একই হতে পারে না।");
+  if(!$("rTrue").checked)return rMsg("err","Tick the box to confirm your report is true.","রিপোর্ট সত্য তা নিশ্চিত করতে টিক দিন।");
+  const lastAt=store.get("varabhai-last-report",0);
+  if(Date.now()-lastAt<60e3)return rMsg("err","Please wait a minute before sending another report.","আরেকটি রিপোর্ট পাঠাতে এক মিনিট অপেক্ষা করুন।");
+  const btn=$("rSubmit");btn.disabled=true;rMsg("ok","Sending…","পাঠানো হচ্ছে…");
+  const id=uuid();let path=null;
+  try{
+    if(photo){
+      path="reports/"+uuid()+".jpg";
+      const up=await fetch(SB_URL+"/storage/v1/object/report-photos/"+path,{method:"POST",headers:Object.assign({},H,{"Content-Type":"image/jpeg","x-upsert":"false"}),body:photo});
+      if(!up.ok)throw new Error("photo");
+    }
+    const when=$("rWhen").value?new Date($("rWhen").value).toISOString():null;
+    await rest("/rest/v1/reports",{method:"POST",headers:{"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({id,kind,from_place:$("rFrom").value||null,to_place:$("rTo").value||null,vehicle_id:$("rVeh").value||null,plate_no:plate||null,amount_asked:amt,description:desc,photo_path:path,contact:$("rContact").value.trim()||null,happened_at:when})});
+    store.set("varabhai-last-report",Date.now());
+    const mine=store.get("varabhai-my-reports",[]);mine.unshift({id,kind,plate,ts:Date.now(),status:"new"});store.set("varabhai-my-reports",mine.slice(0,30));
+    rMsg("");
+    $("receipt").hidden=false;$("receipt").innerHTML=esc(T("Report sent. Your report ID is ","রিপোর্ট পাঠানো হয়েছে। আপনার রিপোর্ট আইডি "))+"<code>"+esc(id.slice(0,8))+"</code>"+esc(T(". It's saved on this device under My reports, where you can see its status.","। এটা এই ডিভাইসে “আমার রিপোর্ট”-এ রাখা আছে, সেখানে অবস্থা দেখতে পারবেন।"));
+    ["rPlate","rAmt","rDesc","rContact"].forEach(i=>$(i).value="");$("rTrue").checked=false;clearPhoto();setWhenNow();renderMine();
+  }catch(err){
+    rMsg("err",err.message==="photo"?"The photo couldn't be uploaded. Try a smaller photo or send without it.":"The report couldn't be sent. Check your connection and try again.",err.message==="photo"?"ছবি আপলোড হয়নি। ছোট ছবি দিন বা ছবি ছাড়া পাঠান।":"রিপোর্ট পাঠানো যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।");
+  }
+  btn.disabled=false;
+}
+function setWhenNow(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());$("rWhen").value=d.toISOString().slice(0,16);}
+const KIND={overcharge:["Overcharged","বেশি ভাড়া"],misbehavior:["Mistreated","খারাপ ব্যবহার"],other:["Other","অন্য কিছু"]};
+const STAT={new:["Received","জমা হয়েছে"],verified:["Verified","যাচাই হয়েছে"],rejected:["Rejected","বাতিল"]};
+function renderMine(){
+  const mine=store.get("varabhai-my-reports",[]),box=$("mineList");
+  if(!mine.length){box.innerHTML='<div class="empty">'+esc(T("Reports you send from this device show here.","এই ডিভাইস থেকে পাঠানো রিপোর্ট এখানে দেখাবে।"))+'</div>';return;}
+  box.innerHTML=mine.map(r=>'<div class="item"><b>'+esc(T(...(KIND[r.kind]||KIND.other)))+'</b>'+(r.plate?' · '+esc(r.plate):'')+' <span class="pill '+esc(r.status)+'">'+esc(T(...(STAT[r.status]||STAT.new)))+'</span><div class="hint">'+esc(r.id.slice(0,8))+' · '+esc(new Date(r.ts).toLocaleDateString(isBn()?"bn-BD":"en-GB"))+'</div></div>').join("");
+}
+async function refreshMine(){
+  const mine=store.get("varabhai-my-reports",[]);if(!mine.length)return;
+  await Promise.all(mine.slice(0,10).map(async r=>{try{const s=await rest("/rest/v1/rpc/report_status",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({p_id:r.id})});if(s&&s[0])r.status=s[0].status;}catch(e){}}));
+  store.set("varabhai-my-reports",mine);renderMine();
+}
+async function lookUp(){
+  const v=$("lookIn").value.trim().toLowerCase(),out=$("lookMsg");
+  const mine=store.get("varabhai-my-reports",[]);const hit=mine.find(r=>r.id.startsWith(v));
+  const full=/^[0-9a-f-]{36}$/.test(v)?v:hit&&hit.id;
+  if(!full){out.textContent=T("Enter the full report ID, or a short ID saved on this device.","পুরো রিপোর্ট আইডি দিন, অথবা এই ডিভাইসে রাখা ছোট আইডি।");return;}
+  try{const s=await rest("/rest/v1/rpc/report_status",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({p_id:full})});
+    out.textContent=s&&s[0]?T("Status: ","অবস্থা: ")+T(...(STAT[s[0].status]||STAT.new)):T("No report with that ID.","এই আইডিতে কোনো রিপোর্ট নেই।");}
+  catch(e){out.textContent=T("Couldn't check right now. Try again later.","এখন দেখা যাচ্ছে না। পরে চেষ্টা করুন।");}
+}
+
+/* ---------- language ---------- */
+function setLang(l){
+  const d=document.documentElement;d.dataset.lang=l;d.lang=l;try{localStorage.setItem("varabondhu-lang",l);}catch(e){}
+  $("lBn").classList.toggle("on",l==="bn");$("lEn").classList.toggle("on",l==="en");$("lBn").setAttribute("aria-pressed",l==="bn");$("lEn").setAttribute("aria-pressed",l==="en");
+  document.title=T("VaraBhai | Fair fares around Savar","ভাড়া ভাই | সাভারের ন্যায্য ভাড়া");
+  document.querySelectorAll("[data-ph-bn]").forEach(el=>el.placeholder=isBn()?el.dataset.phBn:el.dataset.phEn);
+  $("fromIn").placeholder=T("Search a place","জায়গা খুঁজুন");$("toIn").placeholder=T("Search a place","জায়গা খুঁজুন");
+  $("pplOut").textContent=num(state.people);
+  const st=$("status");if(st.dataset.en)st.textContent=T(st.dataset.en,st.dataset.bn);
+  renderAll();
+}
+
+/* ---------- events ---------- */
+$("lBn").onclick=()=>setLang("bn");$("lEn").onclick=()=>setLang("en");
+$("swapBtn").onclick=()=>{[state.from,state.to]=[state.to,state.from];renderPicks();resetResult();};
+$("vpick").addEventListener("click",e=>{const b=e.target.closest(".vp");if(!b)return;state.veh=b.dataset.v;renderVehPick();if(state.trip){state.trip.crowd=null;renderResult();loadCrowd(state.trip);}});
+$("pMinus").onclick=()=>{state.people=Math.max(1,state.people-1);$("pplOut").textContent=num(state.people);renderResult();};
+$("pPlus").onclick=()=>{state.people=Math.min(6,state.people+1);$("pplOut").textContent=num(state.people);renderResult();};
+$("lug").onchange=renderResult;
+$("goBtn").onclick=calculate;
+$("paidBtn").onclick=sharePaid;
+$("fixedGrid").addEventListener("click",e=>{const b=e.target.closest(".fx");if(!b)return;const f=DATA.fares[+b.dataset.i];state.from=f.from_place;state.to=f.to_place;if(f.vehicle_id)state.veh=f.vehicle_id;renderPicks();renderVehPick();location.hash="fare";setTimeout(calculate,300);});
+$("repJump").onclick=()=>{if(state.trip){$("rFrom").value=state.trip.from;$("rTo").value=state.trip.to;}$("rVeh").value=state.veh;setKind("overcharge");setTimeout(()=>{try{$("rAmt").focus({preventScroll:true});}catch(e){}},500);};
+$("kinds").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setKind(b.dataset.k);});
+$("camBtn").onclick=()=>$("camIn").click();$("galBtn").onclick=()=>$("galIn").click();
+$("camIn").onchange=e=>pickPhoto(e.target);$("galIn").onchange=e=>pickPhoto(e.target);
+$("prevX").onclick=clearPhoto;
+$("repForm").addEventListener("submit",submitReport);
+$("lookBtn").onclick=lookUp;$("lookIn").addEventListener("keydown",e=>{if(e.key==="Enter")lookUp();});
+$("yr").textContent=new Date().getFullYear();
+setWhenNow();setKind("overcharge");
+setLang(document.documentElement.dataset.lang);
+loadData();refreshMine();
+setInterval(tickClock,60000);
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>অ্যাডমিন | ভাড়া ভাই</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0B6B4F;--green-l:#E3F1EB;--red:#D7322B;--red-l:#FCE9E7;--gold-l:#FFF4D6;--ink:#16211C;--ink-2:#4A5751;--ink-3:#6F7C76;--paper:#fff;--mist:#F1F5F3;--line:#DCE4E0;--on-green:#fff}
+@media (prefers-color-scheme:dark){:root{--green:#2FB283;--green-l:#12302A;--red:#F0554D;--red-l:#3A1716;--gold-l:#3A2E0E;--ink:#ECF2EF;--ink-2:#B5C1BC;--ink-3:#8D9A94;--paper:#0F1714;--mist:#16211D;--line:#26342E;--on-green:#05261C;color-scheme:dark}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:var(--mist);color:var(--ink);font-size:16px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #F2A900;outline-offset:2px}
+[hidden]{display:none!important}
+.top{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top .in{max-width:1100px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:20px;margin-right:auto}
+.top h1 a{text-decoration:none;color:inherit}
+main{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px}
+.login{max-width:420px;margin:40px auto}
+.login h2{font-size:24px;margin-bottom:6px}
+.f{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.f label{font-size:14px;font-weight:600;color:var(--ink-2)}
+input,select,textarea{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);font-size:16px;min-height:44px;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--paper)}
+.btn.g{background:var(--green);color:var(--on-green)}.btn.r{background:var(--red);color:#fff}
+.btn.o{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{padding:6px 12px;min-height:38px;font-size:14px}
+.btn:disabled{opacity:.5}
+.msg{padding:10px 12px;border-radius:10px;font-weight:600;font-size:14px;margin:10px 0}
+.msg:empty{display:none}.msg.ok{background:var(--green-l);color:var(--green)}.msg.err{background:var(--red-l);color:var(--red)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;min-height:42px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tabs .n{font-weight:500;opacity:.75}
+.bar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.bar select{width:auto}
+.reports{display:grid;gap:14px}
+.rep{display:grid;grid-template-columns:140px 1fr;gap:16px}
+.rep .ph{width:140px;height:140px;border-radius:12px;background:var(--mist);display:grid;place-items:center;color:var(--ink-3);font-size:13px;overflow:hidden;cursor:zoom-in}
+.rep .ph img{width:100%;height:100%;object-fit:cover}
+.rep h3{font-size:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--mist);color:var(--ink-2)}
+.pill.new{background:var(--gold-l);color:var(--ink)}.pill.verified{background:var(--green-l);color:var(--green)}.pill.rejected{background:var(--red-l);color:var(--red)}
+.kv{font-size:14px;color:var(--ink-2);margin-top:4px}
+.kv b{color:var(--ink)}
+.desc{margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.acts input{flex:1 1 220px;min-height:38px;padding:6px 10px;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--paper);border-radius:12px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:middle}
+th{background:var(--mist);font-weight:700}
+td input,td select{min-height:38px;padding:6px 8px;font-size:14px}
+td.num input{width:90px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.empty{text-align:center;color:var(--ink-3);padding:30px;border:1.5px dashed var(--line);border-radius:12px}
+.hint{font-size:13px;color:var(--ink-3)}
+code{background:var(--mist);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.lb.open{display:flex}.lb img{max-width:100%;max-height:92vh;border-radius:10px}
+@media (max-width:600px){.rep{grid-template-columns:1fr}.rep .ph{width:100%;height:200px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <h1><a href="./">ভাড়া ভাই</a> · অ্যাডমিন</h1>
+  <span class="hint" id="who"></span>
+  <button class="btn o sm" id="outBtn" hidden>লগআউট</button>
+</div></header>
+
+<main>
+  <section class="card login" id="loginBox">
+    <h2 id="lTitle">অ্যাডমিন লগইন</h2>
+    <p class="hint" style="margin-bottom:14px" id="lSub">রিপোর্ট দেখা আর ভাড়া বদলানোর জন্য।</p>
+    <div class="f"><label for="em">ইমেইল</label><input id="em" type="email" autocomplete="email"></div>
+    <div class="f"><label for="pw">পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="current-password"></div>
+    <div class="msg" id="lMsg"></div>
+    <button class="btn g" id="lBtn" style="width:100%">লগইন</button>
+    <p class="hint" style="margin-top:14px">প্রথমবার? <button class="btn o sm" id="modeBtn" type="button">অ্যাকাউন্ট খুলুন</button></p>
+  </section>
+
+  <section class="card" id="notAdmin" hidden>
+    <h2 style="font-size:22px;margin-bottom:8px">এই অ্যাকাউন্ট এখনও অ্যাডমিন নয়</h2>
+    <p>অ্যাডমিন বানাতে Supabase-এর SQL Editor-এ এটা চালান, অথবা Claude-কে এই আইডিটা দিন:</p>
+    <p style="margin:10px 0"><code id="uid"></code></p>
+    <p><code id="sqlLine"></code></p>
+  </section>
+
+  <section id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="reports" aria-selected="true">রিপোর্ট <span class="n" id="nNew"></span></button>
+      <button role="tab" data-t="fares" aria-selected="false">নির্ধারিত ভাড়া</button>
+      <button role="tab" data-t="places" aria-selected="false">জায়গা</button>
+      <button role="tab" data-t="vehicles" aria-selected="false">যানবাহন ও রেট</button>
+      <button role="tab" data-t="paid" aria-selected="false">যাত্রীদের দেওয়া ভাড়া</button>
+    </div>
+    <div class="msg" id="aMsg"></div>
+
+    <div data-p="reports">
+      <div class="bar">
+        <select id="fStatus"><option value="new">নতুন</option><option value="verified">যাচাই হয়েছে</option><option value="rejected">বাতিল</option><option value="">সব</option></select>
+        <select id="fKind"><option value="">সব ধরন</option><option value="overcharge">বেশি ভাড়া</option><option value="misbehavior">খারাপ ব্যবহার</option><option value="other">অন্য</option></select>
+        <input id="fPlate" placeholder="গাড়ির নম্বর দিয়ে খুঁজুন" style="width:auto;flex:1 1 180px">
+        <button class="btn o sm" id="reload">রিফ্রেশ</button>
+      </div>
+      <div class="reports" id="repList"></div>
+    </div>
+
+    <div data-p="fares" hidden>
+      <p class="hint" style="margin-bottom:10px">যান খালি রাখলে সব যানের জন্য প্রযোজ্য। “দুই দিকেই” টিক দিলে উল্টো দিকেও একই ভাড়া।</p>
+      <div class="scroll"><table><thead><tr><th>কোথা থেকে</th><th>কোথায়</th><th>যান</th><th>ভাড়া ৳</th><th>দুই দিকেই</th><th></th></tr></thead><tbody id="fareRows"></tbody></table></div>
+    </div>
+
+    <div data-p="places" hidden>
+      <p class="hint" style="margin-bottom:10px">আইডি শুধু ছোট ইংরেজি অক্ষর, সংখ্যা আর হাইফেন (যেমন <code>gerua</code>)। “ম্যাপে খোঁজার নাম” দিয়ে দূরত্ব বের হয়।</p>
+      <div class="scroll"><table><thead><tr><th>আইডি</th><th>বাংলা নাম</th><th>ইংরেজি নাম</th><th>ম্যাপে খোঁজার নাম</th><th>ক্রম</th><th>চালু</th><th></th></tr></thead><tbody id="placeRows"></tbody></table></div>
+    </div>
+
+    <div data-p="vehicles" hidden>
+      <div class="scroll"><table><thead><tr><th>আইডি</th><th>বাংলা</th><th>ইংরেজি</th><th>শুরুর ভাড়া ৳</th><th>প্রতি কিমি ৳</th><th>গতি কিমি/ঘণ্টা</th><th>চালু</th><th></th></tr></thead><tbody id="vehRows"></tbody></table></div>
+    </div>
+
+    <div data-p="paid" hidden>
+      <p class="hint" style="margin-bottom:10px">গত ১২০ দিনে যাত্রীরা কোন রুটে কত দিয়েছেন। অস্বাভাবিক এন্ট্রি মুছে দিতে পারেন।</p>
+      <div class="scroll"><table><thead><tr><th>তারিখ</th><th>রুট</th><th>যান</th><th>৳</th><th></th></tr></thead><tbody id="paidRows"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script>
+{
+const sb=supabase.createClient("https://bmndfjgafyihqofcterm.supabase.co","eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJtbmRmamdhZnlpaHFvZmN0ZXJtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMzE0MDMsImV4cCI6MjExMTYwNzQwM30.5rj6Ae1Dk01vJ-noN6jbVxLNKdX0q9WvgiSiJZbkWD8");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const msg=(id,type,t)=>{const m=$(id);m.className="msg"+(type?" "+type:"");m.textContent=t||"";};
+const dt=s=>s?new Date(s).toLocaleString("bn-BD",{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}):"—";
+let signup=false,places=[],vehicles=[];
+const pn=id=>{const p=places.find(x=>x.id===id);return p?p.name_bn:(id||"—");};
+const vn=id=>{const v=vehicles.find(x=>x.id===id);return v?v.name_bn:(id||"যেকোনো");};
+const KIND={overcharge:"বেশি ভাড়া",misbehavior:"খারাপ ব্যবহার",other:"অন্য"},STAT={new:"নতুন",verified:"যাচাই হয়েছে",rejected:"বাতিল"};
+
+/* ---------- auth ---------- */
+$("modeBtn").onclick=()=>{signup=!signup;$("lTitle").textContent=signup?"অ্যাডমিন অ্যাকাউন্ট খুলুন":"অ্যাডমিন লগইন";$("lBtn").textContent=signup?"অ্যাকাউন্ট খুলুন":"লগইন";$("modeBtn").textContent=signup?"লগইনে ফিরুন":"অ্যাকাউন্ট খুলুন";msg("lMsg");};
+$("lBtn").onclick=async()=>{
+  const email=$("em").value.trim(),password=$("pw").value;
+  if(!email||password.length<8)return msg("lMsg","err","ইমেইল আর কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।");
+  $("lBtn").disabled=true;
+  const r=signup?await sb.auth.signUp({email,password}):await sb.auth.signInWithPassword({email,password});
+  $("lBtn").disabled=false;
+  if(r.error)return msg("lMsg","err",r.error.message==="Invalid login credentials"?"ইমেইল বা পাসওয়ার্ড মিলছে না।":r.error.message);
+  if(signup&&!r.data.session)return msg("lMsg","ok","ইমেইলে একটা নিশ্চিতকরণ লিংক গেছে। সেটা চেপে এসে লগইন করুন।");
+  start();
+};
+$("pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("lBtn").click();});
+$("outBtn").onclick=async()=>{await sb.auth.signOut();location.reload();};
+
+async function start(){
+  const {data:{user}}=await sb.auth.getUser();
+  if(!user){$("loginBox").hidden=false;return;}
+  $("loginBox").hidden=true;$("outBtn").hidden=false;$("who").textContent=user.email;
+  const {data:isAdmin}=await sb.rpc("is_admin");
+  if(!isAdmin){$("notAdmin").hidden=false;$("uid").textContent=user.id;$("sqlLine").textContent="insert into public.admins (user_id) values ('"+user.id+"');";return;}
+  $("app").hidden=false;
+  await loadRef();loadReports();
+}
+
+/* ---------- tabs ---------- */
+document.querySelector(".tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll("[data-p]").forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);
+  msg("aMsg");
+  ({reports:loadReports,fares:loadFares,places:renderPlaces,vehicles:renderVehicles,paid:loadPaid})[b.dataset.t]();
+});
+async function loadRef(){
+  const [p,v]=await Promise.all([sb.from("places").select("*").order("sort"),sb.from("vehicles").select("*").order("sort")]);
+  places=p.data||[];vehicles=v.data||[];
+}
+
+/* ---------- reports ---------- */
+async function loadReports(){
+  let q=sb.from("reports").select("*").order("created_at",{ascending:false}).limit(100);
+  if($("fStatus").value)q=q.eq("status",$("fStatus").value);
+  if($("fKind").value)q=q.eq("kind",$("fKind").value);
+  const plate=$("fPlate").value.trim();if(plate)q=q.ilike("plate_no","%"+plate.replace(/[%_]/g,"")+"%");
+  const {data,error}=await q;
+  const {count}=await sb.from("reports").select("id",{count:"exact",head:true}).eq("status","new");
+  $("nNew").textContent=count?"("+count+")":"";
+  const box=$("repList");
+  if(error){box.innerHTML="";return msg("aMsg","err",error.message);}
+  if(!data.length){box.innerHTML='<div class="empty">এই ফিল্টারে কোনো রিপোর্ট নেই।</div>';return;}
+  box.innerHTML=data.map(r=>'<article class="card rep" data-id="'+esc(r.id)+'">'+
+    '<div class="ph" data-path="'+esc(r.photo_path||"")+'">'+(r.photo_path?'লোড হচ্ছে…':'ছবি নেই')+'</div>'+
+    '<div><h3>'+esc(KIND[r.kind]||r.kind)+(r.plate_no?' · '+esc(r.plate_no):'')+' <span class="pill '+esc(r.status)+'">'+esc(STAT[r.status])+'</span></h3>'+
+    '<div class="kv">'+esc(pn(r.from_place))+' → '+esc(pn(r.to_place))+' · '+esc(vn(r.vehicle_id))+(r.amount_asked!=null?' · চেয়েছে <b>৳'+esc(r.amount_asked)+'</b>':'')+'</div>'+
+    '<div class="kv">ঘটনা: '+esc(dt(r.happened_at))+' · জমা: '+esc(dt(r.created_at))+(r.contact?' · যোগাযোগ: <b>'+esc(r.contact)+'</b>':'')+' · আইডি <code>'+esc(r.id.slice(0,8))+'</code></div>'+
+    '<p class="desc">'+esc(r.description)+'</p>'+
+    '<div class="acts"><input class="note" placeholder="অ্যাডমিন নোট (শুধু আপনি দেখবেন)" value="'+esc(r.admin_note||"")+'" maxlength="500">'+
+    '<button class="btn g sm" data-a="verified">যাচাই হয়েছে</button><button class="btn o sm" data-a="rejected">বাতিল</button>'+(r.status!=="new"?'<button class="btn o sm" data-a="new">নতুন করুন</button>':'')+'<button class="btn r sm" data-a="delete">মুছুন</button></div></div></article>').join("");
+  box.querySelectorAll(".ph[data-path]").forEach(async el=>{
+    const p=el.dataset.path;if(!p)return;
+    const {data:s}=await sb.storage.from("report-photos").createSignedUrl(p,600);
+    if(s){el.innerHTML='<img alt="রিপোর্টের ছবি" src="'+esc(s.signedUrl)+'">';el.onclick=()=>{$("lbImg").src=s.signedUrl;$("lb").classList.add("open");};}else el.textContent="ছবি পাওয়া যায়নি";
+  });
+}
+$("repList").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-a]");if(!b)return;
+  const card=b.closest(".rep"),id=card.dataset.id,a=b.dataset.a;
+  b.disabled=true;
+  if(a==="delete"){
+    if(!card.querySelector(".confirm")){b.disabled=false;b.textContent="নিশ্চিত? আবার চাপুন";b.classList.add("confirm");return;}
+    const path=card.querySelector(".ph").dataset.path;
+    if(path)await sb.storage.from("report-photos").remove([path]);
+    const {error}=await sb.from("reports").delete().eq("id",id);
+    if(error)return msg("aMsg","err",error.message);
+    msg("aMsg","ok","রিপোর্ট মুছে ফেলা হয়েছে।");return loadReports();
+  }
+  const {error}=await sb.from("reports").update({status:a,admin_note:card.querySelector(".note").value.trim()||null,reviewed_at:a==="new"?null:new Date().toISOString()}).eq("id",id);
+  if(error){b.disabled=false;return msg("aMsg","err",error.message);}
+  msg("aMsg","ok","অবস্থা বদলানো হয়েছে: "+STAT[a]);loadReports();
+});
+["fStatus","fKind"].forEach(id=>$(id).onchange=loadReports);
+$("fPlate").addEventListener("keydown",e=>{if(e.key==="Enter")loadReports();});
+$("reload").onclick=loadReports;
+$("lb").onclick=()=>$("lb").classList.remove("open");
+
+/* ---------- fares ---------- */
+const placeOpts=sel=>places.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===sel?' selected':'')+'>'+esc(p.name_bn)+'</option>').join("");
+const vehOpts=sel=>'<option value="">যেকোনো</option>'+vehicles.map(v=>'<option value="'+esc(v.id)+'"'+(v.id===sel?' selected':'')+'>'+esc(v.name_bn)+'</option>').join("");
+async function loadFares(){
+  const {data,error}=await sb.from("fares").select("*").order("from_place").order("to_place");
+  if(error)return msg("aMsg","err",error.message);
+  const row=f=>'<tr data-id="'+(f.id||"")+'"><td><select class="fF">'+placeOpts(f.from_place)+'</select></td><td><select class="fT">'+placeOpts(f.to_place)+'</select></td><td><select class="fV">'+vehOpts(f.vehicle_id)+'</select></td><td class="num"><input class="fA" type="number" min="0" value="'+esc(f.amount==null?"":f.amount)+'"></td><td><input class="fB" type="checkbox" style="width:22px;min-height:22px"'+(f.both_ways?' checked':'')+'></td><td><button class="btn g sm" data-a="save">'+(f.id?'সংরক্ষণ':'যোগ করুন')+'</button>'+(f.id?' <button class="btn r sm" data-a="del">মুছুন</button>':'')+'</td></tr>';
+  $("fareRows").innerHTML=data.map(row).join("")+row({from_place:"diu-campus",to_place:"",vehicle_id:null,amount:null,both_ways:false});
+}
+$("fareRows").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const tr=b.closest("tr"),id=tr.dataset.id;
+  if(b.dataset.a==="del"){const {error}=await sb.from("fares").delete().eq("id",id);if(error)return msg("aMsg","err",error.message);msg("aMsg","ok","ভাড়া মুছে ফেলা হয়েছে।");return loadFares();}
+  const rec={from_place:tr.querySelector(".fF").value,to_place:tr.querySelector(".fT").value,vehicle_id:tr.querySelector(".fV").value||null,amount:Math.round(+tr.querySelector(".fA").value),both_ways:tr.querySelector(".fB").checked};
+  if(rec.from_place===rec.to_place)return msg("aMsg","err","কোথা থেকে আর কোথায় একই হতে পারে না।");
+  if(!(rec.amount>=0)||tr.querySelector(".fA").value==="")return msg("aMsg","err","ভাড়ার পরিমাণ দিন।");
+  const {error}=id?await sb.from("fares").update(rec).eq("id",id):await sb.from("fares").insert(rec);
+  if(error)return msg("aMsg","err",error.code==="23505"?"এই রুট ও যানের ভাড়া আগে থেকেই আছে।":error.message);
+  msg("aMsg","ok","ভাড়া সংরক্ষিত হয়েছে। সাইটে সাথে সাথে দেখাবে।");loadFares();
+});
+
+/* ---------- places ---------- */
+function renderPlaces(){
+  const row=p=>'<tr data-id="'+esc(p.id||"")+'"><td><input class="pI" value="'+esc(p.id||"")+'"'+(p.id?' disabled':'')+' style="width:130px"></td><td><input class="pB" value="'+esc(p.name_bn||"")+'"></td><td><input class="pE" value="'+esc(p.name_en||"")+'"></td><td><input class="pQ" value="'+esc(p.search_q||"")+'" placeholder="যেমন Gerua, Savar, Bangladesh"></td><td class="num"><input class="pS" type="number" value="'+esc(p.sort==null?100:p.sort)+'" style="width:70px"></td><td><input class="pA" type="checkbox" style="width:22px;min-height:22px"'+(p.active!==false?' checked':'')+'></td><td><button class="btn g sm">'+(p.id?'সংরক্ষণ':'যোগ করুন')+'</button></td></tr>';
+  $("placeRows").innerHTML=places.map(row).join("")+row({});
+}
+$("placeRows").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const tr=b.closest("tr"),old=tr.dataset.id;
+  const rec={name_bn:tr.querySelector(".pB").value.trim(),name_en:tr.querySelector(".pE").value.trim(),search_q:tr.querySelector(".pQ").value.trim()||null,sort:+tr.querySelector(".pS").value||100,active:tr.querySelector(".pA").checked};
+  if(rec.name_bn.length<2||rec.name_en.length<2)return msg("aMsg","err","বাংলা আর ইংরেজি দুই নামই দিন।");
+  let error;
+  if(old)({error}=await sb.from("places").update(rec).eq("id",old));
+  else{rec.id=tr.querySelector(".pI").value.trim().toLowerCase();if(!/^[a-z0-9-]{2,40}$/.test(rec.id))return msg("aMsg","err","আইডিতে শুধু ছোট ইংরেজি অক্ষর, সংখ্যা আর হাইফেন দিন।");({error}=await sb.from("places").insert(rec));}
+  if(error)return msg("aMsg","err",error.code==="23505"?"এই আইডি আগে থেকেই আছে।":error.message);
+  msg("aMsg","ok","জায়গা সংরক্ষিত হয়েছে।");await loadRef();renderPlaces();
+});
+
+/* ---------- vehicles ---------- */
+function renderVehicles(){
+  $("vehRows").innerHTML=vehicles.map(v=>'<tr data-id="'+esc(v.id)+'"><td>'+esc(v.id)+'</td><td><input class="vB" value="'+esc(v.name_bn)+'"></td><td><input class="vE" value="'+esc(v.name_en)+'"></td><td class="num"><input class="vBase" type="number" min="0" value="'+esc(v.base_fare)+'"></td><td class="num"><input class="vKm" type="number" min="0" step="0.5" value="'+esc(v.per_km)+'"></td><td class="num"><input class="vSp" type="number" min="1" value="'+esc(v.speed_kmh)+'"></td><td><input class="vA" type="checkbox" style="width:22px;min-height:22px"'+(v.active?' checked':'')+'></td><td><button class="btn g sm">সংরক্ষণ</button></td></tr>').join("");
+}
+$("vehRows").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const tr=b.closest("tr");
+  const rec={name_bn:tr.querySelector(".vB").value.trim(),name_en:tr.querySelector(".vE").value.trim(),base_fare:Math.round(+tr.querySelector(".vBase").value),per_km:+tr.querySelector(".vKm").value,speed_kmh:+tr.querySelector(".vSp").value,active:tr.querySelector(".vA").checked};
+  const {error}=await sb.from("vehicles").update(rec).eq("id",tr.dataset.id);
+  if(error)return msg("aMsg","err",error.message);
+  msg("aMsg","ok","রেট সংরক্ষিত হয়েছে।");await loadRef();renderVehicles();
+});
+
+/* ---------- paid fares ---------- */
+async function loadPaid(){
+  const since=new Date(Date.now()-120*864e5).toISOString();
+  const {data,error}=await sb.from("paid_fares").select("*").gte("created_at",since).order("created_at",{ascending:false}).limit(300);
+  if(error)return msg("aMsg","err",error.message);
+  $("paidRows").innerHTML=data.length?data.map(p=>'<tr data-id="'+p.id+'"><td>'+esc(dt(p.created_at))+'</td><td>'+esc(pn(p.from_place))+' → '+esc(pn(p.to_place))+'</td><td>'+esc(vn(p.vehicle_id))+'</td><td>৳'+esc(p.amount)+'</td><td><button class="btn r sm">মুছুন</button></td></tr>').join(""):'<tr><td colspan="5" class="hint">এখনও কোনো এন্ট্রি নেই।</td></tr>';
+}
+$("paidRows").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const {error}=await sb.from("paid_fares").delete().eq("id",b.closest("tr").dataset.id);if(error)return msg("aMsg","err",error.message);loadPaid();});
+
+start();
+}
+</script>
+</body>
+</html>
