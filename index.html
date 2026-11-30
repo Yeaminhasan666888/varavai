@@ -51,7 +51,7 @@ a{color:inherit}
 .top.scrolled{border-bottom-color:var(--line)}
 .top .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px}
-.logo{width:32px;height:32px;border-radius:9px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-size:18px;font-weight:700}
+.logo{width:34px;height:34px;flex:none;display:block}
 .nav{display:flex;gap:2px;margin-left:16px}
 .nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink-2);padding:8px 12px;border-radius:999px;transition:color .15s,background .15s}
 .nav a:hover{color:var(--ink);background:var(--bg-2)}
@@ -405,7 +405,7 @@ footer .inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#fare"><span class="logo">৳</span><span class="bn">ভাড়া ভাই</span><span class="en">VaraBhai</span></a>
+    <a class="brand" href="#fare"><svg class="logo" viewBox="4 4 56 56" aria-hidden="true"><path d="M14 50 C14 38 25 35 32 34" fill="none" stroke="#00A884" stroke-width="11" stroke-linecap="round"/><path d="M32 34 C40 33 47 27 48 17" fill="none" stroke="#FF5A47" stroke-width="11" stroke-linecap="round"/><path d="M14 50 C14 38 25 35 32 34 C40 33 47 27 48 17" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/><path d="M40 18 L48 10 L56 18" fill="none" stroke="#FF5A47" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14" cy="51" r="3.4" fill="#FFC21A"/></svg><span class="bn">ভাড়া ভাই</span><span class="en">VaraBhai</span></a>
     <nav class="nav" aria-label="Main" id="nav">
       <a href="#fare"><span class="bn">ভাড়া</span><span class="en">Fare</span></a>
       <a href="#fixed"><span class="bn">নির্ধারিত ভাড়া</span><span class="en">Fixed fares</span></a>
