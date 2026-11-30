@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0B6B4F" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1714" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1210" media="(prefers-color-scheme: dark)">
 <meta name="description" content="ভাড়া ভাই: সাভার ও ডিআইইউ এলাকায় রিকশা, সিএনজি, বাইক ও গাড়ির ন্যায্য ভাড়া ওঠার আগেই জানুন। বেশি ভাড়া বা খারাপ ব্যবহারের রিপোর্ট করুন।">
 <title>ভাড়া ভাই | VaraBhai</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -15,270 +15,377 @@
 if(l!=="en")l="bn";var d=document.documentElement;d.setAttribute("data-lang",l);d.lang=l;})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/*
+VOICE  calm, plain, trustworthy: a fare guide you can glance at on the street
+IDEA   the route itself: point A, a road, point B, and a price at the end
+PICTURE an animated route line in the hero, a rickshaw riding it, the fare appearing at the destination
+COLOUR white ground, near-black ink, one bottle-green accent; red only for danger and errors
+TYPE   Hind Siliguri throughout, four sizes; LAYOUT single 1120px column, generous air, hairline dividers instead of boxes
+*/
 :root{
-  --green:#0B6B4F;--green-d:#08513C;--green-l:#E3F1EB;
-  --red:#D7322B;--red-l:#FCE9E7;
-  --gold:#F2A900;--gold-l:#FFF4D6;
-  --ink:#16211C;--ink-2:#4A5751;--ink-3:#6F7C76;
-  --paper:#FFFFFF;--mist:#F1F5F3;--line:#DCE4E0;
-  --plate:#FFFFFF;--on-green:#fff;
-  --trim:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--gold) 10px 20px,var(--green) 20px 30px,var(--paper) 30px 34px);
-  --r-lg:22px;
-  --bn:"Hind Siliguri","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif;
-  --en:"Bricolage Grotesque","Hind Siliguri",system-ui,sans-serif;
+  --bg:#FFFFFF;--bg-2:#F6F7F6;--ink:#121714;--ink-2:#4B5550;--ink-3:#77817C;--line:#E7EAE8;
+  --acc:#0B6B4F;--acc-2:#0A5A43;--acc-soft:#E8F3EE;--on-acc:#fff;
+  --red:#C9302A;--red-soft:#FBECEB;--gold:#E7A400;--gold-soft:#FFF6DD;
+  --r:14px;--r-lg:20px;
+  --f:"Hind Siliguri","Noto Sans Bengali","Nirmala UI",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
-  --green:#2FB283;--green-d:#5CCB9F;--green-l:#12302A;
-  --red:#F0554D;--red-l:#3A1716;--gold:#F5B82E;--gold-l:#3A2E0E;
-  --ink:#ECF2EF;--ink-2:#B5C1BC;--ink-3:#8D9A94;
-  --paper:#0F1714;--mist:#16211D;--line:#26342E;--plate:#F7F9F8;--on-green:#05261C;color-scheme:dark}}
+  --bg:#0E1210;--bg-2:#151A17;--ink:#EDF1EF;--ink-2:#B4BDB8;--ink-3:#8A9590;--line:#242B27;
+  --acc:#3CC291;--acc-2:#62D3A9;--acc-soft:#123026;--on-acc:#05231A;
+  --red:#F2665F;--red-soft:#351715;--gold:#F2B83A;--gold-soft:#2F2611;color-scheme:dark}}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{font-family:var(--bn);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 html[data-lang="bn"] .en,html[data-lang="en"] .bn{display:none!important}
-h1,h2,h3{line-height:1.15;font-weight:700;text-wrap:balance}
-html[data-lang="en"] h1,html[data-lang="en"] h2{font-family:var(--en);letter-spacing:-.02em}
+h1,h2,h3{line-height:1.12;font-weight:700;text-wrap:balance;letter-spacing:-.01em}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:2.5px solid var(--acc);outline-offset:2px;border-radius:8px}
 [hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 
 /* header */
-.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:18px;height:68px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:0 0 auto}
-.mark{width:38px;height:38px;border-radius:11px;background:var(--green);display:grid;place-items:center;position:relative;overflow:hidden}
-.mark:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--trim)}
-.mark b{color:#fff;font-size:21px;font-weight:700;margin-top:-5px}
-.word{font-weight:700;font-size:23px}
-.nav{display:flex;gap:4px;margin-left:12px}
-.nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2);padding:8px 12px;border-radius:999px}
-.nav a:hover{background:var(--mist);color:var(--ink)}
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px}
+.logo{width:32px;height:32px;border-radius:9px;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;font-size:18px;font-weight:700}
+.nav{display:flex;gap:2px;margin-left:16px}
+.nav a{text-decoration:none;font-size:15px;font-weight:500;color:var(--ink-2);padding:8px 12px;border-radius:999px;transition:color .15s,background .15s}
+.nav a:hover{color:var(--ink);background:var(--bg-2)}
+.nav a.on{color:var(--ink);background:var(--bg-2)}
 .tools{margin-left:auto;display:flex;align-items:center;gap:8px}
-.seg{display:flex;border:1.5px solid var(--line);border-radius:999px;padding:2px}
-.seg button{border:0;background:none;padding:6px 12px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;color:var(--ink-3);min-height:36px}
-.seg button.on{background:var(--ink);color:var(--paper)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;min-height:46px;font-weight:700;font-size:16px;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s}
+.lang{display:flex;background:var(--bg-2);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink-3);min-height:34px}
+.lang button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;min-height:48px;font-weight:600;font-size:16px;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s,border-color .15s}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.55;cursor:wait}
-.btn-ink{background:var(--ink);color:var(--paper)}
-.btn-ink:hover{background:var(--green)}
-.btn-green{background:var(--green);color:var(--on-green)}
-.btn-green:hover{background:var(--green-d)}
-.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-.btn-ghost:hover{border-color:var(--ink)}
-.btn-sm{padding:8px 14px;font-size:14px;border-radius:10px;min-height:40px}
+.btn-acc{background:var(--acc);color:var(--on-acc)}
+.btn-acc:hover{background:var(--acc-2)}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.btn-line{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink-3)}
+.btn-sm{padding:8px 14px;font-size:14px;min-height:40px;border-radius:10px}
+.link{color:var(--acc);font-weight:600;text-decoration:none}
+.link:hover{text-decoration:underline}
 
 /* hero */
-.hero{padding:52px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 470px;gap:56px;align-items:start}
-.hero h1{font-size:clamp(40px,5.6vw,66px);margin-top:6px}
-html[data-lang="en"] .hero h1{font-weight:800}
-.lede{font-size:19px;color:var(--ink-2);max-width:30em;margin:20px 0 28px}
-.where{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--green);background:var(--green-l);padding:6px 14px 6px 10px;border-radius:999px}
-.where svg{width:16px;height:16px}
-.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
-.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:24px;border-top:1px dashed var(--line)}
-.facts div{font-size:14px;color:var(--ink-3);line-height:1.35}
-.facts b{display:block;font-size:26px;color:var(--ink)}
+.hero{padding:56px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:64px;align-items:start}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+.hero h1{font-size:clamp(38px,5.2vw,60px);margin:16px 0 18px}
+.lede{font-size:18px;color:var(--ink-2);max-width:31em}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--ink-3)}
+.meta b{color:var(--ink);font-weight:600}
 
-/* rickshaw-trim fare card */
-.trim{background:var(--trim);padding:7px;border-radius:calc(var(--r-lg) + 7px);box-shadow:0 30px 60px -30px rgba(11,107,79,.45)}
-.fc{background:var(--paper);border-radius:var(--r-lg);padding:24px}
-.fc h2{font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.fc h2 small{font-size:13px;font-weight:500;color:var(--ink-3);font-family:var(--bn);text-align:right}
-.route{margin:18px 0 6px;position:relative;border:1.5px solid var(--line);border-radius:14px}
-.route .row{display:flex;align-items:center;gap:12px;padding:6px 56px 6px 14px;position:relative}
-.route .row+.row{border-top:1.5px solid var(--line)}
-.dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px;border:3px solid var(--green)}
-.row.to .dot{border-radius:3px;border-color:var(--red)}
-.route label{font-size:12px;color:var(--ink-3);display:block;line-height:1;margin-top:6px}
-.pick{width:100%;border:0;background:transparent;font-weight:600;font-size:17px;padding:2px 0 6px;outline:none}
-.pick::placeholder{color:var(--ink-3);font-weight:500}
-.sugg{position:absolute;left:8px;right:8px;top:100%;z-index:20;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35);max-height:260px;overflow:auto;padding:4px}
-.sugg button{display:flex;justify-content:space-between;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:16px;min-height:44px;align-items:center}
+/* 3D route stage */
+.stage{--s:1;--rx:0deg;--ry:0deg;position:relative;margin-top:calc(16px + 64px * var(--s));max-width:600px;height:calc(370px * var(--s));perspective:1100px}
+.scaler{position:absolute;left:50%;top:50%;width:520px;height:320px;margin:-160px 0 0 -260px;transform:scale(var(--s));transform-style:preserve-3d}
+.plane{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(calc(54deg + var(--rx))) rotateZ(calc(-28deg + var(--ry)));transition:transform .5s cubic-bezier(.2,.8,.2,1);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 0 10px}}
+.slab{position:absolute;inset:0;border-radius:34px;background:linear-gradient(135deg,var(--bg) 0%,var(--bg-2) 100%);border:1px solid var(--line);
+  box-shadow:0 1px 0 var(--line),0 2px 0 var(--line),0 3px 0 var(--line),0 4px 0 var(--line),0 5px 0 var(--line),0 6px 0 var(--line),0 7px 0 var(--line),0 8px 0 var(--line),0 40px 50px -20px rgba(10,40,30,.28)}
+.road{position:absolute;inset:0;overflow:visible}
+.ra-road{fill:none;stroke:var(--line);stroke-width:18;stroke-linecap:round}
+.ra-dash{fill:none;stroke:var(--bg);stroke-width:2;stroke-dasharray:8 12;stroke-linecap:round}
+.ra-line{fill:none;stroke:var(--acc);stroke-width:6;stroke-linecap:round;stroke-dasharray:var(--len,560);stroke-dashoffset:var(--len,560);animation:draw 1.8s cubic-bezier(.6,.05,.25,1) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.probe{position:absolute;width:0;height:0}
+.probe .shadow{position:absolute;left:-18px;top:-9px;width:36px;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.25),transparent);opacity:0;animation:fade .5s ease forwards}
+.pa .shadow{animation-delay:.15s}.pb .shadow{animation-delay:1.9s}
+.ra-pulse{fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-dasharray:56px calc(var(--len,560) * 1px);stroke-dashoffset:56px;opacity:0;filter:drop-shadow(0 0 5px var(--acc)) drop-shadow(0 0 12px var(--acc));animation:pulseRun 3.4s cubic-bezier(.45,0,.55,1) 2.2s infinite}
+.ra-pulse.p2{stroke-width:2;stroke-dasharray:14px calc(var(--len,560) * 1px);stroke-dashoffset:14px;animation-delay:3.9s;filter:drop-shadow(0 0 3px var(--acc))}
+@keyframes pulseRun{0%{stroke-dashoffset:56px;opacity:0}8%{opacity:1}88%{opacity:1}100%{stroke-dashoffset:calc(var(--len,560) * -1px);opacity:0}}
+.dot3d{position:relative}
+.dot3d:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--acc);opacity:0;animation:ring 2.4s ease-out 1s infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+@keyframes rideFade{0%,100%{opacity:0}8%,88%{opacity:1}}
+@keyframes fade{to{opacity:1}}
+.ov{position:absolute;inset:0;pointer-events:none}
+.o{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%;transform:translate(-50%,-100%) scale(var(--s));will-change:left,top}
+.o-a{opacity:0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) .15s forwards;transform-origin:50% 11px;transform:translate(-50%,-11px) scale(var(--s))}
+.o-b{opacity:0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) 1.9s forwards}
+@keyframes pop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+.dot3d{width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--acc);box-shadow:0 3px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+.lbl3d{position:absolute;top:100%;margin-top:6px;font-size:14px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.o-b .lbl3d{left:calc(100% + 6px);top:auto;bottom:4px;margin:0}
+.pin3d{width:36px;height:48px;filter:drop-shadow(0 4px 0 rgba(0,0,0,.18));display:block}
+.pin3d path{fill:var(--ink)}.pin3d circle{fill:var(--bg)}
+.tag3d{position:relative;margin-bottom:10px;background:var(--ink);color:var(--bg);font-weight:700;font-size:18px;padding:5px 14px;border-radius:10px;white-space:nowrap;opacity:0;animation:pop .45s cubic-bezier(.3,1.6,.5,1) 2.2s forwards;box-shadow:0 5px 0 color-mix(in srgb,var(--ink) 55%,var(--bg)),0 14px 18px -8px rgba(0,0,0,.35)}
+.tag3d:after{content:"";position:absolute;left:50%;bottom:-5px;width:10px;height:10px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.tag3d span{display:inline-block;position:relative}
+.tag3d.flip span{animation:tick .45s ease}
+@keyframes tick{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
+
+/* calculator card */
+.calc{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 24px 48px -28px rgba(11,50,38,.28);opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.8,.2,1) .15s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.calc-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:16px}
+.calc-h h2{font-size:20px}
+.calc-h small{font-size:13px;color:var(--ink-3)}
+.clock-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:2px}
+.fields{position:relative;background:var(--bg-2);border-radius:var(--r)}
+.fld{display:flex;align-items:center;gap:12px;padding:10px 54px 10px 16px;position:relative}
+.fld+.fld{border-top:1px solid var(--line)}
+.fld .mk{width:10px;height:10px;border-radius:50%;border:2.5px solid var(--acc);flex:0 0 10px}
+.fld.to .mk{border-color:var(--ink);border-radius:2px}
+.fld label{display:block;font-size:12px;color:var(--ink-3);line-height:1.2}
+.pick{width:100%;border:0;background:transparent;font-weight:600;font-size:17px;padding:1px 0 2px;outline:none}
+.pick::placeholder{color:var(--ink-3);font-weight:400}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px -16px rgba(0,0,0,.3);max-height:264px;overflow:auto;padding:4px}
+.sugg button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:8px;cursor:pointer;font-size:16px;min-height:44px}
 .sugg button small{color:var(--ink-3);font-size:13px}
-.sugg button:hover,.sugg button.hi{background:var(--mist)}
-.sugg .none{padding:10px 12px;color:var(--ink-3);font-size:14px}
-.swap{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center;z-index:2}
-.swap svg{width:18px;height:18px}
-.lbl{font-size:14px;font-weight:600;color:var(--ink-2);margin:16px 0 8px}
-.vpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px}
-.vp{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13.5px;font-weight:600;cursor:pointer;color:var(--ink-2);min-height:64px}
-.vp svg{width:26px;height:26px}
-.vp[aria-pressed="true"]{border-color:var(--green);background:var(--green-l);color:var(--green)}
+.sugg .sg-fx{color:var(--acc);font-weight:700;font-size:14px}
+.sugg button:hover,.sugg button.hi{background:var(--bg-2)}
+.sugg .none{padding:12px;color:var(--ink-3);font-size:14px}
+.swap{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center;z-index:2;transition:transform .3s}
+.swap:hover{transform:translateY(-50%) rotate(180deg)}
+.swap svg{width:17px;height:17px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--ink-2);cursor:pointer;min-height:32px}
+.chips button:hover{border-color:var(--acc);color:var(--acc)}
+.lbl{font-size:13px;font-weight:500;color:var(--ink-3);margin:16px 0 8px}
+.vpick{display:grid;grid-template-columns:repeat(auto-fit,minmax(54px,1fr));gap:6px}
+.vp{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13.5px;font-weight:500;cursor:pointer;color:var(--ink-2);min-height:66px;transition:border-color .15s,background .15s,color .15s}
+.vp svg{width:24px;height:24px}
+.vp:hover{border-color:var(--ink-3)}
+.vp[aria-pressed="true"]{border-color:var(--acc);background:var(--acc-soft);color:var(--acc);font-weight:600}
 .opts{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:14px 0 16px;flex-wrap:wrap}
 .people{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
-.step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px}
-.step button{width:40px;height:40px;border:0;background:none;cursor:pointer;font-size:18px;font-weight:700}
-.step output{min-width:22px;text-align:center;font-weight:700}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px}
+.step button{width:38px;height:38px;border:0;background:none;cursor:pointer;font-size:18px}
+.step output{min-width:20px;text-align:center;font-weight:600}
 .chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);cursor:pointer}
-.chk input{width:20px;height:20px;accent-color:var(--green);flex:0 0 20px}
+.chk input{width:18px;height:18px;accent-color:var(--acc);flex:0 0 18px}
 .go{width:100%}
 .status{font-size:14px;color:var(--red);margin-top:8px}
 .status:empty{display:none}
 
-/* number plate result */
-.result{margin-top:18px}
-.result.show{animation:plateIn .35s ease}
-@keyframes plateIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.plate{background:var(--plate);color:#111;border:3px solid #111;border-radius:12px;padding:10px 16px 12px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4.5px #111}
-.plate .pl-top{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;border-bottom:1.5px solid #111;padding-bottom:4px;color:#333}
-.plate .amt{font-size:48px;font-weight:700;line-height:1;white-space:nowrap}
-.plate .lab{font-size:13px;color:#444}
-.plate .pp{font-size:14px;text-align:right;color:#333;line-height:1.3}
-.plate .pp b{display:block;font-size:20px;color:#111;white-space:nowrap}
-.tag-fixed{display:inline-block;background:#111;color:#fff;border-radius:6px;font-size:12px;padding:1px 7px;margin-left:6px;vertical-align:2px}
-.trip-meta{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--ink-2);margin:12px 2px}
-.trip-meta b{color:var(--ink)}
-.crowd{background:var(--gold-l);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+/* result */
+.result{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.result.show .amt{animation:tick .45s ease}
+.res-top{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--ink-3)}
+.res-main{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:6px 0 4px}
+.amt{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.res-lab{font-size:14px;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+.badge{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--acc-soft);color:var(--acc)}
+.pp{text-align:right;font-size:13px;color:var(--ink-3);line-height:1.3}
+.pp b{display:block;font-size:20px;color:var(--ink);white-space:nowrap}
+.trip-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--ink-3);margin:10px 0}
+.trip-meta b{color:var(--ink);font-weight:600}
+.crowd{background:var(--gold-soft);border-radius:10px;padding:9px 12px;font-size:14px;margin-bottom:10px}
 .crowd:empty{display:none}
-details.bd{border:1.5px solid var(--line);border-radius:12px;padding:0 14px}
-details.bd summary{cursor:pointer;padding:11px 0;font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;min-height:44px;align-items:center}
+details.bd{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+details.bd summary{cursor:pointer;padding:10px 0;font-weight:500;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:44px}
 details.bd summary::-webkit-details-marker{display:none}
-details.bd summary:after{content:"+";font-weight:700;color:var(--ink-3)}
-details.bd[open] summary:after{content:"–"}
-.bdr{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:15px}
+details.bd summary:after{content:"";width:8px;height:8px;border-right:1.8px solid var(--ink-3);border-bottom:1.8px solid var(--ink-3);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.bd[open] summary:after{transform:rotate(-135deg)}
+.bdr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:15px}
 .bdr small{display:block;color:var(--ink-3);font-size:13px}
-.bdr b{white-space:nowrap}
+.bdr b{white-space:nowrap;font-weight:600}
 .bdr.zero{color:var(--ink-3)}
+#bdBody{padding-bottom:8px}
 .paid{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;font-size:14px;color:var(--ink-2)}
-.paid input{width:110px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--paper);font-size:16px;min-height:40px}
-.paid .ok{color:var(--green);font-weight:600}
+.paid input{width:100px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);font-size:16px;min-height:40px}
+.paid .ok{color:var(--acc);font-weight:500}
 .res-acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.res-acts .btn{flex:1 1 130px}
+.res-acts .btn{flex:1 1 120px}
 .note{font-size:13px;color:var(--ink-3);margin-top:10px;line-height:1.5}
 
 /* sections */
-section.s{padding:84px 0}
-section.alt{background:var(--mist)}
-.sh{max-width:640px;margin-bottom:36px}
-.sh h2{font-size:clamp(30px,3.6vw,42px)}
-.sh p{color:var(--ink-2);margin-top:10px;font-size:18px}
-.fixed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
-.fx{background:var(--plate);color:#111;border:2.5px solid #111;border-radius:12px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:transform .12s}
-.fx:hover{transform:translateY(-3px)}
-.fx span{font-size:13px;color:#555;border-bottom:1.5px solid #111;padding-bottom:4px;margin-bottom:4px}
-.fx b{font-size:20px}
-.fx strong{font-size:34px;line-height:1.1}
-.fx em{font-style:normal;font-size:13px;color:#555}
-.muted{color:var(--ink-3);font-size:15px}
-.veh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
-.vh{padding:22px 18px;border-right:1px solid var(--line)}
-.vh:first-child{padding-left:0}
-.vh:last-child{border-right:0}
-.vh svg{width:40px;height:40px;color:var(--green)}
-.vh h3{font-size:22px;margin:10px 0 2px}
-.vh .rate{font-size:15px;color:var(--ink-2)}
-.vh .rate b{color:var(--ink);font-size:18px;white-space:nowrap}
-.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px}
-.rules h3{font-size:18px;display:flex;align-items:center;gap:8px}
-.rules h3 i{font-style:normal;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--gold-l);color:var(--ink)}
-.rules p{font-size:15px;color:var(--ink-2);margin-top:6px}
-.safe{display:grid;grid-template-columns:1fr 1fr 340px;gap:36px;align-items:start}
-.safe h3{font-size:20px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
-.safe ul{list-style:none;display:grid;gap:14px}
-.safe li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;color:var(--ink-2)}
-.safe li svg{width:24px;height:24px;color:var(--green);margin-top:2px}
-.safe li b{color:var(--ink);display:block;font-size:16px}
-.call-panel{background:var(--red);color:#fff;border-radius:var(--r-lg);padding:26px}
-.call-panel h3{border-color:rgba(255,255,255,.4);font-size:24px}
-.call-panel p{font-size:15px;opacity:.92;margin-bottom:18px}
-.call-panel .btn{background:#fff;color:#B3261E;width:100%;font-size:20px}
-.call-panel .num{display:block;text-align:center;margin-top:10px;font-size:14px;opacity:.9}
+section.s{padding:88px 0;border-top:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+.sh h2{font-size:clamp(28px,3.4vw,40px)}
+.sh p{color:var(--ink-2);margin-top:8px;max-width:34em}
+
+/* fixed fares list */
+.fixed-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.fx{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:18px 4px;cursor:pointer;transition:background .15s}
+.fx:hover{background:var(--bg-2)}
+.fx .rt{flex:1;font-size:17px;font-weight:500}
+.fx .rt small{display:block;font-size:13px;color:var(--ink-3);font-weight:400}
+.fx .ar{color:var(--ink-3);margin:0 4px}
+.fx strong{font-size:24px;font-weight:700;white-space:nowrap}
+.fx .go-ic{width:18px;height:18px;color:var(--ink-3);transition:transform .2s,color .2s}
+.fx:hover .go-ic{transform:translateX(3px);color:var(--acc)}
+.muted{color:var(--ink-3);font-size:14px}
+
+/* vehicles */
+.veh{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vh{background:var(--bg-2);border-radius:var(--r);padding:20px}
+.vh svg{width:30px;height:30px;color:var(--acc)}
+.vh h3{font-size:19px;margin:12px 0 4px}
+.vh .rate{font-size:14px;color:var(--ink-2)}
+.vh .rate b{color:var(--ink);font-weight:600;white-space:nowrap}
+.rules{display:flex;gap:28px;flex-wrap:wrap;margin-top:22px;font-size:14px;color:var(--ink-2)}
+.rules span b{color:var(--ink);font-weight:600}
 
 /* report */
-.rep{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:48px;align-items:start}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rep{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:56px;align-items:start}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .f{display:flex;flex-direction:column;gap:6px}
 .f.full{grid-column:1/-1}
-.f label,.f .lab2{font-size:14px;font-weight:600;color:var(--ink-2)}
-.f input,.f select,.f textarea{border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--paper);font-size:16px;outline:none;width:100%;min-height:46px}
-.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--green)}
+.f label,.f .lab2{font-size:14px;font-weight:500;color:var(--ink-2)}
+.f input,.f select,.f textarea{border:1px solid var(--line);border-radius:12px;padding:11px 14px;background:var(--bg);font-size:16px;outline:none;width:100%;min-height:48px;transition:border-color .15s,box-shadow .15s}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
 .f textarea{resize:vertical}
 .opt{font-weight:400;color:var(--ink-3)}
-.kinds{display:flex;gap:8px;flex-wrap:wrap}
-.kinds button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px;cursor:pointer;min-height:44px}
-.kinds button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.kinds{display:flex;background:var(--bg-2);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.kinds button{flex:1 1 auto;border:0;background:none;border-radius:9px;padding:9px 14px;font-weight:500;font-size:15px;cursor:pointer;color:var(--ink-2);min-height:42px}
+.kinds button[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .photo-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .prev{position:relative}
-.prev img{width:72px;height:72px;border-radius:10px;object-fit:cover;display:block}
-.prev button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);cursor:pointer}
+.prev img{width:68px;height:68px;border-radius:10px;object-fit:cover;display:block}
+.prev button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
 .hint{font-size:13px;color:var(--ink-3)}
-.msg{grid-column:1/-1;font-size:15px;font-weight:600;padding:12px 14px;border-radius:10px}
+.msg{grid-column:1/-1;font-size:15px;font-weight:500;padding:12px 14px;border-radius:12px}
 .msg:empty{display:none}
-.msg.ok{background:var(--green-l);color:var(--green)}
-.msg.err{background:var(--red-l);color:var(--red)}
-.receipt{grid-column:1/-1;border:2px dashed var(--green);border-radius:12px;padding:14px;font-size:15px}
-.receipt code{font-size:15px;font-weight:700;background:var(--mist);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
-.mine h3{font-size:20px;margin-bottom:12px}
-.mine .item{border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px}
-.mine .item b{font-size:15px}
-.pill{display:inline-block;font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--mist);color:var(--ink-2)}
-.pill.verified{background:var(--green-l);color:var(--green)}
-.pill.rejected{background:var(--red-l);color:var(--red)}
-.empty{border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--ink-3);font-size:15px}
-.mine .look{display:flex;gap:8px;margin-top:16px}
-.mine .look input{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--paper);font-size:15px;min-height:44px}
+.msg.ok{background:var(--acc-soft);color:var(--acc)}
+.msg.err{background:var(--red-soft);color:var(--red)}
+.receipt{grid-column:1/-1;background:var(--acc-soft);border-radius:12px;padding:14px 16px;font-size:15px}
+.receipt code{font-weight:700;font-size:15px;background:var(--bg);padding:2px 8px;border-radius:6px}
+.mine{position:sticky;top:88px}
+.mine h3{font-size:18px;margin-bottom:12px}
+.mine .item{border-bottom:1px solid var(--line);padding:12px 0;font-size:14px}
+.mine .item b{font-size:15px;font-weight:600}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 9px;border-radius:999px;background:var(--bg-2);color:var(--ink-2);margin-left:4px}
+.pill.verified{background:var(--acc-soft);color:var(--acc)}
+.pill.rejected{background:var(--red-soft);color:var(--red)}
+.empty{background:var(--bg-2);border-radius:12px;padding:20px;text-align:center;color:var(--ink-3);font-size:14px}
+.look{display:flex;gap:8px;margin-top:16px}
+.look input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--bg);font-size:15px;min-height:44px}
+
+/* safety */
+.safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 40px}
+.safe div h3{font-size:17px;margin-bottom:4px;display:flex;gap:10px;align-items:center}
+.safe div h3 svg{width:20px;height:20px;color:var(--acc);flex:0 0 20px}
+.safe div p{font-size:15px;color:var(--ink-2);padding-left:30px}
+.sos{margin-top:36px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--red-soft);border-radius:var(--r-lg);padding:20px 24px}
+.sos p{font-weight:600;color:var(--ink)}
+.sos p small{display:block;font-weight:400;color:var(--ink-2);font-size:14px}
+.btn-red{background:var(--red);color:#fff}
 
 /* faq */
-.faq{max-width:780px}
+.faq{max-width:760px}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;list-style:none;padding:18px 40px 18px 0;font-weight:600;font-size:18px;position:relative}
+.faq summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:500;font-size:17px;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"";position:absolute;right:6px;top:26px;width:10px;height:10px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .2s}
-.faq details[open] summary:after{transform:rotate(-135deg);top:30px}
+.faq summary:after{content:"+";position:absolute;right:6px;top:14px;font-size:24px;font-weight:300;color:var(--ink-3);transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
 .faq p{padding:0 0 18px;color:var(--ink-2);font-size:16px}
 
-.closing{background:var(--green);color:#fff;padding:72px 0;position:relative}
-.closing:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--trim)}
-.closing .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
-.closing h2{font-size:clamp(30px,4vw,48px);max-width:16em}
-.closing .btn{background:#fff;color:#08513C}
-@media (prefers-color-scheme:dark){.closing{background:#0A3D2E}}
-footer{background:var(--ink);color:var(--paper);padding:48px 0 110px}
-@media (prefers-color-scheme:dark){footer{background:#070C0A;color:var(--ink)}}
-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
-footer h4{font-size:15px;margin-bottom:10px;opacity:.6;font-weight:600}
-footer a{display:block;text-decoration:none;font-size:15px;padding:4px 0;opacity:.9}
-footer a:hover{opacity:1;text-decoration:underline}
-footer p.small{font-size:14px;opacity:.7;margin-top:12px;max-width:26em}
-.tabbar{display:none}
-.lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:20px}
-.lb.open{display:flex}.lb img{max-width:100%;max-height:90vh;border-radius:12px}
+footer{border-top:1px solid var(--line);padding:40px 0 110px;font-size:14px;color:var(--ink-3)}
+footer .wrap{display:block}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
 
-@media (max-width:1020px){
+.tabbar{display:none}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+
+/* ===== decorative layer (quiet, subject-led: streets, routes, pins) ===== */
+.hero{position:relative}
+
+/* fare ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg);position:relative}
+.ticker:before,.ticker:after{content:"";position:absolute;top:0;bottom:0;width:80px;z-index:1;pointer-events:none}
+.ticker:before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.ticker:after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.tk-track{display:flex;width:max-content;animation:tk 38s linear infinite}
+.ticker:hover .tk-track{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tk-item{display:flex;align-items:center;gap:10px;padding:14px 28px;font-size:15px;color:var(--ink-2);white-space:nowrap}
+.tk-item b{color:var(--ink);font-weight:700}
+.tk-item svg{width:30px;height:10px;color:var(--ink-3)}
+
+/* section headings get a small route mark */
+.sh h2{display:flex;align-items:center;gap:14px}
+.sh h2:before{content:"";flex:0 0 34px;height:12px;background:
+  radial-gradient(circle at 5px 6px,var(--acc) 4px,transparent 4.5px),
+  linear-gradient(90deg,transparent 12px,var(--ink-3) 12px) 0 50%/100% 1.5px no-repeat;
+  -webkit-mask:linear-gradient(90deg,#000 12px,transparent 12px,transparent 14px,#000 14px,#000 19px,transparent 19px,transparent 22px,#000 22px,#000 27px,transparent 27px,transparent 30px,#000 30px);opacity:.9}
+.s.tint{background:var(--bg-2)}
+.s.tint .form{background:var(--bg);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+
+/* fixed rows: mini route glyph */
+.fx .glyph{flex:0 0 44px;height:12px;position:relative}
+.fx .glyph:before,.fx .glyph:after{content:"";position:absolute;top:2px;width:8px;height:8px;border-radius:50%}
+.fx .glyph:before{left:0;border:2px solid var(--acc)}
+.fx .glyph:after{right:0;background:var(--ink);border-radius:2px}
+.fx .glyph i{position:absolute;left:10px;right:10px;top:5px;border-top:1.5px dashed var(--ink-3)}
+
+/* vehicle cards */
+.vh{border:1px solid transparent;transition:transform .2s,border-color .2s,background .2s}
+.vh:hover{transform:translateY(-3px);border-color:var(--line);background:var(--bg)}
+.vh .ic{width:52px;height:52px;border-radius:14px;background:var(--bg);display:grid;place-items:center;border:1px solid var(--line)}
+.vh .bar{height:4px;border-radius:4px;background:var(--line);margin-top:14px;overflow:hidden}
+.vh .bar i{display:block;height:100%;background:var(--acc);border-radius:4px;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1) .2s}
+.veh.in .vh .bar i{width:var(--w)}
+.vh .bar-l{font-size:12px;color:var(--ink-3);margin-top:6px}
+
+/* safety icons */
+.safe div h3 svg{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--acc-soft);flex:0 0 34px}
+.safe div p{padding-left:44px}
+
+/* faq two columns */
+#faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+#faq .sh{position:sticky;top:96px}
+
+/* footer wordmark */
+footer{position:relative;overflow:hidden;padding-top:56px}
+.f-mark{font-size:clamp(64px,13vw,170px);font-weight:700;line-height:.9;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--line);margin-bottom:28px;user-select:none;white-space:nowrap}
+.f-road{height:14px;margin-bottom:28px;background:linear-gradient(90deg,var(--line) 0 0) 0 50%/100% 6px no-repeat;position:relative;border-radius:6px}
+.f-road:after{content:"";position:absolute;left:0;right:0;top:6px;border-top:1.5px dashed var(--bg)}
+footer .inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+@media (max-width:980px){#faq .wrap{grid-template-columns:1fr;gap:0}#faq .sh{position:static}}
+@media (max-width:640px){.tk-item{padding:12px 20px;font-size:14px}.safe div p{padding-left:44px}.s.tint .form{padding:16px}}
+@media (prefers-reduced-motion:reduce){.tk-track{animation:none}.vh .bar i{width:var(--w)}}
+
+@media (max-width:980px){
   .nav{display:none}
-  .hero .wrap{grid-template-columns:1fr;gap:36px}
-  .trim{max-width:560px}
-  .safe{grid-template-columns:1fr 1fr}.call-panel{grid-column:1/-1}
+  .hero .wrap{grid-template-columns:1fr;gap:28px}
+  .calc{max-width:560px}
+  
   .veh{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .vh:nth-child(2){border-right:0}.vh:nth-child(3){padding-left:0}.vh:nth-child(n+3){border-top:1px solid var(--line)}
-  .rep{grid-template-columns:1fr}
+  .rep{grid-template-columns:1fr;gap:40px}.mine{position:static}
+  .safe{grid-template-columns:1fr 1fr}
 }
-@media (max-width:720px){
+@media (max-width:640px){
   body{font-size:16px}
-  .facts{display:none}
-  .wrap{padding:0 16px}
-  .top .wrap{height:60px;gap:10px}
+  .wrap{padding:0 18px}
+  .top .wrap{height:58px}
   .hero{padding:24px 0 48px}
-  .lede{font-size:17px}
-  .fc{padding:18px}
-  .plate .amt{font-size:40px}
+  .hero h1{margin:12px 0 12px}
+  .lede{font-size:16.5px}
+  .meta{display:none}
+  .stage{max-width:none}
+  .calc{padding:18px}
+  .amt{font-size:44px}
   section.s{padding:56px 0}
-  .rules,.safe,.form{grid-template-columns:1fr}
-  .vh,.vh:first-child,.vh:nth-child(3){padding:18px 12px 18px 0}
-  .vh:nth-child(even){padding-left:14px}
-  footer .wrap{grid-template-columns:1fr 1fr}footer .wrap>div:first-child{grid-column:1/-1}
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--paper);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;text-decoration:none;color:var(--ink-2);padding:4px 0;min-height:44px}
+  .fixed-list,.form,.safe{grid-template-columns:1fr}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;font-weight:500;text-decoration:none;color:var(--ink-3);padding:4px 0;min-height:44px}
+  .tabbar a.on{color:var(--acc)}
   .tabbar svg{width:22px;height:22px}
   .tabbar .call{color:var(--red)}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .ra-line{stroke-dashoffset:0}.calc,.tag3d,.o-a,.o-b,.o-m,.probe .shadow{opacity:1}.calc{transform:none}.ra-pulse,.dot3d:after{display:none}.reveal{opacity:1;transform:none}
+}
+
+/* bus routes inside the fare breakdown */
+.bus-r{align-items:center}
+.bus-r .code{display:inline-block;font-weight:700;font-size:12.5px;color:var(--acc);background:var(--acc-soft);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.bus-r.best b{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -287,161 +394,132 @@ footer p.small{font-size:14px;opacity:.7;margin-top:12px;max-width:26em}
   <symbol id="i-cng" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16V9.5C3 7 5 5.5 8 5.5h6c2.5 0 4 1 5 3l2 3.5V16z"/><path d="M8 5.5V12h13M3 12h5"/><circle cx="7" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
   <symbol id="i-rickshaw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M4 9.5c0-3.5 2.5-5 5-5s4 1.5 4 5"/><path d="M4 9.5h9v4H6.5M13 13.5l5.5 3.5M16.5 9.5l2 7.5M15.5 9.5h2.5"/></symbol>
   <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 16.5v-3.5l2-5h13l2 5v3.5z"/><path d="M3.5 13h17"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0113 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
-  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 18v2.5M16 18v2.5M8 14.5h.01M16 14.5h.01M9 6.5h6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0113 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 </svg>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
-    <a class="brand" href="#fare"><span class="mark"><b>৳</b></span><span class="word"><span class="bn">ভাড়া ভাই</span><span class="en">VaraBhai</span></span></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#fare"><span class="bn">ভাড়া হিসাব</span><span class="en">Fare check</span></a>
+    <a class="brand" href="#fare"><span class="logo">৳</span><span class="bn">ভাড়া ভাই</span><span class="en">VaraBhai</span></a>
+    <nav class="nav" aria-label="Main" id="nav">
+      <a href="#fare"><span class="bn">ভাড়া</span><span class="en">Fare</span></a>
       <a href="#fixed"><span class="bn">নির্ধারিত ভাড়া</span><span class="en">Fixed fares</span></a>
-      <a href="#vehicles"><span class="bn">যানবাহন</span><span class="en">Vehicles</span></a>
-      <a href="#safety"><span class="bn">নিরাপত্তা</span><span class="en">Safety</span></a>
+      <a href="#vehicles"><span class="bn">রেট</span><span class="en">Rates</span></a>
       <a href="#report"><span class="bn">রিপোর্ট</span><span class="en">Report</span></a>
+      <a href="#safety"><span class="bn">নিরাপত্তা</span><span class="en">Safety</span></a>
     </nav>
-    <div class="tools">
-      <div class="seg" role="group" aria-label="Language"><button type="button" id="lBn">বাং</button><button type="button" id="lEn">EN</button></div>
-    </div>
+    <div class="tools"><div class="lang" role="group" aria-label="Language"><button type="button" id="lBn">বাং</button><button type="button" id="lEn">EN</button></div></div>
   </div>
 </header>
 
 <main>
 <section class="hero" id="fare">
+
   <div class="wrap">
     <div>
-      <span class="where"><svg><use href="#i-pin"/></svg><span class="bn">সাভার, আশুলিয়া ও ডিআইইউ এলাকা</span><span class="en">Savar, Ashulia and the DIU area</span></span>
+      <span class="eyebrow"><i></i><span class="bn">সাভার, আশুলিয়া ও ডিআইইউ এলাকা</span><span class="en">Savar, Ashulia and the DIU area</span></span>
       <h1><span class="bn">ওঠার আগেই জেনে নিন ন্যায্য ভাড়া।</span><span class="en">Know the fair fare before you get in.</span></h1>
-      <p class="lede"><span class="bn">কোথা থেকে কোথায় যাবেন লিখুন। রিকশা, সিএনজি, বাইক বা গাড়িতে কত লাগা উচিত দেখুন। কেউ বেশি চাইলে বা খারাপ ব্যবহার করলে ছবিসহ রিপোর্ট করুন।</span><span class="en">Type where you're going and see what a rickshaw, CNG, bike or car should cost. If someone overcharges or mistreats you, report it with a photo.</span></p>
-      <div class="hero-ctas">
-        <a class="btn btn-ink" href="#report"><span class="bn">রিপোর্ট করুন</span><span class="en">Make a report</span></a>
-        <a class="btn btn-ghost" href="#fixed"><span class="bn">নির্ধারিত ভাড়ার তালিকা</span><span class="en">Fixed fare list</span></a>
+      <p class="lede"><span class="bn">দুটো জায়গা বেছে নিন, কত লাগা উচিত দেখুন। কেউ বেশি চাইলে বা খারাপ ব্যবহার করলে ছবিসহ রিপোর্ট করুন।</span><span class="en">Pick two places and see what it should cost. If someone overcharges or mistreats you, report it with a photo.</span></p>
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="scaler">
+          <div class="plane">
+            <div class="slab"></div>
+            <svg class="road" viewBox="0 0 520 320" width="520" height="320">
+              <path class="ra-road" d="M50 262 C170 262 170 122 290 150 S430 250 470 72"/>
+              <path class="ra-dash" d="M50 262 C170 262 170 122 290 150 S430 250 470 72"/>
+              <path class="ra-line" id="raLine" d="M50 262 C170 262 170 122 290 150 S430 250 470 72"/>
+              <path class="ra-pulse" d="M50 262 C170 262 170 122 290 150 S430 250 470 72"/>
+              <path class="ra-pulse p2" d="M50 262 C170 262 170 122 290 150 S430 250 470 72"/>
+            </svg>
+            <i class="probe pa" id="pA" style="left:50px;top:262px"><b class="shadow"></b></i>
+            <i class="probe pb" id="pB" style="left:470px;top:72px"><b class="shadow"></b></i>
+          </div>
+        </div>
+        <div class="ov">
+          <div class="o o-a" id="oA"><span class="dot3d"></span><span class="lbl3d" id="raFrom">ক্যাম্পাস</span></div>
+          <div class="o o-b" id="oB"><span class="tag3d" id="raTag"><span id="raFare">৳১০</span></span><svg class="pin3d" viewBox="0 0 36 48"><path d="M18 47C7 33 2 26 2 18a16 16 0 0132 0c0 8-5 15-16 29z"/><circle cx="18" cy="18" r="6"/></svg><span class="lbl3d" id="raTo">খাগান</span></div>
+        </div>
       </div>
-      <div class="facts">
-        <div><b id="fPlaces">–</b><span class="bn">টি জায়গা</span><span class="en">places</span></div>
-        <div><b id="fVeh">–</b><span class="bn">ধরনের যানবাহন</span><span class="en">vehicle types</span></div>
-        <div><b id="fFixed">–</b><span class="bn">টি নির্ধারিত রুট</span><span class="en">fixed-fare routes</span></div>
-      </div>
+      <div class="meta"><span><b id="fPlaces">–</b> <span class="bn">টি জায়গা</span><span class="en">places</span></span><span><b id="fVeh">–</b> <span class="bn">ধরনের যান</span><span class="en">vehicle types</span></span><span><b id="fFixed">–</b> <span class="bn">টি নির্ধারিত রুট</span><span class="en">fixed routes</span></span></div>
     </div>
 
-    <div class="trim">
-      <div class="fc">
-        <h2><span><span class="bn">ভাড়া দেখুন</span><span class="en">Check a fare</span></span><small id="clock"></small></h2>
-        <div class="route">
-          <div class="row from"><span class="dot"></span><div style="flex:1"><label for="fromIn"><span class="bn">কোথা থেকে</span><span class="en">From</span></label><input class="pick" id="fromIn" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fromList"><div class="sugg" id="fromList" role="listbox" hidden></div></div></div>
-          <div class="row to"><span class="dot"></span><div style="flex:1"><label for="toIn"><span class="bn">কোথায়</span><span class="en">To</span></label><input class="pick" id="toIn" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toList"><div class="sugg" id="toList" role="listbox" hidden></div></div></div>
-          <button class="swap" type="button" id="swapBtn" aria-label="Swap from and to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 4L3.5 7.5M7 4l3.5 3.5M17 20V4M17 20l-3.5-3.5M17 20l3.5-3.5"/></svg></button>
+    <div class="calc">
+      <div class="calc-h"><h2><span class="bn">ভাড়া দেখুন</span><span class="en">Check a fare</span></h2><small><span class="clock-dot"></span><span id="clock"></span></small></div>
+      <div class="fields">
+        <div class="fld from"><span class="mk"></span><div style="flex:1"><label for="fromIn"><span class="bn">কোথা থেকে</span><span class="en">From</span></label><input class="pick" id="fromIn" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="fromList"><div class="sugg" id="fromList" role="listbox" hidden></div></div></div>
+        <div class="fld to"><span class="mk"></span><div style="flex:1"><label for="toIn"><span class="bn">কোথায়</span><span class="en">To</span></label><input class="pick" id="toIn" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="toList"><div class="sugg" id="toList" role="listbox" hidden></div></div></div>
+        <button class="swap" type="button" id="swapBtn" aria-label="Swap from and to"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 4L3.5 7.5M7 4l3.5 3.5M17 20V4M17 20l-3.5-3.5M17 20l3.5-3.5"/></svg></button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="lbl"><span class="bn">যানবাহন</span><span class="en">Vehicle</span></div>
+      <div class="vpick" id="vpick"></div>
+      <div class="opts">
+        <div class="people"><span class="bn">কতজন</span><span class="en">People</span>
+          <div class="step"><button type="button" id="pMinus" aria-label="Fewer people">−</button><output id="pplOut">১</output><button type="button" id="pPlus" aria-label="More people">+</button></div>
         </div>
-        <div class="lbl"><span class="bn">যানবাহন</span><span class="en">Vehicle</span></div>
-        <div class="vpick" id="vpick"></div>
-        <div class="opts">
-          <div class="people"><span class="bn">কতজন</span><span class="en">People</span>
-            <div class="step"><button type="button" id="pMinus" aria-label="Fewer people">−</button><output id="pplOut">১</output><button type="button" id="pPlus" aria-label="More people">+</button></div>
-          </div>
-          <label class="chk"><input type="checkbox" id="lug"><span class="bn">ভারী মালপত্র (+৳২০)</span><span class="en">Heavy luggage (+৳20)</span></label>
-        </div>
-        <button class="btn btn-green go" id="goBtn" type="button"><span class="bn">ভাড়া দেখুন</span><span class="en">See fare</span></button>
-        <div class="status" id="status" role="status"></div>
+        <label class="chk"><input type="checkbox" id="lug"><span class="bn">ভারী মালপত্র (+৳২০)</span><span class="en">Heavy luggage (+৳20)</span></label>
+      </div>
+      <button class="btn btn-acc go" id="goBtn" type="button"><span class="bn">ভাড়া দেখুন</span><span class="en">See fare</span></button>
+      <div class="status" id="status" role="status"></div>
 
-        <div class="result" id="result" aria-live="polite" hidden>
-          <div class="plate">
-            <div class="pl-top"><span id="plRoute"></span><span id="plVeh"></span></div>
-            <div><div class="lab" id="plLabel"></div><div class="amt" id="plAmt">—</div></div>
-            <div class="pp" id="plPP"></div>
-          </div>
-          <div class="trip-meta"><span><span class="bn">দূরত্ব</span><span class="en">Distance</span> <b id="mKm">—</b></span><span><span class="bn">সময়</span><span class="en">Time</span> <b id="mMin">—</b></span></div>
-          <div class="crowd" id="crowd"></div>
-          <details class="bd" id="bd"><summary><span class="bn">ভাড়া কীভাবে হিসাব হলো</span><span class="en">How this fare adds up</span></summary><div id="bdBody"></div></details>
-          <div class="paid" id="paidBox">
-            <label for="paidIn"><span class="bn">এই রুটে আপনি কত দিয়েছেন?</span><span class="en">What did you pay on this route?</span></label>
-            <input id="paidIn" type="number" inputmode="numeric" min="1" max="20000" placeholder="৳">
-            <button class="btn btn-ghost btn-sm" type="button" id="paidBtn"><span class="bn">জানান</span><span class="en">Share</span></button>
-            <span id="paidMsg" class="ok" role="status"></span>
-          </div>
-          <div class="res-acts">
-            <a class="btn btn-ghost btn-sm" id="shareWa" href="#" target="_blank" rel="noopener"><span class="bn">হোয়াটসঅ্যাপে পাঠান</span><span class="en">Send on WhatsApp</span></a>
-            <a class="btn btn-ghost btn-sm" id="gmDir" href="https://www.google.com/maps" target="_blank" rel="noopener"><span class="bn">ম্যাপে রুট</span><span class="en">Route on map</span></a>
-            <a class="btn btn-ghost btn-sm" href="#report" id="repJump"><span class="bn">বেশি চেয়েছে? রিপোর্ট</span><span class="en">Overcharged? Report</span></a>
-          </div>
-          <p class="note" id="estNote"></p>
+      <div class="result" id="result" aria-live="polite" hidden>
+        <div class="res-top"><span id="plRoute"></span><span id="plVeh"></span></div>
+        <div class="res-main">
+          <div><div class="res-lab" id="plLabel"></div><div class="amt" id="plAmt">—</div></div>
+          <div class="pp" id="plPP"></div>
         </div>
+        <div class="trip-meta"><span><span class="bn">দূরত্ব</span><span class="en">Distance</span> <b id="mKm">—</b></span><span><span class="bn">সময়</span><span class="en">Time</span> <b id="mMin">—</b></span></div>
+        <div class="crowd" id="crowd"></div>
+        <details class="bd" id="bd"><summary><span id="sumNorm"><span class="bn">ভাড়া কীভাবে হিসাব হলো</span><span class="en">How this fare adds up</span></span><span id="sumBus" hidden><span class="bn">কোন কোন বাসে যাওয়া যায়</span><span class="en">Buses on this route</span></span></summary><div id="bdBody"></div></details>
+        <div class="paid" id="paidBox">
+          <label for="paidIn"><span class="bn">আপনি কত দিয়েছেন?</span><span class="en">What did you pay?</span></label>
+          <input id="paidIn" type="number" inputmode="numeric" min="1" max="20000" placeholder="৳">
+          <button class="btn btn-line btn-sm" type="button" id="paidBtn"><span class="bn">জানান</span><span class="en">Share</span></button>
+          <span id="paidMsg" class="ok" role="status"></span>
+        </div>
+        <div class="res-acts">
+          <a class="btn btn-line btn-sm" id="shareWa" href="#" target="_blank" rel="noopener"><span class="bn">হোয়াটসঅ্যাপ</span><span class="en">WhatsApp</span></a>
+          <a class="btn btn-line btn-sm" id="gmDir" href="https://www.google.com/maps" target="_blank" rel="noopener"><span class="bn">ম্যাপ</span><span class="en">Map</span></a>
+          <a class="btn btn-line btn-sm" href="#report" id="repJump"><span class="bn">বেশি চেয়েছে?</span><span class="en">Overcharged?</span></a>
+        </div>
+        <p class="note" id="estNote"></p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="s alt" id="fixed">
+<div class="ticker" aria-hidden="true"><div class="tk-track" id="ticker"></div></div>
+
+<section class="s" id="fixed">
   <div class="wrap">
-    <div class="sh">
-      <h2><span class="bn">নির্ধারিত ভাড়া</span><span class="en">Fixed fares</span></h2>
-      <p><span class="bn">এই রুটগুলোর ভাড়া ঠিক করা আছে, দরদামের দরকার নেই। যেকোনোটিতে ট্যাপ করলে ওপরের হিসাবে বসে যাবে।</span><span class="en">These routes have a set fare, so there's nothing to bargain over. Tap one to load it into the calculator.</span></p>
-    </div>
-    <div class="fixed-grid" id="fixedGrid"></div>
-    <p class="muted" id="dataNote" style="margin-top:18px"></p>
+    <div class="sh reveal"><div><h2><span class="bn">নির্ধারিত ভাড়া</span><span class="en">Fixed fares</span></h2><p><span class="bn">এই রুটগুলোর ভাড়া ঠিক করা, দরদামের দরকার নেই। ট্যাপ করলে হিসাবে বসে যাবে।</span><span class="en">These routes have a set fare, so there's nothing to bargain over. Tap one to load it.</span></p></div><p class="muted" id="dataNote"></p></div>
+    <div class="fixed-list" id="fixedGrid"></div>
   </div>
 </section>
 
 <section class="s" id="vehicles">
   <div class="wrap">
-    <div class="sh">
-      <h2><span class="bn">কোন যানে কত, আগে থেকেই জানা</span><span class="en">Every vehicle, priced in the open</span></h2>
-      <p><span class="bn">নির্ধারিত ভাড়া না থাকলে এই রেট আর রাস্তার দূরত্ব ধরে আনুমানিক ভাড়া হিসাব হয়।</span><span class="en">Where there's no fixed fare, the estimate uses these rates and the road distance.</span></p>
-    </div>
-    <div class="veh" id="vehGrid"></div>
-    <div class="rules">
-      <div><h3><span class="bn">ব্যস্ত সময়</span><span class="en">Rush hour</span> <i>+10%</i></h3><p><span class="bn">সকাল ৭–১০টা ও বিকাল ৪–৮টা।</span><span class="en">7–10 AM and 4–8 PM.</span></p></div>
-      <div><h3><span class="bn">রাতের চার্জ</span><span class="en">Night</span> <i>+20%</i></h3><p><span class="bn">রাত ১০টা থেকে ভোর ৫টা।</span><span class="en">10 PM to 5 AM.</span></p></div>
-      <div><h3><span class="bn">ভারী মালপত্র</span><span class="en">Heavy luggage</span> <i>+৳20</i></h3><p><span class="bn">বড় ব্যাগ বা বাক্স থাকলে একবারের চার্জ।</span><span class="en">A one-time charge for big bags or boxes.</span></p></div>
-    </div>
+    <div class="sh reveal"><div><h2><span class="bn">যানবাহনের রেট</span><span class="en">Vehicle rates</span></h2><p><span class="bn">নির্ধারিত ভাড়া না থাকলে এই রেট আর রাস্তার দূরত্ব ধরে আনুমানিক ভাড়া হয়।</span><span class="en">Where there's no fixed fare, the estimate uses these rates and the road distance.</span></p></div></div>
+    <div class="veh reveal" id="vehGrid"></div>
+    <div class="rules"><span><b><span class="bn">ব্যস্ত সময় +১০%</span><span class="en">Rush hour +10%</span></b> <span class="bn">সকাল ৭–১০টা, বিকাল ৪–৮টা</span><span class="en">7–10 AM, 4–8 PM</span></span><span><b><span class="bn">রাত +২০%</span><span class="en">Night +20%</span></b> <span class="bn">রাত ১০টা–ভোর ৫টা</span><span class="en">10 PM–5 AM</span></span><span><b><span class="bn">ভারী মালপত্র +৳২০</span><span class="en">Heavy luggage +৳20</span></b></span></div>
   </div>
 </section>
 
-<section class="s alt" id="safety">
+<section class="s tint" id="report">
   <div class="wrap">
-    <div class="sh"><h2><span class="bn">নিরাপদে পৌঁছানোই আসল কথা</span><span class="en">Getting there safely comes first</span></h2></div>
-    <div class="safe">
-      <div>
-        <h3><span class="bn">ওঠার আগে</span><span class="en">Before you ride</span></h3>
-        <ul>
-          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">নম্বর প্লেট দেখুন</span><span class="en">Check the plate</span></b><span class="bn">গাড়ির নম্বর মনে রাখুন বা ছবি তুলে রাখুন। রিপোর্টে এটাই সবচেয়ে কাজে লাগে।</span><span class="en">Note the number or take a photo. It's the most useful detail in a report.</span></div></li>
-          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">আগে ভাড়া ঠিক করুন</span><span class="en">Agree the fare first</span></b><span class="bn">রওনা দেওয়ার আগে ভাড়া মিটিয়ে নিন। এই সাইটের হিসাব দেখিয়ে কথা বলুন।</span><span class="en">Settle the price before you set off. Show this site's figure if it helps.</span></div></li>
-          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">অনিরাপদ যানে উঠবেন না</span><span class="en">Skip unsafe rides</span></b><span class="bn">অতিরিক্ত যাত্রী, ভাঙা যান বা বেপরোয়া চালক হলে পরেরটার জন্য অপেক্ষা করুন।</span><span class="en">Overloaded, damaged or a reckless driver? Wait for the next one.</span></div></li>
-        </ul>
-      </div>
-      <div>
-        <h3><span class="bn">চলার পথে</span><span class="en">During the ride</span></h3>
-        <ul>
-          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">হেলমেট ও সিটবেল্ট</span><span class="en">Helmet and seat belt</span></b><span class="bn">বাইকে হেলমেট, গাড়িতে সিটবেল্ট, প্রতিবার।</span><span class="en">Helmet on a bike, seat belt in a car, every time.</span></div></li>
-          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">যাত্রার কথা জানান</span><span class="en">Tell someone</span></b><span class="bn">কোথায় যাচ্ছেন, কখন পৌঁছাবেন পরিবার বা বন্ধুকে জানান।</span><span class="en">Let family or a friend know where you're going and when you'll arrive.</span></div></li>
-          <li><svg><use href="#i-check"/></svg><div><b><span class="bn">রাতে বুঝে চলুন</span><span class="en">Be careful at night</span></b><span class="bn">গভীর রাতে একা না চলাই ভালো। আলোকিত, ভিড়ের জায়গায় অপেক্ষা করুন।</span><span class="en">Avoid travelling alone late. Wait somewhere lit and busy.</span></div></li>
-        </ul>
-      </div>
-      <div class="call-panel">
-        <h3><span class="bn">বিপদে পড়লে</span><span class="en">If you're in danger</span></h3>
-        <p><span class="bn">আগে নিজের নিরাপত্তা। পুলিশ, ফায়ার সার্ভিস বা অ্যাম্বুলেন্সের জন্য জাতীয় জরুরি সেবায় কল করুন।</span><span class="en">Your safety first. Call the national emergency service for police, fire or ambulance.</span></p>
-        <a class="btn" href="tel:999"><svg width="22" height="22"><use href="#i-phone"/></svg><span class="bn">৯৯৯-এ কল করুন</span><span class="en">Call 999</span></a>
-        <span class="num"><span class="bn">নম্বর: ৯৯৯ (বিনামূল্যে)</span><span class="en">Number: 999 (free)</span></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="s" id="report">
-  <div class="wrap">
-    <div class="sh">
-      <h2><span class="bn">বেশি ভাড়া বা খারাপ ব্যবহার? রিপোর্ট করুন।</span><span class="en">Overcharged or mistreated? Report it.</span></h2>
-      <p><span class="bn">আপনার রিপোর্ট সরাসরি অ্যাডমিনের কাছে যায়। ছবি শুধু অ্যাডমিন দেখতে পারেন, সাধারণ কেউ না। অ্যাকাউন্ট লাগবে না।</span><span class="en">Your report goes straight to the admin. Only the admin can see photos, not the public. No account needed.</span></p>
-    </div>
+    <div class="sh reveal"><div><h2><span class="bn">বেশি ভাড়া বা খারাপ ব্যবহার? জানান।</span><span class="en">Overcharged or mistreated? Tell us.</span></h2><p><span class="bn">রিপোর্ট সরাসরি অ্যাডমিনের কাছে যায়। ছবি শুধু অ্যাডমিন দেখেন। অ্যাকাউন্ট লাগে না।</span><span class="en">Reports go straight to the admin. Only the admin sees photos. No account needed.</span></p></div></div>
     <div class="rep">
       <form class="form" id="repForm" novalidate>
         <div class="f full"><span class="lab2"><span class="bn">কী হয়েছে?</span><span class="en">What happened?</span></span>
           <div class="kinds" id="kinds">
-            <button type="button" data-k="overcharge" aria-pressed="true"><span class="bn">বেশি ভাড়া চেয়েছে</span><span class="en">Asked for too much</span></button>
-            <button type="button" data-k="misbehavior" aria-pressed="false"><span class="bn">খারাপ ব্যবহার</span><span class="en">Mistreated me</span></button>
-            <button type="button" data-k="other" aria-pressed="false"><span class="bn">অন্য কিছু</span><span class="en">Something else</span></button>
+            <button type="button" data-k="overcharge" aria-pressed="true"><span class="bn">বেশি ভাড়া</span><span class="en">Overcharged</span></button>
+            <button type="button" data-k="misbehavior" aria-pressed="false"><span class="bn">খারাপ ব্যবহার</span><span class="en">Mistreated</span></button>
+            <button type="button" data-k="other" aria-pressed="false"><span class="bn">অন্য কিছু</span><span class="en">Other</span></button>
           </div>
         </div>
         <div class="f"><label for="rVeh"><span class="bn">যানবাহন</span><span class="en">Vehicle</span></label><select id="rVeh"></select></div>
@@ -453,15 +531,15 @@ footer p.small{font-size:14px;opacity:.7;margin-top:12px;max-width:26em}
         <div class="f full"><label for="rDesc"><span class="bn">বিস্তারিত</span><span class="en">Details</span></label><textarea id="rDesc" rows="4" maxlength="1000" data-ph-bn="কী হয়েছে লিখুন: জায়গা, চালক কী বলেছে বা করেছে…" data-ph-en="Describe what happened: where, what the driver said or did…"></textarea></div>
         <div class="f full"><span class="lab2"><span class="bn">ছবি</span><span class="en">Photo</span> <span class="opt"><span class="bn">(ঐচ্ছিক: চালক, গাড়ি বা নম্বর প্লেট)</span><span class="en">(optional: driver, vehicle or plate)</span></span></span>
           <div class="photo-row">
-            <button class="btn btn-ghost btn-sm" type="button" id="camBtn"><span class="bn">ছবি তুলুন</span><span class="en">Take photo</span></button>
-            <button class="btn btn-ghost btn-sm" type="button" id="galBtn"><span class="bn">গ্যালারি থেকে</span><span class="en">From gallery</span></button>
+            <button class="btn btn-line btn-sm" type="button" id="camBtn"><span class="bn">ছবি তুলুন</span><span class="en">Take photo</span></button>
+            <button class="btn btn-line btn-sm" type="button" id="galBtn"><span class="bn">গ্যালারি</span><span class="en">Gallery</span></button>
             <div class="prev" id="prev" hidden><img id="prevImg" alt=""><button type="button" id="prevX" aria-label="Remove photo">×</button></div>
           </div>
           <input id="camIn" type="file" accept="image/*" capture="environment" hidden><input id="galIn" type="file" accept="image/*" hidden>
-          <span class="hint"><span class="bn">নিরাপদ মনে হলে তবেই ছবি তুলুন। ঝগড়ায় জড়াবেন না।</span><span class="en">Only take a photo if it's safe. Don't get into an argument.</span></span>
+          <span class="hint"><span class="bn">নিরাপদ মনে হলে তবেই ছবি তুলুন।</span><span class="en">Only take a photo if it's safe.</span></span>
         </div>
-        <div class="f full"><label for="rContact"><span class="bn">আপনার ফোন বা ইমেইল</span><span class="en">Your phone or email</span> <span class="opt"><span class="bn">(ঐচ্ছিক, অ্যাডমিন যোগাযোগ করতে পারবে)</span><span class="en">(optional, so the admin can follow up)</span></span></label><input id="rContact" maxlength="60" autocomplete="tel"></div>
-        <label class="chk full" style="grid-column:1/-1"><input type="checkbox" id="rTrue"><span class="bn">আমি যা লিখেছি তা সত্য। ভুয়া রিপোর্ট বাতিল করা হবে।</span><span class="en">What I've written is true. False reports are rejected.</span></label>
+        <div class="f full"><label for="rContact"><span class="bn">আপনার ফোন বা ইমেইল</span><span class="en">Your phone or email</span> <span class="opt"><span class="bn">(ঐচ্ছিক)</span><span class="en">(optional)</span></span></label><input id="rContact" maxlength="60" autocomplete="tel"></div>
+        <label class="chk" style="grid-column:1/-1"><input type="checkbox" id="rTrue"><span class="bn">আমি যা লিখেছি তা সত্য। ভুয়া রিপোর্ট বাতিল করা হবে।</span><span class="en">What I've written is true. False reports are rejected.</span></label>
         <div class="msg" id="rMsg" role="status"></div>
         <div class="receipt" id="receipt" hidden></div>
         <button class="btn btn-ink" type="submit" id="rSubmit" style="grid-column:1/-1"><span class="bn">রিপোর্ট পাঠান</span><span class="en">Send report</span></button>
@@ -469,61 +547,58 @@ footer p.small{font-size:14px;opacity:.7;margin-top:12px;max-width:26em}
       <aside class="mine">
         <h3><span class="bn">আমার রিপোর্ট</span><span class="en">My reports</span></h3>
         <div id="mineList"></div>
-        <div class="look"><input id="lookIn" data-ph-bn="রিপোর্ট আইডি দিয়ে খুঁজুন" data-ph-en="Look up by report ID" autocomplete="off"><button class="btn btn-ghost btn-sm" type="button" id="lookBtn"><span class="bn">দেখুন</span><span class="en">Check</span></button></div>
+        <div class="look"><input id="lookIn" data-ph-bn="রিপোর্ট আইডি" data-ph-en="Report ID" autocomplete="off"><button class="btn btn-line btn-sm" type="button" id="lookBtn"><span class="bn">অবস্থা দেখুন</span><span class="en">Check status</span></button></div>
         <p class="hint" id="lookMsg" style="margin-top:8px"></p>
       </aside>
     </div>
   </div>
 </section>
 
-<section class="s alt" id="faq">
+<section class="s" id="safety">
   <div class="wrap">
-    <div class="sh"><h2><span class="bn">সাধারণ প্রশ্ন</span><span class="en">Common questions</span></h2></div>
-    <div class="faq">
-      <details><summary><span class="bn">ভাড়ার হিসাব কোথা থেকে আসে?</span><span class="en">Where do the fares come from?</span></summary><p><span class="bn">যেসব রুটে নির্ধারিত ভাড়া আছে সেখানে সেটাই দেখানো হয়। বাকি রুটে রাস্তার দূরত্ব আর প্রতিটি যানের রেট ধরে আনুমানিক হিসাব হয়। যথেষ্ট যাত্রী জানালে তারা গড়ে কত দিয়েছেন সেটাও দেখায়।</span><span class="en">Routes with a fixed fare show that fare. Others are estimated from road distance and each vehicle's rate. Once enough riders share what they paid, the typical amount shows too.</span></p></details>
-      <details><summary><span class="bn">রিপোর্টের পর কী হয়?</span><span class="en">What happens after I report?</span></summary><p><span class="bn">অ্যাডমিন রিপোর্ট দেখে যাচাই করেন। আপনি একটি রিপোর্ট আইডি পাবেন, সেটা দিয়ে অবস্থা দেখতে পারবেন: নতুন, যাচাই হয়েছে বা বাতিল।</span><span class="en">The admin reviews and checks it. You get a report ID you can use to see its status: new, verified or rejected.</span></p></details>
-      <details><summary><span class="bn">আমার ছবি বা তথ্য কে দেখতে পারে?</span><span class="en">Who can see my photo or details?</span></summary><p><span class="bn">শুধু অ্যাডমিন। রিপোর্ট বা ছবি সাইটে প্রকাশ করা হয় না। ফোন নম্বর দেওয়া ঐচ্ছিক।</span><span class="en">Only the admin. Reports and photos are never published on the site. Your phone number is optional.</span></p></details>
-      <details><summary><span class="bn">অ্যাকাউন্ট লাগবে?</span><span class="en">Do I need an account?</span></summary><p><span class="bn">না। ভাড়া দেখা আর রিপোর্ট করা দুটোই অ্যাকাউন্ট ছাড়া করা যায়।</span><span class="en">No. Checking fares and reporting both work without one.</span></p></details>
-      <details><summary><span class="bn">ফোনে অ্যাপের মতো রাখা যায়?</span><span class="en">Can I keep it on my phone like an app?</span></summary><p><span class="bn">হ্যাঁ। ব্রাউজারের মেনু থেকে “Add to Home screen” চাপুন। ইন্টারনেট দুর্বল থাকলেও শেষ দেখা ভাড়ার তালিকা খুলবে।</span><span class="en">Yes. Use “Add to Home screen” in your browser menu. The last fare list you saw opens even on a weak connection.</span></p></details>
-      <details><summary><span class="bn">নতুন জায়গা যোগ হবে?</span><span class="en">Will more places be added?</span></summary><p><span class="bn">হ্যাঁ। কোন জায়গা চান তা রিপোর্ট ফর্মে “অন্য কিছু” বেছে লিখে জানান।</span><span class="en">Yes. Pick “Something else” in the report form and tell us which place.</span></p></details>
+    <div class="sh reveal"><div><h2><span class="bn">নিরাপদে যাতায়াত</span><span class="en">Ride safely</span></h2></div></div>
+    <div class="safe reveal">
+      <div><h3><svg><use href="#i-check"/></svg><span class="bn">নম্বর প্লেট দেখুন</span><span class="en">Check the plate</span></h3><p><span class="bn">ওঠার আগে নম্বর মনে রাখুন বা ছবি তুলে রাখুন।</span><span class="en">Note the number or snap a photo before you get in.</span></p></div>
+      <div><h3><svg><use href="#i-check"/></svg><span class="bn">আগে ভাড়া ঠিক করুন</span><span class="en">Agree the fare first</span></h3><p><span class="bn">রওনা দেওয়ার আগে ভাড়া মিটিয়ে নিন।</span><span class="en">Settle the price before you set off.</span></p></div>
+      <div><h3><svg><use href="#i-check"/></svg><span class="bn">অনিরাপদ যানে নয়</span><span class="en">Skip unsafe rides</span></h3><p><span class="bn">অতিরিক্ত যাত্রী বা বেপরোয়া চালক হলে পরেরটা নিন।</span><span class="en">Overloaded or a reckless driver? Take the next one.</span></p></div>
+      <div><h3><svg><use href="#i-check"/></svg><span class="bn">হেলমেট ও সিটবেল্ট</span><span class="en">Helmet and seat belt</span></h3><p><span class="bn">বাইকে হেলমেট, গাড়িতে সিটবেল্ট, প্রতিবার।</span><span class="en">Every time, on a bike or in a car.</span></p></div>
+      <div><h3><svg><use href="#i-check"/></svg><span class="bn">কাউকে জানিয়ে রাখুন</span><span class="en">Tell someone</span></h3><p><span class="bn">কোথায় যাচ্ছেন, কখন পৌঁছাবেন জানান।</span><span class="en">Share where you're going and when you'll arrive.</span></p></div>
+      <div><h3><svg><use href="#i-check"/></svg><span class="bn">রাতে সাবধান</span><span class="en">Careful at night</span></h3><p><span class="bn">আলোকিত, ভিড়ের জায়গায় অপেক্ষা করুন।</span><span class="en">Wait somewhere lit and busy.</span></p></div>
     </div>
+    <div class="sos reveal"><p><span class="bn">বিপদে পড়লে আগে নিজের নিরাপত্তা</span><span class="en">In danger, your safety comes first</span><small><span class="bn">জাতীয় জরুরি সেবা: ৯৯৯ (বিনামূল্যে)</span><span class="en">National emergency service: 999 (free)</span></small></p><a class="btn btn-red" href="tel:999"><svg width="20" height="20"><use href="#i-phone"/></svg><span class="bn">৯৯৯-এ কল করুন</span><span class="en">Call 999</span></a></div>
   </div>
 </section>
 
-<section class="closing">
+<section class="s" id="faq">
   <div class="wrap">
-    <h2><span class="bn">পরের যাত্রায় দরদাম নয়, আগেই জেনে নিন।</span><span class="en">Next ride, skip the haggling. Check first.</span></h2>
-    <a class="btn" href="#fare"><span class="bn">ভাড়া দেখুন</span><span class="en">See fare</span></a>
+    <div class="sh reveal"><div><h2><span class="bn">সাধারণ প্রশ্ন</span><span class="en">Questions</span></h2></div></div>
+    <div class="faq">
+      <details><summary><span class="bn">ভাড়ার হিসাব কোথা থেকে আসে?</span><span class="en">Where do the fares come from?</span></summary><p><span class="bn">নির্ধারিত রুটে সেই ভাড়াই দেখানো হয়। বাকি রুটে রাস্তার দূরত্ব আর যানের রেট ধরে আনুমানিক হিসাব হয়। যথেষ্ট যাত্রী জানালে তারা সাধারণত কত দিয়েছেন সেটাও দেখায়।</span><span class="en">Fixed routes show the set fare. Others are estimated from road distance and each vehicle's rate. Once enough riders share what they paid, the typical amount shows too.</span></p></details>
+      <details><summary><span class="bn">রিপোর্টের পর কী হয়?</span><span class="en">What happens after I report?</span></summary><p><span class="bn">অ্যাডমিন রিপোর্ট যাচাই করেন। রিপোর্ট আইডি দিয়ে আপনি অবস্থা দেখতে পারবেন: জমা হয়েছে, যাচাই হয়েছে বা বাতিল।</span><span class="en">The admin reviews it. Use your report ID to see its status: received, verified or rejected.</span></p></details>
+      <details><summary><span class="bn">আমার ছবি বা তথ্য কে দেখতে পারে?</span><span class="en">Who can see my photo or details?</span></summary><p><span class="bn">শুধু অ্যাডমিন। রিপোর্ট বা ছবি সাইটে প্রকাশ হয় না। ফোন নম্বর দেওয়া ঐচ্ছিক।</span><span class="en">Only the admin. Nothing is published on the site. Your phone number is optional.</span></p></details>
+      <details><summary><span class="bn">ফোনে অ্যাপের মতো রাখা যায়?</span><span class="en">Can I keep it on my phone?</span></summary><p><span class="bn">হ্যাঁ। ব্রাউজারের মেনু থেকে “Add to Home screen” চাপুন। দুর্বল নেটেও শেষ দেখা ভাড়ার তালিকা খুলবে।</span><span class="en">Yes. Use “Add to Home screen” in your browser menu. The last fare list opens even on a weak connection.</span></p></details>
+      <details><summary><span class="bn">নতুন জায়গা যোগ হবে?</span><span class="en">Will more places be added?</span></summary><p><span class="bn">হ্যাঁ। রিপোর্ট ফর্মে “অন্য কিছু” বেছে কোন জায়গা চান লিখুন।</span><span class="en">Yes. Pick “Other” in the report form and tell us which place.</span></p></details>
+    </div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div>
-      <div class="brand"><span class="mark"><b>৳</b></span><span class="word"><span class="bn">ভাড়া ভাই</span><span class="en">VaraBhai</span></span></div>
-      <p class="small"><span class="bn">সাভার ও আশুলিয়ার যাত্রীদের জন্য ন্যায্য ভাড়ার গাইড। বানিয়েছেন ইয়ামিন, সফটওয়্যার ইঞ্জিনিয়ারিং, ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি।</span><span class="en">A fair-fare guide for riders around Savar and Ashulia. Built by Yeamin, Software Engineering, Daffodil International University.</span></p>
-    </div>
-    <div>
-      <h4><span class="bn">পেজ</span><span class="en">Pages</span></h4>
-      <a href="#fare"><span class="bn">ভাড়া হিসাব</span><span class="en">Fare check</span></a>
-      <a href="#fixed"><span class="bn">নির্ধারিত ভাড়া</span><span class="en">Fixed fares</span></a>
-      <a href="#report"><span class="bn">রিপোর্ট</span><span class="en">Report</span></a>
-    </div>
-    <div>
-      <h4><span class="bn">অন্যান্য</span><span class="en">More</span></h4>
-      <a href="tel:999"><span class="bn">জরুরি: ৯৯৯</span><span class="en">Emergency: 999</span></a>
-      <a href="admin.html"><span class="bn">অ্যাডমিন</span><span class="en">Admin</span></a>
-      <p class="small">© <span id="yr"></span> <span class="bn">ভাড়া ভাই</span><span class="en">VaraBhai</span></p>
+    <div class="f-mark" aria-hidden="true"><span class="bn">ভাড়া ভাই</span><span class="en">VaraBhai</span></div>
+    <div class="f-road" aria-hidden="true"></div>
+    <div class="inner">
+      <span>© <span id="yr"></span> <span class="bn">ভাড়া ভাই · বানিয়েছেন ইয়ামিন, সফটওয়্যার ইঞ্জিনিয়ারিং, ডিআইইউ</span><span class="en">VaraBhai · Built by Yeamin, Software Engineering, DIU</span></span>
+      <nav><a href="tel:999"><span class="bn">জরুরি ৯৯৯</span><span class="en">Emergency 999</span></a><a href="admin.html"><span class="bn">অ্যাডমিন</span><span class="en">Admin</span></a></nav>
     </div>
   </div>
 </footer>
 
-<nav class="tabbar" aria-label="Quick">
+<nav class="tabbar" aria-label="Quick" id="tabbar">
   <a href="#fare"><svg><use href="#i-pin"/></svg><span class="bn">ভাড়া</span><span class="en">Fare</span></a>
-  <a href="#fixed"><svg><use href="#i-rickshaw"/></svg><span class="bn">নির্ধারিত</span><span class="en">Fixed</span></a>
-  <a href="#safety"><svg><use href="#i-check"/></svg><span class="bn">নিরাপত্তা</span><span class="en">Safety</span></a>
+  <a href="#fixed"><svg><use href="#i-list"/></svg><span class="bn">নির্ধারিত</span><span class="en">Fixed</span></a>
   <a href="#report"><svg><use href="#i-flag"/></svg><span class="bn">রিপোর্ট</span><span class="en">Report</span></a>
+  <a href="#safety"><svg><use href="#i-check"/></svg><span class="bn">নিরাপত্তা</span><span class="en">Safety</span></a>
   <a class="call" href="tel:999"><svg><use href="#i-phone"/></svg><span class="bn">৯৯৯</span><span class="en">999</span></a>
 </nav>
 
@@ -555,7 +630,7 @@ async function rest(path,opt){
 /* ---------- data (built-in copy is used offline until the database answers) ---------- */
 const FALLBACK={
   places:[["diu-campus","DIU Main Campus","ডিআইইউ মূল ক্যাম্পাস","Daffodil International University, Birulia, Savar, Bangladesh"],["khagan","Khagan","খাগান","Khagan, Savar, Bangladesh"],["akrain","Akrain","আকরাইন","Akrain, Savar, Bangladesh"],["cnb","CNB","সিএনবি","CNB, Savar, Bangladesh"],["ponchoboti","Ponchoboti","পঞ্চবটী","Ponchoboti, Savar, Bangladesh"],["changaon","Changaon","চাঁনগাঁও","Changaon, Savar, Bangladesh"],["ashulia","Ashulia","আশুলিয়া","Ashulia, Savar, Bangladesh"],["jamgora","Jamgora","জামগড়া","Jamgora, Ashulia, Bangladesh"],["baipayl","Baipayl","বাইপাইল","Baipayl, Ashulia, Bangladesh"],["nabinagar","Nabinagar","নবীনগর","Nabinagar, Savar, Bangladesh"],["savar-bus-stand","Savar Bus Stand","সাভার বাস স্ট্যান্ড","Savar Bus Stand, Savar, Bangladesh"],["uttara","Uttara","উত্তরা","Uttara, Dhaka, Bangladesh"],["hemayetpur","Hemayetpur","হেমায়েতপুর","Hemayetpur, Savar, Bangladesh"]].map(a=>({id:a[0],name_en:a[1],name_bn:a[2],search_q:a[3],lat:null,lng:null})),
-  vehicles:[{id:"rickshaw",name_en:"Rickshaw",name_bn:"রিকশা",base_fare:0,per_km:10,speed_kmh:9},{id:"cng",name_en:"CNG",name_bn:"সিএনজি",base_fare:40,per_km:25,speed_kmh:18},{id:"bike",name_en:"Bike",name_bn:"বাইক",base_fare:20,per_km:15,speed_kmh:28},{id:"car",name_en:"Car",name_bn:"গাড়ি",base_fare:80,per_km:35,speed_kmh:30}],
+  vehicles:[{id:"rickshaw",name_en:"Rickshaw",name_bn:"রিকশা",base_fare:0,per_km:10,speed_kmh:9},{id:"bus",name_en:"Bus",name_bn:"বাস",base_fare:0,per_km:2.7,speed_kmh:15},{id:"cng",name_en:"CNG",name_bn:"সিএনজি",base_fare:40,per_km:25,speed_kmh:18},{id:"bike",name_en:"Bike",name_bn:"বাইক",base_fare:20,per_km:15,speed_kmh:28},{id:"car",name_en:"Car",name_bn:"গাড়ি",base_fare:80,per_km:35,speed_kmh:30}],
   fares:[["khagan",10],["akrain",20],["cnb",30],["ponchoboti",40]].map(a=>({from_place:"diu-campus",to_place:a[0],vehicle_id:null,amount:a[1],both_ways:false,note:null,updated_at:null}))
 };
 let DATA=store.get("varabhai-data",null)||FALLBACK;let live=false;
@@ -563,7 +638,7 @@ const place=id=>DATA.places.find(p=>p.id===id);
 const pname=id=>{const p=place(id);return p?(isBn()?p.name_bn:p.name_en):"";};
 const veh=id=>DATA.vehicles.find(v=>v.id===id);
 const vname=id=>{const v=veh(id);return v?(isBn()?v.name_bn:v.name_en):"";};
-const VICON={rickshaw:"i-rickshaw",cng:"i-cng",bike:"i-bike",car:"i-car"};
+const VICON={bus:"i-bus",rickshaw:"i-rickshaw",cng:"i-cng",bike:"i-bike",car:"i-car"};
 async function loadData(){
   try{
     const [places,vehicles,fares]=await Promise.all([
@@ -602,48 +677,69 @@ async function roadDistance(a,b){
 }
 
 /* ---------- place search boxes ---------- */
-const state={from:"diu-campus",to:"uttara",veh:"rickshaw",people:1,trip:null};
+const state={from:"diu-campus",to:"uttara",bfrom:"",bto:"",veh:"rickshaw",people:1,trip:null};
+const isBus=()=>state.veh==="bus";
+const pickVal=key=>isBus()?state[key==="from"?"bfrom":"bto"]:pname(state[key]);
 function norm(s){return String(s||"").toLowerCase().replace(/\s+/g,"");}
 function combo(inId,listId,key){
-  const inp=$(inId),list=$(listId);let hi=-1,items=[];
+  const inp=$(inId),list=$(listId),bk=key==="from"?"bfrom":"bto";let hi=-1,items=[];
   function close(){list.hidden=true;inp.setAttribute("aria-expanded","false");}
   function show(){
-    const q=norm(inp.value),cur=state[key];
-    items=DATA.places.filter(p=>!q||p.id===cur&&inp.value===pname(cur)||norm(p.name_en).includes(q)||norm(p.name_bn).includes(q));
-    if(inp.value===pname(cur))items=DATA.places.slice();
-    hi=-1;
-    list.innerHTML=items.length?items.map((p,i)=>'<button type="button" role="option" data-i="'+i+'"><span>'+esc(isBn()?p.name_bn:p.name_en)+'</span><small>'+esc(isBn()?p.name_en:p.name_bn)+'</small></button>').join(""):'<div class="none">'+esc(T("No place by that name yet.","এই নামে কোনো জায়গা এখনও নেই।"))+'</div>';
-    list.hidden=false;inp.setAttribute("aria-expanded","true");
+    const q=norm(inp.value),full=inp.value===pickVal(key);
+    if(isBus()){
+      let all=BUS_STOPS;const o=key==="to"?state.bfrom:state.bto;if(o){const ok=reachable(o);all=all.filter(x=>ok.has(x[0]));}
+      items=(full||!q)?all:all.filter(x=>norm(x[0]).includes(q));
+      list.innerHTML=items.length?items.slice(0,80).map((x,i)=>'<button type="button" role="option" data-i="'+i+'"><span>'+esc(x[0])+'</span><small>'+esc(num(x[1])+T(x[1]>1?" routes":" route","টি রুট"))+'</small></button>').join(""):'<div class="none">'+esc(BUS?T("No bus stop by that name. Bus stop names are in Bangla.","এই নামে কোনো বাস স্টপ নেই।"):T("Loading bus stops…","বাস স্টপ লোড হচ্ছে…"))+'</div>';
+    }else{
+      const other=key==="to"?state.from:state.to,fx=p=>key==="to"&&fixedFare(state.from,p.id,state.veh);
+      items=DATA.places.filter(p=>p.id!==other&&(full||!q||norm(p.name_en).includes(q)||norm(p.name_bn).includes(q)));
+      if(key==="to")items.sort((a,b)=>(fx(b)?1:0)-(fx(a)?1:0));
+      list.innerHTML=items.length?items.map((p,i)=>{const f=fx(p);return '<button type="button" role="option" data-i="'+i+'"><span>'+esc(isBn()?p.name_bn:p.name_en)+'</span><small>'+(f?'<b class="sg-fx">'+money(f.amount)+'</b>':esc(isBn()?p.name_en:p.name_bn))+'</small></button>';}).join(""):'<div class="none">'+esc(T("No place by that name yet.","এই নামে কোনো জায়গা এখনও নেই।"))+'</div>';
+    }
+    hi=-1;list.hidden=false;inp.setAttribute("aria-expanded","true");
   }
-  function choose(p){state[key]=p.id;inp.value=isBn()?p.name_bn:p.name_en;close();resetResult();}
+  function choose(it){
+    if(isBus()){state[bk]=it[0];if(key==="from"&&state.bto&&!reachable(it[0]).has(state.bto))state.bto="";}
+    else state[key]=it.id;
+    close();renderPicks();resetResult();
+    if(isBus()&&key==="from"&&!state.bto)setTimeout(()=>$("toIn").focus(),0);
+  }
   inp.addEventListener("focus",()=>{inp.select();show();});
   inp.addEventListener("input",show);
   inp.addEventListener("keydown",e=>{
     const b=list.querySelectorAll("button");
-    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(list.hidden)show();hi=(hi+(e.key==="ArrowDown"?1:-1)+b.length)%b.length;b.forEach((x,i)=>x.classList.toggle("hi",i===hi));}
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(list.hidden)show();if(!b.length)return;hi=(hi+(e.key==="ArrowDown"?1:-1)+b.length)%b.length;b.forEach((x,i)=>x.classList.toggle("hi",i===hi));b[hi].scrollIntoView({block:"nearest"});}
     else if(e.key==="Enter"){e.preventDefault();if(items[hi>=0?hi:0])choose(items[hi>=0?hi:0]);}
     else if(e.key==="Escape")close();
   });
   list.addEventListener("mousedown",e=>e.preventDefault());
   list.addEventListener("click",e=>{const b=e.target.closest("button");if(b)choose(items[+b.dataset.i]);});
-  inp.addEventListener("blur",()=>{setTimeout(()=>{close();inp.value=pname(state[key]);},120);});
+  inp.addEventListener("blur",()=>{setTimeout(()=>{close();inp.value=pickVal(key);},120);});
 }
 combo("fromIn","fromList","from");combo("toIn","toList","to");
 
 /* ---------- renders ---------- */
-function renderPicks(){$("fromIn").value=pname(state.from);$("toIn").value=pname(state.to);}
+function renderPicks(){
+  $("fromIn").value=pickVal("from");$("toIn").value=pickVal("to");
+  const ph=isBus()?T("Search a bus stop","বাস স্টপ খুঁজুন"):T("Search a place","জায়গা খুঁজুন");$("fromIn").placeholder=ph;$("toIn").placeholder=ph;
+}
 function renderVehPick(){
+  const n=DATA.vehicles.length;$("vpick").style.gridTemplateColumns=n<=5?"repeat("+n+",minmax(0,1fr))":"";
+  const lg=$("lug");lg.closest("label").hidden=isBus();if(isBus())lg.checked=false;
   $("vpick").innerHTML=DATA.vehicles.map(v=>'<button type="button" class="vp" data-v="'+esc(v.id)+'" aria-pressed="'+(state.veh===v.id)+'"><svg><use href="#'+(VICON[v.id]||"i-car")+'"/></svg>'+esc(isBn()?v.name_bn:v.name_en)+'</button>').join("");
 }
 function renderFixed(){
   const g=$("fixedGrid");
-  if(!DATA.fares.length){g.innerHTML='<p class="muted">'+esc(T("No fixed fares yet.","এখনও কোনো নির্ধারিত ভাড়া নেই।"))+'</p>';return;}
-  g.innerHTML=DATA.fares.map((f,i)=>'<button type="button" class="fx" data-i="'+i+'"><span>'+esc(pname(f.from_place))+(f.both_ways?" ⇄":" →")+'</span><b>'+esc(pname(f.to_place))+'</b><strong>'+money(f.amount)+'</strong><em>'+esc(f.vehicle_id?vname(f.vehicle_id):T("Any vehicle","যেকোনো যান"))+'</em></button>').join("");
+  if(!DATA.fares.length){g.innerHTML='<p class="muted">'+esc(T("No fixed fares yet.","এখনও কোনো নির্ধারিত ভাড়া নেই।"))+'</p>';}
+  else g.innerHTML=DATA.fares.map((f,i)=>'<button type="button" class="fx" data-i="'+i+'"><span class="glyph"><i></i></span><span class="rt">'+esc(pname(f.from_place))+'<span class="ar">'+(f.both_ways?"⇄":"→")+'</span>'+esc(pname(f.to_place))+'<small>'+esc(f.vehicle_id?vname(f.vehicle_id):T("Any vehicle","যেকোনো যান"))+'</small></span><strong>'+money(f.amount)+'</strong><svg class="go-ic"><use href="#i-arrow"/></svg></button>').join("");
+  renderChips();
   const latest=DATA.fares.map(f=>f.updated_at).filter(Boolean).sort().pop();
-  $("dataNote").textContent=latest?T("Fares last updated ","ভাড়া শেষ আপডেট: ")+new Date(latest).toLocaleDateString(isBn()?"bn-BD":"en-GB",{day:"numeric",month:"long",year:"numeric"}):(live?"":T("Showing the saved fare list because the database couldn't be reached.","ডেটাবেসে যোগাযোগ করা যায়নি, তাই সংরক্ষিত তালিকা দেখানো হচ্ছে।"));
+  $("dataNote").textContent=latest?T("Updated ","আপডেট: ")+new Date(latest).toLocaleDateString(isBn()?"bn-BD":"en-GB",{day:"numeric",month:"long",year:"numeric"}):(live?"":T("Showing the saved list; the database couldn't be reached.","ডেটাবেসে যোগাযোগ হয়নি, সংরক্ষিত তালিকা দেখানো হচ্ছে।"));
+  heroFares();renderTicker();
 }
 function renderVehGrid(){
-  $("vehGrid").innerHTML=DATA.vehicles.map(v=>'<div class="vh"><svg><use href="#'+(VICON[v.id]||"i-car")+'"/></svg><h3>'+esc(isBn()?v.name_bn:v.name_en)+'</h3><div class="rate">'+esc(T("Start ","শুরু "))+'<b>'+money(v.base_fare)+'</b> + <b>'+money(v.per_km)+esc(T("/km","/কিমি"))+'</b></div></div>').join("");
+  const max=Math.max(...DATA.vehicles.map(v=>v.base_fare+v.per_km*5))||1;
+  $("vehGrid").innerHTML=DATA.vehicles.map(v=>{const f5=v.base_fare+v.per_km*5;return '<div class="vh"><span class="ic"><svg><use href="#'+(VICON[v.id]||"i-car")+'"/></svg></span><h3>'+esc(isBn()?v.name_bn:v.name_en)+'</h3><div class="rate">'+esc(T("Start ","শুরু "))+'<b>'+money(v.base_fare)+'</b> + <b>'+num("৳"+(Math.round(v.per_km*100)%100?(+v.per_km).toFixed(2):Math.round(v.per_km)))+esc(T("/km","/কিমি"))+'</b></div><div class="bar"><i style="--w:'+Math.round(f5/max*100)+'%"></i></div><div class="bar-l">'+esc(T("5 km ≈ ","৫ কিমি ≈ "))+money(f5)+'</div></div>';}).join("");
 }
 function renderSelects(){
   const opts=(blank)=>(blank?'<option value="">'+esc(T("Not sure","জানা নেই"))+'</option>':"")+DATA.places.map(p=>'<option value="'+esc(p.id)+'">'+esc(isBn()?p.name_bn:p.name_en)+'</option>').join("");
@@ -658,6 +754,7 @@ function renderAll(){renderPicks();renderVehPick();renderFixed();renderVehGrid()
 function setStatus(en,bn){const s=$("status");s.dataset.en=en||"";s.dataset.bn=bn||"";s.textContent=en?T(en,bn):"";}
 function resetResult(){state.trip=null;$("result").hidden=true;setStatus("");}
 async function calculate(){
+  if(isBus())return calcBus();
   if(!state.from||!state.to){setStatus("Choose both places.","দুটি জায়গাই বেছে নিন।");return;}
   if(state.from===state.to){setStatus("Pick two different places.","দুটি আলাদা জায়গা বেছে নিন।");return;}
   setStatus("");
@@ -681,6 +778,8 @@ async function loadCrowd(trip){
 function bdRow(en,bn,sen,sbn,amt){return '<div class="bdr'+(amt?'':' zero')+'"><div>'+esc(T(en,bn))+(sen?'<small>'+esc(T(sen,sbn))+'</small>':'')+'</div><b>'+money(amt)+'</b></div>';}
 function renderResult(){
   const t=state.trip;if(!t)return;
+  $("paidBox").hidden=!!t.bus;$("sumNorm").hidden=!!t.bus;$("sumBus").hidden=!t.bus;
+  if(t.bus)return renderBusResult(t);
   const v=veh(state.veh),km=isBn()?" কিমি":" km",mn=isBn()?" মিনিট":" min";
   const fx=fixedFare(t.from,t.to,state.veh),lug=$("lug").checked;
   $("plRoute").textContent=pname(t.from)+" – "+pname(t.to);$("plVeh").textContent=vname(state.veh);
@@ -801,23 +900,130 @@ function setLang(l){
   $("lBn").classList.toggle("on",l==="bn");$("lEn").classList.toggle("on",l==="en");$("lBn").setAttribute("aria-pressed",l==="bn");$("lEn").setAttribute("aria-pressed",l==="en");
   document.title=T("VaraBhai | Fair fares around Savar","ভাড়া ভাই | সাভারের ন্যায্য ভাড়া");
   document.querySelectorAll("[data-ph-bn]").forEach(el=>el.placeholder=isBn()?el.dataset.phBn:el.dataset.phEn);
-  $("fromIn").placeholder=T("Search a place","জায়গা খুঁজুন");$("toIn").placeholder=T("Search a place","জায়গা খুঁজুন");
   $("pplOut").textContent=num(state.people);
   const st=$("status");if(st.dataset.en)st.textContent=T(st.dataset.en,st.dataset.bn);
   renderAll();
 }
 
+/* ---------- bus fares (BRTA chart) ---------- */
+/* built-in copy of the BRTA chart, used until (or if) the database can't be reached */
+const BUS_BUILTIN=[["a-101","এ-১০১",[["কালশী",0.0],["মিরপুর-১২",2.2],["মিরপুর-১০",4.7],["কাজীপাড়া",6.1],["শেওড়াপাড়া",6.8],["ফার্মগেট",11.4],["শাহবাগ",13.7],["পল্টন",15.6],["গুলিস্তান",16.6],["টিকাটুলি",17.8],["সায়েদাবাদ",18.9],["যাত্রাবাড়ী",19.9],["সাইনবোর্ড",24.8],["কাঁচপুর ব্রিজ",28.8]]],["a-102","এ-১০২",[["পল্লবী (মিরপুর-১২)",0.0],["মিরপুর-১১½",0.4],["বৈকালী হোটেল",0.7],["মিরপুর-১১",1.4],["মিরপুর-১০",2.3],["কাজীপাড়া",3.7],["ফার্মগেট",9.0],["প্রেসক্লাব",13.2],["টিএন্ডটি",14.7],["রায়সাহেব বাজার",15.7],["সদরঘাট (ভিক্টোরিয়া পার্ক)",16.9]]],["a-105","এ-১০৫",[["দুয়ারীপাড়া",0.0],["মিরপুর-১২",0.9],["মিরপুর-১১½",1.3],["বৈকালী হোটেল",1.8],["মিরপুর-১১",2.3],["মিরপুর-১০",3.2],["কাজীপাড়া",4.6],["শেওড়াপাড়া",5.3],["আগারগাঁও",7.0],["ধানমন্ডি",10.6],["শুক্রাবাদ",11.1],["ঢাকেশ্বরী মন্দির",15.1]]],["a-110","এ-১১০",[["দুয়ারীপাড়া",0.0],["প্রশিকা",2.0],["মিরপুর থানা",2.8],["মিরপুর-১",3.7],["আনসার ক্যাম্প",4.6],["টেকনিক্যাল",5.5],["আসাদগেট",9.1],["সায়েন্সল্যাব",11.8],["বুয়েট",14.9],["গুলিস্তান",16.7]]],["a-111","এ-১১১",[["পল্লবী (সিরামিক)",0.0],["মিরপুর-১১½",0.7],["বৈকালী হোটেল",1.1],["মিরপুর-১১",1.5],["মিরপুর-১০",2.6],["কাজীপাড়া",3.7],["ফার্মগেট",9.0],["পল্টন",13.5],["স্টেডিয়াম",13.8],["নটরডেম কলেজ",17.0]]],["a-114","এ-১১৪",[["চিড়িয়াখানা",0.0],["মিরপুর-১",1.8],["আনসার ক্যাম্প",2.7],["দারুস সালাম",3.8],["কল্যাণপুর",5.0],["শ্যামলী",5.4],["কলেজগেট",6.3],["আসাদগেট",7.2],["ফার্মগেট",9.0],["কারওয়ান বাজার",10.0],["শাহবাগ",11.4],["প্রেসক্লাব",13.1],["স্টেডিয়াম",14.1],["ইত্তেফাক",17.2],["সায়েদাবাদ",18.3]]],["a-115","এ-১১৫",[["মিরপুর-১",0.0],["আনসার ক্যাম্প",1.0],["টেকনিক্যাল",2.2],["কল্যাণপুর",3.2],["শ্যামলী",3.9],["কলেজগেট",4.6],["শুক্রাবাদ",6.8],["কলাবাগান",7.4],["সায়েন্সল্যাব",8.4],["কাঁটাবন",9.3],["শাহবাগ",9.7],["প্রেসক্লাব",11.5],["গুলিস্তান",12.5],["বাংলাদেশ ব্যাংক",13.8],["যাত্রাবাড়ী",17.6]]],["a-119","এ-১১৯",[["দুয়ারীপাড়া",0.0],["পল্লবী (মিরপুর-১২)",1.4],["মিরপুর-১১½",1.8],["বৈকালী হোটেল",2.1],["মিরপুর-১১",2.8],["মিরপুর-১০",3.7],["কাজীপাড়া",5.1],["ফার্মগেট",10.4],["প্রেসক্লাব",14.6],["টিএন্ডটি",16.1],["রায়সাহেব বাজার",18.1],["সদরঘাট (ভিক্টোরিয়া পার্ক)",18.3]]],["a-122","এ-১২২",[["মিরপুর-১২",0.0],["ইসিবি চত্বর",4.4],["মিরপুর-১০",8.9],["কাজীপাড়া",10.3],["শেওড়াপাড়া",11.0],["আগারগাঁও",12.7],["শিশুমেলা",14.0],["কলেজগেট",14.5],["মানিক মিয়া এভিনিউ",15.9],["আজিমপুর",22.0]]],["a-127","এ-১২৭",[["মিরপুর মাজার রোড",0.0],["মিরপুর-১",1.0],["শ্যামলী",4.6],["আসাদগেট",6.6],["রাসেল স্কয়ার",8.6],["কলাবাগান",9.0],["সায়েন্সল্যাব",10.0],["নিউমার্কেট",10.6],["নীলক্ষেত",10.8],["আজিমপুর",12.0]]],["a-129","এ-১২৯",[["মিরপুর-১৪",0.0],["মিরপুর-১০",2.1],["মিরপুর-১",3.6],["বাংলা কলেজ",5.3],["শ্যামলী",7.4],["আসাদগেট",8.9],["শুক্রাবাদ",9.4],["কলাবাগান",10.1],["সায়েন্সল্যাব",11.9],["শাহবাগ",13.1],["প্রেসক্লাব",14.7],["শাপলা চত্বর",17.1],["কমলাপুর",18.1],["বাসাবো",20.9],["খিলগাঁও রেলগেট",23.3],["খিলগাঁও তালতলা",25.7]]],["a-131","এ-১৩১",[["চিড়িয়াখানা",0.0],["মিরপুর-১",1.8],["দারুস সালাম",3.8],["শ্যামলী",5.4],["আসাদগেট",7.2],["ফার্মগেট",9.0],["প্রেসক্লাব",12.6],["গুলিস্তান",13.7],["সদরঘাট (ভিক্টোরিয়া পার্ক)",16.0]]],["a-132","এ-১৩২",[["বাইপাইল",0.0],["কামারপাড়া",15.5],["আব্দুল্লাহপুর",17.7],["আজমপুর",18.4],["এয়ারপোর্ট",20.7],["খিলক্ষেত",23.5],["কুড়িল বিশ্বরোড",24.4],["স্টাফ রোড",26.4],["কাকলী",28.4],["মহাখালী",30.2],["ফার্মগেট",33.1],["শাহবাগ",35.5],["প্রেসক্লাব",37.3],["ফুলবাড়িয়া",38.8],["বাবুবাজার ব্রিজ",40.2],["কেরানীগঞ্জ (নতুন জেলখানা)",47.5]]],["a-137","এ-১৩৭",[["সায়েদাবাদ",0.0],["বাংলাদেশ ব্যাংক",2.3],["ইউবিএল",3.4],["প্রেসক্লাব",4.0],["শাহবাগ",5.2],["ফার্মগেট",7.5],["বালুঘাট",14.6]]],["a-138","এ-১৩৮",[["উত্তরা (রাণীগঞ্জ)",0.0],["নতুন বাজার",11.8],["রামপুরা টিভি সেন্টার",15.2],["মালিবাগ",18.5],["কাকরাইল",19.3],["বঙ্গবন্ধু এভিনিউ",21.0],["সদরঘাট (ভিক্টোরিয়া পার্ক)",23.3]]],["a-141","এ-১৪১",[["বনশ্রী",0.0],["রামপুরা",2.5],["গুলশান-১",7.8],["মহাখালী",10.2],["আগারগাঁও",14.1],["শ্যামলী রিং রোড",16.7],["মোহাম্মদপুর শিয়া মসজিদ",18.2]]],["a-142","এ-১৪২",[["পীরজঙ্গী মাজার",0.0],["কমলাপুর",0.5],["বাংলাদেশ ব্যাংক",1.5],["স্টেডিয়াম",2.8],["পল্টন",3.5],["কাকরাইল",5.0],["মালিবাগ",5.9],["মগবাজার",7.2],["বাংলামোটর",8.2],["ফার্মগেট",9.7],["মহাখালী",12.6],["গুলশান-১",14.5],["গুলশান-২",16.1],["নতুন বাজার",16.7]]],["a-143","এ-১৪৩",[["পীরজঙ্গী মাজার",0.0],["কমলাপুর",0.5],["বাংলাদেশ ব্যাংক",1.5],["স্টেডিয়াম",2.8],["পল্টন",3.5],["কাকরাইল",5.0],["মালিবাগ",5.9],["মগবাজার",7.2],["সাতরাস্তা",8.2],["নাবিস্কো",9.5],["মহাখালী",10.3],["তিতুমীর কলেজ",11.1],["গুলশান-১",12.2],["নতুন বাজার",15.0]]],["a-157","এ-১৫৭",[["বনশ্রী",0.0],["মৌচাক",5.8],["কাকরাইল",6.7],["শাহবাগ",8.8],["সায়েন্সল্যাব",10.0],["জিগাতলা",11.1],["মোহাম্মদপুর (আসাদ এভিনিউ)",14.0]]],["a-160","এ-১৬০",[["জাপান গার্ডেন সিটি",0.0],["শ্যামলী",2.8],["আসাদগেট",4.4],["সায়েন্সল্যাব",7.1],["শাহবাগ",8.6],["কাকরাইল",10.1],["ফকিরাপুল",11.3],["বাংলাদেশ ব্যাংক",12.4],["দয়াগঞ্জ রোড",13.9],["পোস্তগোলা",16.2]]],["a-161","এ-১৬১",[["ঘাটারচর",0.0],["মোহাম্মদপুর",6.0],["শংকর",6.9],["ধানমন্ডি-১৫",7.7],["জিগাতলা",8.4],["ঢাকা সিটি কলেজ",9.2],["সায়েন্সল্যাব",9.6],["ঢাকা কলেজ",9.8],["নিউমার্কেট",10.2],["আজিমপুর",10.9],["নীলক্ষেত",11.9],["ধোপখোলা",20.5]]],["a-166","এ-১৬৬",[["মোহাম্মদপুর",0.0],["মোহাম্মদপুর টাউন হল",1.4],["আসাদগেট",2.4],["ফার্মগেট",3.9],["মহাখালী",7.0],["তিতুমীর কলেজ",7.8],["গুলশান-১",8.8],["মধ্য বাড্ডা (লিংক রোড)",9.7],["উত্তর বাড্ডা",10.9],["নতুন বাজার",11.1],["বসুন্ধরা",13.0],["নর্দ্দা",13.6],["কুড়িল বিশ্বরোড",14.1],["খিলক্ষেত",14.6],["নিউ এয়ারপোর্ট",17.2],["রাজলক্ষ্মী",18.7],["হাউস বিল্ডিং",20.5]]],["a-182","এ-১৮২",[["মিরপুর-১৪",0.0],["মিরপুর-১০",2.3],["মিরপুর-১",4.2],["প্রিয়াঙ্গন গেট",4.8],["ইস্টার্ন হাউজিং",9.0],["ধউর",17.5],["জিরাবো",23.0],["ফ্যান্টাসি কিংডম",27.2],["বাইপাইল",29.5],["ইপিজেড",31.0],["জিরানী",36.0],["নন্দন পার্ক",40.0],["চন্দ্রা",42.5]]],["a-190","এ-১৯০",[["ইপিজেড",0.0],["গাবতলী",25.9],["কল্যাণপুর",28.3],["কলেজগেট",29.6],["ফার্মগেট",32.4],["বাংলাদেশ ব্যাংক",38.0],["সায়েদাবাদ",40.0],["নারায়ণগঞ্জ লিংক রোড",46.2]]],["a-192","এ-১৯২",[["ইপিজেড",0.0],["সাভার",12.8],["গাবতলী",25.9],["কল্যাণপুর",28.3],["কলেজগেট",29.6],["ফার্মগেট",32.4],["বাংলামোটর",34.0],["মগবাজার",35.0],["মালিবাগ",36.3],["বাসাবো",38.7],["জনপথ",41.7],["যাত্রাবাড়ী",42.3],["নারায়ণগঞ্জ লিংক রোড",47.5]]],["a-202","এ-২০২",[["সাভার",0.0],["গাবতলী",13.8],["মিরপুর-১",16.9],["মিরপুর-১০",18.8],["মহাখালী",26.3],["গুলশান-১",28.7],["রামপুরা",34.0],["মেরাদিয়া বাজার",39.4],["আমুলিয়া স্টাফ কোয়ার্টার",43.0]]],["a-207","এ-২০৭",[["টঙ্গী",0.0],["আজমপুর",7.4],["মহাখালী",19.0],["ফার্মগেট",21.5],["মানিক মিয়া এভিনিউ",23.3],["ঢাকা সিটি কলেজ",25.4],["নীলক্ষেত",26.5],["ঢাকেশ্বরী এতিমখানা",28.0]]],["a-219","এ-২১৯",[["ফুলবাড়িয়া",0.0],["মগবাজার",4.2],["নাবিস্কো",8.4],["মহাখালী",9.4],["বনানী",11.1],["এয়ারপোর্ট",19.8],["টঙ্গী",25.0],["গাজীপুর চৌরাস্তা",36.5],["রাজেন্দ্রপুর চৌরাস্তা",48.6],["রাজেন্দ্রপুর বাজার (গাজীপুর)",54.0],["রাজাবাড়ী",58.8],["কাপাসিয়া",66.0]]],["a-220","এ-২২০",[["ফুলবাড়িয়া",0.0],["মগবাজার",4.2],["নাবিস্কো",8.4],["মহাখালী",9.4],["বনানী",11.1],["এয়ারপোর্ট",19.8],["টঙ্গী",25.0],["গাজীপুর চৌরাস্তা",36.5],["রাজেন্দ্রপুর চৌরাস্তা",48.6],["হোতাপাড়া",52.3],["বাঘের বাজার",57.3],["মাওনা চৌরাস্তা",60.0],["শ্রীপুর",70.6],["বর্মী",77.5]]],["a-221","এ-২২১",[["ফুলবাড়িয়া",0.0],["মগবাজার",4.2],["মহাখালী",9.4],["বনানী",11.1],["এয়ারপোর্ট",19.8],["টঙ্গী",25.0],["গাজীপুর চৌরাস্তা",36.5],["কোনাবাড়ী",43.8],["সফিপুর",48.6],["চন্দ্রা",53.1],["কালিয়াকৈর",57.8]]],["a-222","এ-২২২",[["ফুলবাড়িয়া",0.0],["কাকরাইল",2.0],["মগবাজার",4.2],["মহাখালী",9.4],["কাকলী",11.1],["এয়ারপোর্ট",19.8],["টঙ্গী",25.0],["গাজীপুর চৌরাস্তা",36.5],["গাজীপুর",41.5]]],["a-224","এ-২২৪",[["ফুলবাড়িয়া",0.0],["হাইকোর্ট",0.7],["মৎস্য ভবন",1.2],["শাহবাগ",3.4],["সায়েন্সল্যাব",4.9],["কলাবাগান",6.7],["আসাদগেট",8.3],["টেকনিক্যাল",11.3],["গাবতলী",12.3],["মানিকগঞ্জ",65.0],["পাটুরিয়া",92.3]]],["a-225","এ-২২৫",[["সায়েদাবাদ",0.0],["মালিবাগ",4.0],["সাতরাস্তা",8.0],["মহাখালী",12.0],["এয়ারপোর্ট",20.0],["টঙ্গী বাজার",24.0],["চেরাগ আলী",27.0],["বোর্ড বাজার",31.0],["গাজীপুর চৌরাস্তা",37.0],["গাজীপুর",42.0]]],["a-228","এ-২২৮",[["সায়েদাবাদ",0.0],["যাত্রাবাড়ী",1.0],["জুরাইন",3.0],["পোস্তগোলা",3.5],["নারায়ণগঞ্জ (চাষাঢ়া)",15.8]]],["a-234","এ-২৩৪",[["মদনগঞ্জ",0.0],["সায়েদাবাদ",25.9],["গুলিস্তান",27.9],["প্রেসক্লাব",28.9],["শাহবাগ",30.6],["নীলক্ষেত",32.5],["আজিমপুর",33.1]]],["a-236","এ-২৩৬",[["সায়েদাবাদ",0.0],["যাত্রাবাড়ী",0.8],["শনির আখড়া",2.6],["রায়েরবাগ",3.5],["নারায়ণগঞ্জ লিংক রোড",6.0],["নারায়ণগঞ্জ (চাষাঢ়া)",16.2]]],["a-240","এ-২৪০",[["কাঁচপুর ব্রিজ",0.0],["সায়েদাবাদ",9.0],["মালিবাগ",14.9],["নতুন বাজার",20.8],["এয়ারপোর্ট",27.3],["টঙ্গী",31.4],["টঙ্গী বাস্তুহারা",36.0]]],["a-243","এ-২৪৩",[["ধলেশ্বর",0.0],["যাত্রাবাড়ী",4.5],["মালিবাগ",10.6],["প্রগতি সরণী",15.9],["আব্দুল্লাহপুর",26.6],["টঙ্গী বাস্তুহারা",31.7]]],["a-245","এ-২৪৫",[["মদনপুর",0.0],["মতিঝিল",16.1],["মালিবাগ",18.7],["মগবাজার",19.9],["মহাখালী",23.4],["কাকলী",25.2],["আব্দুল্লাহপুর",36.5]]],["a-249","এ-২৪৯",[["ফুলবাড়িয়া",0.0],["নয়াবাজার",1.4],["জিঞ্জিরা",4.0],["কোণাখোলা",8.6],["রামের কান্দা",12.5],["সৈয়দপুর",16.0],["খারশুর",23.5],["টিকরপুর",28.0],["আগলা বাজার",29.2],["বক্সনগর",33.0],["শুরগঞ্জ",34.8],["বাগমারা",35.2],["নবাবগঞ্জ",36.1],["মাঝির কান্দা",39.4],["বান্দুরা",42.0],["বারুয়াখালী",47.8],["খাশিয়াখালী বেড়িবাঁধ",52.5]]],["a-252","এ-২৫২",[["ভুলতা",0.0],["যাত্রাবাড়ী",21.1],["গুলিস্তান",24.2],["শাহবাগ",26.9],["কলাবাগান",30.4],["সায়েন্সল্যাব",31.3]]],["a-255","এ-২৫৫",[["সায়েদাবাদ",0.0],["যাত্রাবাড়ী",1.1],["কাঁচপুর ব্রিজ",10.3],["মদনপুর",13.9],["মোগড়াপাড়া",21.7],["মেঘনা ঘাট",25.9]]],["a-256","এ-২৫৬",[["চানখারপুল",0.0],["গুলিস্তান",2.0],["যাত্রাবাড়ী",5.4],["কাঁচপুর ব্রিজ",14.8],["মদনপুর",18.0],["মোগড়াপাড়া",25.8],["মেঘনা ঘাট",29.3]]],["a-257","এ-২৫৭",[["কাঁচপুর ব্রিজ",0.0],["মতিঝিল",13.4],["মালিবাগ",16.4],["প্রগতি সরণী",22.4],["এয়ারপোর্ট",29.5],["আব্দুল্লাহপুর",33.1],["বোর্ড বাজার",40.9]]],["a-259","এ-২৫৯",[["পলাশী",0.0],["ইডেন কলেজ",0.9],["শাহবাগ",3.4],["গুলিস্তান",6.1],["যাত্রাবাড়ী",9.4],["শনির আখড়া",11.0],["মেঘনা ঘাট",33.4]]],["a-260","এ-২৬০",[["ফুলবাড়িয়া",0.0],["চানখারপুল",1.5],["আজিমপুর",5.1],["আসাদগেট",8.0],["টেকনিক্যাল",11.0],["গাবতলী",12.0],["ধামরাই",42.0]]],["a-264","এ-২৬৪",[["চিড়িয়াখানা",0.0],["মিরপুর-১",1.8],["আনসার ক্যাম্প",2.7],["ফার্মগেট",9.0],["ফুলবাড়িয়া",14.2],["নয়াবাজার",15.7],["কেরানীগঞ্জ (নতুন জেলখানা)",17.2]]],["a-265","এ-২৬৫",[["জগন্নাথ বিশ্ববিদ্যালয়",0.0],["ফুলবাড়িয়া",2.0],["পল্টন",3.2],["কাকরাইল",4.5],["মগবাজার",7.0],["মহাখালী",11.0],["এয়ারপোর্ট",20.0],["টঙ্গী",27.0],["গাজীপুর",38.0],["কোনাবাড়ী",45.0],["সফিপুর",51.0],["চন্দ্রা",55.3]]],["a-266","এ-২৬৬",[["জগন্নাথ বিশ্ববিদ্যালয়",0.0],["ফুলবাড়িয়া",2.0],["পল্টন",3.2],["কাকরাইল",4.5],["মগবাজার",7.0],["মহাখালী",11.0],["এয়ারপোর্ট",20.0],["টঙ্গী",27.0],["গাজীপুর",38.0],["কোনাবাড়ী",45.0],["সফিপুর",51.0],["চন্দ্রা",55.3]]],["a-270","এ-২৭০",[["বছিলা",0.0],["আসাদ এভিনিউ",3.0],["শ্যামলী",4.8],["কল্যাণপুর",5.13],["টেকনিক্যাল",6.05],["মিরপুর-১",8.5],["মিরপুর-২",9.8],["মিরপুর-১০",10.3],["মিরপুর-১১",11.3],["পূরবী",11.8],["কালশী",15.0],["শেওড়া",19.4],["এয়ারপোর্ট",23.4],["জসীমউদ্দিন",24.6],["আব্দুল্লাহপুর",27.1],["কামারপাড়া",29.2]]],["a-271","এ-২৭১",[["গাবতলী",0.0],["মিরপুর-১",2.0],["মিরপুর-২",3.8],["মিরপুর-১০",4.8],["কালশী",9.5],["খিলক্ষেত",15.0],["এয়ারপোর্ট",18.0],["আব্দুল্লাহপুর",21.7],["গাজীপুর",36.7]]],["a-273","এ-২৭৩",[["গাবতলী",0.0],["টেকনিক্যাল",1.8],["মিরপুর-১",3.6],["মিরপুর-২",4.9],["মিরপুর-১০",5.4],["মিরপুর-১১",6.4],["পূরবী",6.9],["কালশী",9.9],["ইসিবি চত্বর",11.7],["কাকলী",15.6],["মহাখালী আমতলী",17.1],["গুলশান-১",18.9],["মধ্য বাড্ডা (লিংক রোড)",21.4],["মেরাদিয়া বাজার",26.5]]],["a-278","এ-২৭৮",[["মিরপুর-১",0.0],["মিরপুর-২",1.3],["কচুক্ষেত",6.0],["সৈনিক ক্লাব",7.2],["বনানী",8.0],["মহাখালী আমতলী",10.5],["গুলশান-১",12.2],["মধ্য বাড্ডা (লিংক রোড)",13.7],["নতুন বাজার",15.0],["বেরাইদ",21.0]]],["a-280","এ-২৮০",[["মিরপুর ডিওএইচএস",0.0],["কালশী",3.0],["ইসিবি চত্বর",4.0],["ক্যান্টনমেন্ট সিগন্যাল গেট",6.0],["ওয়ার্কশপ",9.0],["ফার্মগেট",12.0],["শাহবাগ",14.3],["গুলিস্তান",17.1],["মতিঝিল",18.9]]],["a-285","এ-২৮৫",[["চিড়িয়াখানা",0.0],["মিরপুর-১",1.8],["টেকনিক্যাল",2.7],["শ্যামলী",5.4],["আসাদগেট",7.2],["ফার্মগেট",9.0],["প্রেসক্লাব",12.6],["ফুলবাড়িয়া",14.2],["তাঁতীবাজার",15.7],["বাবুবাজার ব্রিজ",16.9],["চুনকুটিয়া",18.0],["কেরানীগঞ্জ (নতুন জেলখানা)",21.0]]],["a-292","এ-২৯২",[["মোহাম্মদপুর শিয়া মসজিদ",0.0],["শ্যামলী",1.5],["শিশুমেলা",2.0],["আগারগাঁও",4.1],["মহাখালী",8.0],["বনানী",9.8],["এয়ারপোর্ট",17.3],["উত্তরা",19.5],["আব্দুল্লাহপুর",20.8],["ধউর",25.2],["আশুলিয়া",28.4],["নবীনগর",40.0]]],["a-294","এ-২৯৪",[["জাপান গার্ডেন সিটি",0.0],["শ্যামলী",1.5],["আগারগাঁও",4.1],["মহাখালী",8.0],["কাকলী",9.8],["এয়ারপোর্ট",17.3],["উত্তরা",19.5],["ধউর",25.2]]],["a-295","এ-২৯৫",[["মিরপুর-১২",0.0],["মিরপুর-১০",3.0],["বিজয় সরণী",9.4],["ফার্মগেট",9.9],["গুলিস্তান",15.0],["বাবুবাজার ব্রিজ",18.0],["মাওয়া ফেরিঘাট",53.0]]],["a-299","এ-২৯৯",[["আটিবাজার",0.0],["মোহাম্মদপুর",5.0],["ফার্মগেট",8.0],["কাকলী",13.0],["এয়ারপোর্ট",20.0],["উত্তরা",23.0],["ধউর",29.0]]],["a-301","এ-৩০১",[["জাপান গার্ডেন সিটি",0.0],["শ্যামলী রিং রোড",1.5],["আগারগাঁও",3.5],["শেওড়াপাড়া",5.2],["মিরপুর-১০",7.1],["কালশী",11.8],["ইসিবি চত্বর",13.6],["এয়ারপোর্ট",20.3],["আব্দুল্লাহপুর",24.0],["ধউর",29.5]]],["a-302","এ-৩০২",[["বনশ্রী",0.0],["রামপুরা",1.0],["গুলশান-১",3.5],["মহাখালী",5.3],["আগারগাঁও",9.2],["শ্যামলী",11.2],["কল্যাণপুর",11.7],["গাবতলী",13.2],["আমিন বাজার",14.7],["সাভার",26.7]]],["a-304","এ-৩০৪",[["বছিলা",0.0],["আসাদ এভিনিউ",3.0],["শ্যামলী",4.8],["কল্যাণপুর",5.13],["টেকনিক্যাল",6.05],["মিরপুর-১",8.5],["মিরপুর-২",9.8],["মিরপুর-১০",10.3],["মিরপুর-১১",11.3],["পূরবী",11.8],["কালশী",15.0],["শেওড়া",19.4],["এয়ারপোর্ট",23.4],["জসীমউদ্দিন",24.6],["আব্দুল্লাহপুর",27.1],["কামারপাড়া",29.2],["ধউর",32.2]]],["a-307","এ-৩০৭",[["মিরপুর-১৪",0.0],["মিরপুর-১০",2.1],["মিরপুর-২",3.6],["মিরপুর-১",4.6],["গাবতলী",6.6],["সাভার",20.1],["নবীনগর",28.1],["ইপিজেড",32.7]]],["a-309","এ-৩০৯",[["সদরঘাট (ভিক্টোরিয়া পার্ক)",0.0],["গুলিস্তান",2.5],["পল্টন",3.5],["শাহবাগ",5.8],["সায়েন্সল্যাব",7.1],["আসাদগেট",9.6],["গাবতলী",15.0],["সাভার",28.5],["নবীনগর",37.0],["ইপিজেড",41.7]]],["a-310","এ-৩১০",[["মিরপুর রূপনগর",0.0],["মিরপুর-১২",1.2],["মিরপুর-১১",2.6],["মিরপুর-১০",3.5],["কাজীপাড়া",4.9],["শেওড়াপাড়া",5.5],["ফার্মগেট",10.2],["পল্টন",14.7],["দৈনিক বাংলা",15.5],["শাপলা চত্বর",16.4],["আরামবাগ",17.1],["কমলাপুর",17.6],["সায়েদাবাদ",19.9]]],["a-314","এ-৩১৪",[["হেমায়েতপুর",0.0],["গাবতলী",7.2],["টেকনিক্যাল",8.7],["মিরপুর-১",10.5],["মিরপুর-২",11.8],["মিরপুর-৬",13.1],["মিরপুর-১১",14.6],["কালশী",18.3],["ইসিবি চত্বর",20.1],["কুড়িল বিশ্বরোড",22.8],["রামপুরা",29.8],["বনশ্রী",30.8],["মেরাদিয়া বাজার",32.8],["আমুলিয়া স্টাফ কোয়ার্টার",38.8]]],["a-317","এ-৩১৭",[["উত্তরা দিয়াবাড়ী",0.0],["মাস্কট প্লাজা",2.5],["এয়ারপোর্ট",4.5],["কুড়িল ফ্লাইওভার",8.5],["নতুন বাজার",12.1],["বাড্ডা",14.6],["রামপুরা",16.7],["খিলগাঁও ফ্লাইওভার",20.7],["টিটিপাড়া",22.4],["সায়েদাবাদ",23.4],["যাত্রাবাড়ী",24.8],["পোস্তগোলা",27.3]]],["a-319","এ-৩১৯",[["মিরপুর-১২",0.0],["কালাপানি",1.0],["বঙ্গবন্ধু স্টেডিয়াম (মিরপুর)",1.6],["মিরপুর-১১",4.6],["মিরপুর-১০",5.6],["কাজীপাড়া",7.1],["ফার্মগেট",12.4],["গুলিস্তান",17.4],["সায়েদাবাদ",20.4],["যাত্রাবাড়ী",21.3],["কাঁচপুর ব্রিজ",30.7]]],["a-320","এ-৩২০",[["চিড়িয়াখানা",0.0],["সনি সিনেমা হল",1.6],["মিরপুর-২",2.6],["মিরপুর-১০",3.2],["মিরপুর-১১",4.2],["পূরবী",4.8],["কালশী",8.8],["জিল্লুর রহমান ফ্লাইওভার",10.5],["কুড়িল ফ্লাইওভার",13.5],["নতুন বাজার",16.2],["বাড্ডা",17.3],["রামপুরা",19.3],["মালিবাগ চৌধুরীপাড়া",21.0],["মুগদা",24.0],["সায়েদাবাদ",26.0],["যাত্রাবাড়ী",27.0]]],["a-324","এ-৩২৪",[["বছিলা",0.0],["মোহাম্মদপুর",1.3],["আসাদগেট",3.0],["খেজুর বাগান",3.5],["বিজয় সরণী",5.7],["মহাখালী",8.2],["গুলশান-১",10.0],["মধ্য বাড্ডা (লিংক রোড)",12.0],["রামপুরা",14.0],["বনশ্রী",15.0],["ত্রিমোহনী",17.5],["নড়াইপাড়া ব্রিজ",20.0],["মস্তাহাজীর মোড়",20.8],["আমুলিয়া স্টাফ কোয়ার্টার",23.4]]],["a-327","এ-৩২৭",[["মিরপুর-১৪",0.0],["কচুক্ষেত",1.0],["ফার্মগেট",6.5],["কারওয়ান বাজার",7.5],["শাহবাগ",8.5],["গুলিস্তান",11.3],["মতিঝিল",13.5]]],["a-329","এ-৩২৯",[["বছিলা",0.0],["মোহাম্মদপুর টাউন হল",1.8],["মোহাম্মদপুর শিয়া মসজিদ",2.5],["আসাদগেট",3.8],["মানিক মিয়া এভিনিউ",5.5],["শুক্রাবাদ",6.5],["নিউমার্কেট",8.6],["আজিমপুর",9.4],["চানখারপুল",11.1],["শনির আখড়া",17.1],["সাইনবোর্ড",20.8]]],["a-330","এ-৩৩০",[["নারায়ণগঞ্জ লিংক রোড",0.0],["শনির আখড়া",3.4],["যাত্রাবাড়ী",4.0],["সায়েদাবাদ",5.0],["মতিঝিল",7.0],["পল্টন",8.7],["মালিবাগ",10.2],["মগবাজার",11.2],["মহাখালী",15.7],["কাকলী",17.4],["ইসিবি চত্বর",21.5],["পূরবী",24.5],["মিরপুর-১২",25.5],["মিরপুর-২",29.0],["মিরপুর-১",30.3],["দিয়াবাড়ী (মিরপুর)",31.8]]],["a-331","এ-৩৩১",[["নন্দন পার্ক",0.0],["ইপিজেড",9.6],["নবীনগর",14.1],["সাভার",22.2],["হেমায়েতপুর",28.3],["গাবতলী",35.9],["শ্যামলী",39.1],["আসাদগেট",40.7],["ফার্মগেট",42.7],["বাংলামোটর",44.7],["শাহবাগ",45.7],["প্রেসক্লাব",47.5],["পল্টন",48.0],["জিপিও",48.5],["মতিঝিল",50.3],["টিকাটুলি",51.4],["সায়েদাবাদ",52.6],["যাত্রাবাড়ী",53.6],["শনির আখড়া",55.2],["সাইনবোর্ড",58.6]]],["a-333","এ-৩৩৩",[["মিরপুর-১৪",0.0],["মিরপুর-১০",2.1],["মিরপুর-১",4.0],["ধউর",17.3],["আশুলিয়া",20.5],["ফ্যান্টাসি কিংডম",27.0],["ইপিজেড",30.8],["নন্দন পার্ক",39.8]]],["a-341","এ-৩৪১",[["সাইনবোর্ড",0.0],["শনির আখড়া",3.4],["হানিফ ফ্লাইওভার",3.9],["চানখারপুল",9.0],["বকশীবাজার",9.8],["ঢাকেশ্বরী মন্দির",10.3],["নিউমার্কেট",11.8],["কলাবাগান",13.4],["মানিক মিয়া এভিনিউ",14.7],["খামারবাড়ি মোড়",15.6],["বিজয় সরণী",16.8],["মহাখালী",18.8],["বনানী",20.6],["এয়ারপোর্ট",28.1],["উত্তরা",30.3],["আব্দুল্লাহপুর",31.6],["ধউর",37.1],["ফ্যান্টাসি কিংডম",46.8],["বাইপাইল",48.7]]],["a-344","এ-৩৪৪",[["চিড়িয়াখানা",0.0],["মিরপুর-২",2.8],["মিরপুর-১০",3.4],["কাজীপাড়া",4.8],["শেওড়াপাড়া",5.5],["আগারগাঁও",7.2],["ফার্মগেট",10.1],["বাংলামোটর",11.7],["মগবাজার",12.7],["মৌচাক",13.8],["কমলাপুর",16.5],["মতিঝিল",17.5],["সায়েদাবাদ",19.2],["যাত্রাবাড়ী",20.2],["পোস্তগোলা",22.2],["ইকুরিয়া",23.7]]],["a-346","এ-৩৪৬",[["কামারপাড়া",0.0],["আব্দুল্লাহপুর",2.2],["এয়ারপোর্ট",5.7],["কাকলী",12.2],["মহাখালী",13.7],["মগবাজার",18.9],["কাকরাইল",21.1],["পল্টন",22.7],["নটরডেম কলেজ",25.0]]],["a-354","এ-৩৫৪",[["আজিমপুর",0.0],["নীলক্ষেত",0.9],["কলাবাগান",2.8],["রাসেল স্কয়ার",3.5],["মানিক মিয়া এভিনিউ",5.1],["উড়োজাহাজ ক্রসিং",5.8],["বনানী",10.3],["কুর্মিটোলা হাসপাতাল",13.3],["এয়ারপোর্ট",18.2],["আব্দুল্লাহপুর",21.6],["আশুলিয়া",30.6],["নন্দন পার্ক",50.5]]],["a-355","এ-৩৫৫",[["কুড়িল বিশ্বরোড",0.0],["নতুন বাজার",3.4],["মধ্য বাড্ডা (লিংক রোড)",5.5],["গুলশান-১",6.5],["মহাখালী",8.5],["ফার্মগেট",11.4],["শাহবাগ",13.8],["সায়েন্সল্যাব",15.3],["নিউমার্কেট",15.9],["আজিমপুর",17.5]]],["a-356","এ-৩৫৬",[["আজিমপুর",0.0],["নিউমার্কেট",0.8],["কলাবাগান",2.9],["আসাদগেট",4.1],["শ্যামলী",5.6],["টেকনিক্যাল",7.4],["মিরপুর-১",9.4],["মিরপুর-১০",11.9],["মিরপুর-১২",13.9],["কালশী",15.9],["কুর্মিটোলা হাসপাতাল",17.9],["এয়ারপোর্ট",22.8],["আব্দুল্লাহপুর",24.8],["কামারপাড়া",26.9],["ধউর",29.9]]],["a-362","এ-৩৬২",[["ধউর",0.0],["আব্দুল্লাহপুর",5.1],["এয়ারপোর্ট",8.6],["কুড়িল বিশ্বরোড",12.4],["বাড্ডা",17.0],["রামপুরা",19.0],["মেরাদিয়া বাজার",22.0],["আমুলিয়া স্টাফ কোয়ার্টার",28.5],["সুলতানা কামাল ব্রিজ",30.5],["তারাবো বিশ্বরোড",32.5],["কাঁচপুর ব্রিজ",35.0],["মদনপুর",38.5]]],["a-365","এ-৩৬৫",[["নবীনগর",0.0],["সাভার",8.0],["গাবতলী",21.5],["মিরপুর-১",23.5],["প্রশিকা",24.8],["মিরপুর-১০",25.8],["কালশী",29.7],["জিল্লুর রহমান ফ্লাইওভার",30.1],["শেওড়া",32.7],["এয়ারপোর্ট",36.6],["আব্দুল্লাহপুর",40.1],["কামারপাড়া",42.2],["ধউর",45.2]]],["a-366","এ-৩৬৬",[["বছিলা",0.0],["আসাদ এভিনিউ",3.0],["শ্যামলী",4.8],["কল্যাণপুর",5.13],["টেকনিক্যাল",6.05],["মিরপুর-১",8.5],["মিরপুর-২",9.8],["মিরপুর-১০",10.3],["মিরপুর-১১",11.3],["পূরবী",11.8],["কালশী",15.0],["শেওড়া",19.4],["এয়ারপোর্ট",23.4],["উত্তরা",24.7],["আব্দুল্লাহপুর",27.3],["ধউর",32.4]]],["a-367","এ-৩৬৭",[["ভাসানটেক",0.0],["মিরপুর-১৪",1.8],["মিরপুর-১০",4.0],["মিরপুর-১",5.8],["টেকনিক্যাল",7.7],["গাবতলী",8.9],["হেমায়েতপুর",16.1],["সাভার",22.7],["নবীনগর",30.7],["ইপিজেড",35.4],["নন্দন পার্ক",44.8]]],["a-368","এ-৩৬৮",[["সাইনবোর্ড",0.0],["যাত্রাবাড়ী",5.0],["গুলিস্তান",7.7],["পল্টন",8.9],["বিজয়নগর",9.5],["কাকরাইল",10.3],["মৌচাক",11.4],["মগবাজার",12.7],["সাতরাস্তা",13.7],["মহাখালী",16.8],["বনানী",18.8],["শেওড়া",22.1],["খিলক্ষেত",23.7],["এয়ারপোর্ট",29.4],["হাউস বিল্ডিং",30.5],["আব্দুল্লাহপুর",31.6],["কামারপাড়া",33.8],["ফ্যান্টাসি কিংডম",46.3]]],["a-377","এ-৩৭৭",[["ডেমরা ব্রিজ",0.0],["ডেমরা স্টাফ কোয়ার্টার",2.0],["মেরাদিয়া (নতুন রাস্তা)",8.5],["রামপুরা",11.5],["মৌচাক",14.0],["কাকরাইল",14.9],["শাহবাগ",17.0],["সায়েন্সল্যাব",18.2],["আসাদগেট",22.2],["কল্যাণপুর",24.5],["গাবতলী",25.4],["সাভার",38.9],["নবীনগর",46.9]]],["a-378","এ-৩৭৮",[["ডেমরা স্টাফ কোয়ার্টার",0.0],["মেরাদিয়া বাজার",8.0],["রামপুরা",10.8],["মৌচাক",13.3],["মগবাজার",14.3],["বাংলামোটর",15.5],["ফার্মগেট",17.5],["আসাদগেট",19.2],["মোহাম্মদপুর",20.5],["বছিলা",23.5]]],["a-380","এ-৩৮০",[["শিয়ালবাড়ী",0.0],["মিরপুর-১০",2.0],["পূরবী",3.0],["কালশী",6.3],["জিল্লুর রহমান ফ্লাইওভার",9.8],["কাকলী",11.8],["মহাখালী",13.6],["সাতরাস্তা",15.8],["মগবাজার",17.3],["মালিবাগ",18.3],["কাকরাইল",19.3],["ফকিরাপুল",20.3],["পীরজঙ্গী মাজার",21.3]]],["a-381","এ-৩৮১",[["গুলিস্তান",0.0],["ডেমরা",9.5],["রূপসী",13.7],["বরপা",15.1],["ভুলতা",20.6]]],["a-384","এ-৩৮৪",[["সাইনবোর্ড",0.0],["হানিফ ফ্লাইওভার",4.0],["চানখারপুল",9.3],["আজিমপুর",11.3],["নিউমার্কেট",12.1],["গাবতলী",19.7],["সাভার",34.1],["নবীনগর",42.5],["ইপিজেড",47.0],["জিরানী",52.0],["নন্দন পার্ক",56.5]]],["a-386","এ-৩৮৬",[["মদনপুর",0.0],["কাঁচপুর ব্রিজ",4.0],["ডেমরা",9.0],["মেরাদিয়া বাজার",15.6],["বনশ্রী",17.6],["রামপুরা",18.6],["যমুনা ফিউচার পার্ক",23.8],["কুড়িল বিশ্বরোড",24.8],["ইসিবি চত্বর",28.4],["কালশী",30.3],["মিরপুর-১০",35.2],["মিরপুর-১",37.0],["গাবতলী",40.1],["হেমায়েতপুর",48.1],["সাভার",54.8],["ইপিজেড",68.0],["নন্দন পার্ক",78.6]]],["a-387","এ-৩৮৭",[["কালামপুর",0.0],["ধামরাই",3.3],["নবীনগর",11.5],["সাভার",19.5],["হেমায়েতপুর",27.5],["গাবতলী",33.0],["আসাদগেট",38.0],["ফার্মগেট",40.0],["শাহবাগ",43.0],["প্রেসক্লাব",47.0],["গুলিস্তান",47.5],["সদরঘাট (ভিক্টোরিয়া পার্ক)",49.5]]],["a-393","এ-৩৯৩",[["সাভার",0.0],["হেমায়েতপুর",6.6],["গাবতলী",14.2],["টেকনিক্যাল",15.0],["মিরপুর-২",18.2],["মিরপুর-১১",19.8],["কালশী",23.6],["জিল্লুর রহমান ফ্লাইওভার",25.8],["শেওড়া",27.8],["কুড়িল ফ্লাইওভার",28.8],["নর্দ্দা",30.1],["বেরাইদ",37.4]]],["a-406","এ-৪০৬",[["ঘাটারচর",0.0],["বছিলা",2.8],["মোহাম্মদপুর",4.3],["শংকর",6.3],["শ্যামলী",6.8],["ধানমন্ডি",7.3],["জিগাতলা",8.3],["সায়েন্সল্যাব",10.3],["শাহবাগ",11.3],["প্রেসক্লাব",12.3],["গুলিস্তান",14.3],["হানিফ ফ্লাইওভার",14.8],["শনির আখড়া",19.3],["রায়েরবাগ",20.3],["কাঁচপুর ব্রিজ",27.3],["মদনপুর",30.3],["সোনারগাঁও",39.4]]],["a-408","এ-৪০৮",[["নন্দন পার্ক",0.0],["ইপিজেড",9.5],["নবীনগর",13.9],["সাভার",22.4],["ফার্মগেট",42.6],["শাহবাগ",44.9],["পল্টন",46.7],["জিপিও",46.9],["আহাদবক্স",48.2],["শনির আখড়া",53.2],["সাইনবোর্ড",56.6],["চিটাগাং রোড",59.4],["কাঁচপুর ব্রিজ",61.2]]],["a-414","এ-৪১৪",[["উত্তরা দিয়াবাড়ী",0.0],["হাউস বিল্ডিং",3.0],["আব্দুল্লাহপুর",4.0],["কামারপাড়া",6.0],["ধউর",9.0],["দিয়াবাড়ী (মিরপুর)",20.5],["মাজার রোড",21.3],["মিরপুর-১",22.5],["টেকনিক্যাল",24.5],["শ্যামলী",26.1],["আসাদগেট",26.3],["মোহাম্মদপুর",27.8],["বছিলা",29.3],["ঘাটারচর",32.1]]],["a-421","এ-৪২১",[["সাইনবোর্ড",0.0],["যাত্রাবাড়ী",5.5],["সায়েদাবাদ",6.6],["মুগদা",8.3],["খিলগাঁও ফ্লাইওভার",9.3],["রাজারবাগ",11.1],["মগবাজার",13.3],["বাংলামোটর",14.4],["ফার্মগেট",15.8],["আসাদগেট",18.1],["কল্যাণপুর",20.8],["গাবতলী",22.2],["সাভার",36.8],["নবীনগর",45.5]]],["a-422","এ-৪২২",[["কামরাঙ্গীরচর (বেড়িবাঁধ)",0.0],["মোহাম্মদপুর",9.2],["আসাদগেট",10.6],["টেকনিক্যাল",14.3],["মিরপুর-১",16.0],["শাহআলী মাজার",16.7],["দিয়াবাড়ী (মিরপুর)",18.4],["ধউর",31.7],["জিরাবো",37.4],["নরসিংহপুর",44.0],["কাশেমপুর",48.0],["কোনাবাড়ী",52.0]]],["a-424","এ-৪২৪",[["সাইনবোর্ড",0.0],["যাত্রাবাড়ী",5.0],["সায়েদাবাদ",6.0],["মানিকনগর",7.4],["বাসাবো",9.4],["মালিবাগ",11.1],["রামপুরা",13.5],["বাড্ডা",15.3],["নতুন বাজার",17.4],["কুড়িল বিশ্বরোড",20.0],["খিলক্ষেত",21.0],["এয়ারপোর্ট",23.8],["আব্দুল্লাহপুর",27.5],["কামারপাড়া",29.7],["ধউর",33.0]]],["a-426","এ-৪২৬",[["কাঁচপুর ব্রিজ",0.0],["হানিফ ফ্লাইওভার",14.0],["পলাশী",17.0],["আজিমপুর",17.5],["কলাবাগান",20.5],["শ্যামলী",23.5],["গাবতলী",26.2],["সাভার",40.2],["নবীনগর",48.7],["ইসলামপুর",51.8],["কালামপুর",59.3],["মানিকগঞ্জ",77.2],["বানিয়াজুড়ি",84.3],["বরংগাইল",90.3],["উথলী",96.9],["পাটুরিয়া",104.5]]],["a-429","এ-৪২৯",[["সাভার",0.0],["হেমায়েতপুর",7.0],["গাবতলী",14.2],["শ্যামলী",16.7],["আসাদগেট",18.6],["ফার্মগেট",20.6],["বাংলামোটর",21.9],["শাহবাগ",22.7],["মৎস্য ভবন",23.7],["প্রেসক্লাব",24.3],["পল্টন",24.7],["গুলিস্তান",25.4],["শনির আখড়া",30.4],["সাইনবোর্ড",34.0]]],["a-430","এ-৪৩০",[["ভাওয়ার ভিটি (দক্ষিণ কেরানীগঞ্জ)",0.0],["আব্দুল্লাহপুর (কেরানীগঞ্জ)",3.9],["রাজেন্দ্রপুর বাজার (কেরানীগঞ্জ)",4.6],["চুনকুটিয়া",8.8],["কদমতলী",9.5],["বাবুবাজার ব্রিজ",11.2],["গুলিস্তান",12.6],["পল্টন",13.3],["কাকরাইল",14.1],["মালিবাগ",15.0],["মৌচাক",15.3],["রামপুরা",16.9],["বাড্ডা",20.0],["নতুন বাজার",21.4],["কুড়িল বিশ্বরোড",24.1],["খিলক্ষেত",25.9],["এয়ারপোর্ট",28.6],["হাউস বিল্ডিং",31.4],["উত্তরা দিয়াবাড়ী",35.1]]],["a-431","এ-৪৩১",[["চিড়িয়াখানা",0.0],["মিরপুর-১",1.8],["টেকনিক্যাল",3.8],["আসাদগেট",7.4],["সায়েন্সল্যাব",9.9],["আজিমপুর",12.5],["চানখারপুল",16.1],["ফুলবাড়িয়া",17.7],["নয়াবাজার",18.9],["বাবুবাজার ব্রিজ",20.2],["কদমতলী",21.5],["কোণাখোলা",26.3],["রুহিতপুর",30.5],["টিকরপুর",38.6],["কোমরগঞ্জ",51.2],["বান্দুরা",52.2],["খাশিয়াখালী বেড়িবাঁধ",53.2],["বেড়িবাঁধ",53.8]]],["a-432","এ-৪৩২",[["কুড়িল বিশ্বরোড",0.0],["নতুন বাজার",3.4],["মধ্য বাড্ডা (লিংক রোড)",5.5],["গুলশান-১",6.5],["মহাখালী",8.5],["রেইনবো",11.3],["সোনারগাঁও হোটেল",12.3],["রাসেল স্কয়ার",14.0],["কলাবাগান",15.1],["নিউমার্কেট",16.5],["পলাশী",20.0]]],["a-436","এ-৪৩৬",[["সদরঘাট (ভিক্টোরিয়া পার্ক)",0.0],["বঙ্গবন্ধু এভিনিউ",2.6],["কাকরাইল",4.0],["মালিবাগ",4.7],["মৌচাক",5.1],["রামপুরা",7.9],["কুড়িল বিশ্বরোড",14.0],["এয়ারপোর্ট",18.6],["আব্দুল্লাহপুর",22.1],["ধউর",27.7],["জিরাবো",33.0],["ফ্যান্টাসি কিংডম",37.3],["বাইপাইল",39.8]]],["a-439","এ-৪৩৯",[["খিলগাঁও খিদমা হাসপাতাল",0.0],["খিলগাঁও রেলগেট",2.5],["বাসাবো",4.0],["মুগদা",4.5],["কমলাপুর",5.5],["মতিঝিল",6.5],["গুলিস্তান",7.8],["শাহবাগ",10.4],["সায়েন্সল্যাব",11.9],["জিগাতলা",13.1],["ধানমন্ডি-১৫",13.7],["মোহাম্মদপুর",15.7],["বছিলা",17.2],["ঘাটারচর",20.0]]],["a-441","এ-৪৪১",[["নন্দন পার্ক",0.0],["জিরানী",4.5],["নবীনগর",14.1],["সাভার",22.5],["গাবতলী",36.9],["নিউমার্কেট",44.5],["আজিমপুর",45.3],["বকশীবাজার",46.7],["চানখারপুল",47.4],["সাইনবোর্ড",56.7],["নারায়ণগঞ্জ (চাষাঢ়া)",65.4]]],["a-453","এ-৪৫৩",[["নবীনগর",0.0],["সাভার",8.2],["হেমায়েতপুর",14.8],["গাবতলী",22.3],["আসাদগেট",27.3],["ফার্মগেট",28.8],["শাহবাগ",31.3],["ফুলবাড়িয়া",33.7],["বাবুবাজার ব্রিজ",35.7],["বেজগাঁও চৌরাস্তা",61.6],["মাওয়া ফেরিঘাট",72.5]]],["a-458","এ-৪৫৮",[["মিরপুর-১২",0.0],["মিরপুর-১১",1.1],["মিরপুর-১০",2.5],["কাজীপাড়া",3.7],["শেওড়াপাড়া",4.5],["বিজয় সরণী",8.0],["ফার্মগেট",8.7],["শাহবাগ",10.8],["প্রেসক্লাব",12.8],["গুলিস্তান",13.6],["মতিঝিল",15.3]]],["a-459","এ-৪৫৯",[["মানিকদি (ইসিবি মোড়)",0.0],["কালশী",1.1],["মিরপুর-১১",3.1],["মিরপুর-১০",4.2],["কাজীপাড়া",5.3],["শেওড়াপাড়া",6.2],["আগারগাঁও",7.8],["শিশুমেলা",9.3],["কলেজগেট",9.8],["শুক্রাবাদ",11.9],["নিউমার্কেট",14.1],["আজিমপুর",15.3]]]];
+let BUS=store.get("varabhai-bus",null)||BUS_BUILTIN.map(x=>({id:x[0],code:x[1],name_bn:x[2][0][0]+" – "+x[2][x[2].length-1][0],rate_per_km:2.7,min_fare:10,bus_stops:x[2].map(s=>({name:s[0],km:s[1]}))})),BUS_STOPS=[];
+const BUS_QUICK=[["সাভার","ফার্মগেট"],["নবীনগর","গাবতলী"],["বাইপাইল","আব্দুল্লাহপুর"],["আশুলিয়া","এয়ারপোর্ট"]];
+const STOP_ALIAS={"savar-bus-stand":"সাভার"};
+const busFare=(r,a,b)=>{const d=Math.abs(Math.round(a.km*100)-Math.round(b.km*100)),rate=Math.round((r.rate_per_km||2.7)*100);return {km:d/100,fare:Math.max(r.min_fare||10,Math.floor((d*rate+5000)/10000))};};
+const kmTxt=k=>num((Math.round(k*10)/10).toString())+T(" km"," কিমি");
+function indexBus(){const m=new Map();(BUS||[]).forEach(r=>r.bus_stops.forEach(s=>m.set(s.name,(m.get(s.name)||0)+1)));BUS_STOPS=[...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"bn"));}
+indexBus();
+async function loadBus(){
+  try{
+    const r=await rest("/rest/v1/bus_routes?select=id,code,name_bn,rate_per_km,min_fare,bus_stops(seq,name_bn,km)&active=eq.true&order=id");
+    if(r&&r.length){BUS=r.map(x=>({id:x.id,code:x.code,name_bn:x.name_bn,rate_per_km:+x.rate_per_km,min_fare:+x.min_fare,bus_stops:x.bus_stops.sort((a,b)=>a.seq-b.seq).map(s=>({name:s.name_bn,km:+s.km}))}));store.set("varabhai-bus",BUS);indexBus();}
+  }catch(e){}
+}
+function reachable(name){const set=new Set();(BUS||[]).forEach(r=>{if(r.bus_stops.some(s=>s.name===name))r.bus_stops.forEach(s=>{if(s.name!==name)set.add(s.name);});});return set;}
+function placeToStop(id){const p=place(id);if(!p)return "";const n=STOP_ALIAS[id]||p.name_bn;return BUS_STOPS.some(x=>x[0]===n)?n:"";}
+function stopToPlace(n){if(!n)return "";const p=DATA.places.find(p=>p.name_bn===n||STOP_ALIAS[p.id]===n);return p?p.id:"";}
+function renderChips(){
+  $("chips").innerHTML=isBus()?BUS_QUICK.map((q,i)=>'<button type="button" data-q="'+i+'">'+esc(q[0])+' → '+esc(q[1])+'</button>').join(""):DATA.fares.slice(0,4).map((f,i)=>'<button type="button" data-i="'+i+'">'+esc(pname(f.to_place))+' '+money(f.amount)+'</button>').join("");
+}
+function busTrips(a,b){
+  const hits=[];
+  (BUS||[]).forEach(r=>{const i=r.bus_stops.findIndex(s=>s.name===a),j=r.bus_stops.findIndex(s=>s.name===b);if(i<0||j<0)return;hits.push(Object.assign({r,stops:Math.abs(j-i)-1},busFare(r,r.bus_stops[i],r.bus_stops[j])));});
+  return hits.sort((x,y)=>x.fare-y.fare||x.km-y.km||x.r.id.localeCompare(y.r.id));
+}
+function calcBus(){
+  if(!BUS){setStatus("The bus list is still loading. Try again in a moment.","বাসের তালিকা লোড হচ্ছে, একটু পরে আবার চাপুন।");loadBus();return;}
+  if(!state.bfrom||!state.bto){setStatus("Choose both bus stops.","দুটি বাস স্টপই বেছে নিন।");return;}
+  if(state.bfrom===state.bto){setStatus("Pick two different stops.","দুটি আলাদা স্টপ বেছে নিন।");return;}
+  setStatus("");
+  state.trip={bus:true,from:state.bfrom,to:state.bto,hits:busTrips(state.bfrom,state.bto)};
+  const r=$("result");r.hidden=false;r.classList.remove("show");void r.offsetWidth;r.classList.add("show");
+  $("bd").open=true;
+  $("gmDir").href="https://www.google.com/maps/dir/?api=1&travelmode=transit&origin="+encodeURIComponent(state.bfrom+", ঢাকা")+"&destination="+encodeURIComponent(state.bto+", ঢাকা");
+  renderResult();
+}
+function renderBusResult(t){
+  $("plRoute").textContent=t.from+" – "+t.to;$("plVeh").textContent=vname("bus");$("crowd").textContent="";
+  let share=t.from+" → "+t.to;
+  if(!t.hits.length){
+    $("plLabel").textContent=T("No direct bus on the BRTA chart","বিআরটিএ চার্টে সরাসরি বাস নেই");
+    $("plAmt").textContent="—";$("plPP").innerHTML="";$("mKm").textContent="—";$("mMin").textContent="—";
+    $("bdBody").innerHTML='<p class="note" style="padding-bottom:10px">'+esc(T("No single route stops at both. You may need to change buses on the way.","একটা রুটই দুই স্টপে থামে না। পথে বাস বদলাতে হতে পারে।"))+'</p>';
+    $("estNote").textContent="";
+  }else{
+    const h=t.hits[0],lo=h.fare,hi=t.hits[t.hits.length-1].fare;
+    $("plLabel").innerHTML=esc(lo===hi?T("Bus fare per person","জনপ্রতি বাস ভাড়া"):T("Lowest bus fare per person","জনপ্রতি সর্বনিম্ন বাস ভাড়া"))+'<span class="badge">BRTA</span>';
+    $("plAmt").textContent=money(lo);
+    $("plPP").innerHTML=state.people>1?'<b>'+money(lo*state.people)+'</b>'+esc(T("total for ","মোট, ")+num(state.people)+T(" people"," জন")):"";
+    $("mKm").textContent=kmTxt(h.km);$("mMin").textContent=num(Math.max(5,Math.round(h.km/15*60)))+T(" min"," মিনিট");
+    $("bdBody").innerHTML=t.hits.map(x=>'<div class="bdr bus-r'+(x.fare===lo?' best':'')+'"><div><span class="code">'+esc(isBn()?x.r.code:x.r.code.replace("এ-","A-").replace(/[০-৯]/g,d=>BND.indexOf(d)))+'</span>'+esc(x.r.name_bn)+'<small>'+esc(kmTxt(x.km)+(x.stops>0?" · "+T(x.stops+" stops between",num(x.stops)+"টি স্টপ মাঝে"):""))+'</small></div><b>'+money(x.fare)+'</b></div>').join("");
+    $("estNote").textContent=T("Government fare from the BRTA Dhaka metro bus chart (updated 23 September 2026): ৳2.70 per km, ৳10 minimum. If the conductor asks for more, you can report it.","বিআরটিএ-র ঢাকা মেট্রো বাস ভাড়ার চার্ট (হালনাগাদ ২৩ সেপ্টেম্বর ২০২৬) অনুযায়ী সরকারি ভাড়া: প্রতি কিমি ৳২.৭০, সর্বনিম্ন ৳১০। কন্ডাক্টর বেশি চাইলে রিপোর্ট করতে পারেন।");
+    share=T("Bus ","বাস ")+share+": "+money(lo)+T(" per person (BRTA)"," জনপ্রতি (বিআরটিএ)");
+  }
+  $("shareWa").href="https://wa.me/?text="+encodeURIComponent(share+"\n— "+T("VaraBhai","ভাড়া ভাই")+" "+location.href.split("#")[0]);
+}
+/* ---------- fare ticker ---------- */
+function renderTicker(){
+  const sh=id=>id==="diu-campus"?T("DIU Campus","ডিআইইউ ক্যাম্পাস"):pname(id);
+  const items=DATA.fares.map(f=>'<span class="tk-item">'+esc(sh(f.from_place))+' <svg viewBox="0 0 30 10"><circle cx="4" cy="5" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 5h12" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><rect x="23" y="2" width="6" height="6" rx="1.5" fill="currentColor"/></svg> '+esc(pname(f.to_place))+' <b>'+money(f.amount)+'</b></span>').join("");
+  const rep=Math.max(2,Math.ceil(8/Math.max(1,DATA.fares.length)));
+  $("ticker").innerHTML=items.repeat(rep*2);
+}
+/* ---------- hero route animation ---------- */
+let heroIdx=0,heroT=0;
+function heroShow(){
+  const list=DATA.fares;if(!list.length)return;
+  const f=list[heroIdx%list.length];heroIdx++;
+  const short=id=>id==="diu-campus"?T("Campus","ক্যাম্পাস"):pname(id);
+  $("raFrom").textContent=short(f.from_place);$("raTo").textContent=short(f.to_place);$("raFare").textContent=money(f.amount);
+  const tag=$("raTag");tag.classList.remove("flip");void tag.offsetWidth;tag.classList.add("flip");
+}
+function heroFares(){clearInterval(heroT);heroIdx=0;heroShow();if(!matchMedia("(prefers-reduced-motion: reduce)").matches)heroT=setInterval(heroShow,3500);}
+(function(){const l=$("raLine"),n=Math.ceil(l.getTotalLength());l.style.setProperty("--len",n);
+  const st=$("stage");
+  const pairs=[["pA","oA"],["pB","oB"]].map(a=>[$(a[0]),$(a[1])]);
+  let vis=true,raf=0;
+  function place(){const r=st.getBoundingClientRect();pairs.forEach(([p,o])=>{const q=p.getBoundingClientRect();o.style.left=(q.left-r.left)+"px";o.style.top=(q.top-r.top)+"px";});if(vis)raf=requestAnimationFrame(place);}
+  if("IntersectionObserver" in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;cancelAnimationFrame(raf);if(vis)place();}).observe(st);else place();
+  place();
+  const fit=()=>st.style.setProperty("--s",Math.min(1,st.clientWidth/600).toFixed(3));fit();if("ResizeObserver" in window)new ResizeObserver(fit).observe(st);
+  if(matchMedia("(pointer:fine)").matches&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const hero=$("fare");hero.addEventListener("pointermove",e=>{const r=st.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/r.width,y=(e.clientY-(r.top+r.height/2))/r.height;st.style.setProperty("--ry",(x*8).toFixed(2)+"deg");st.style.setProperty("--rx",(-y*6).toFixed(2)+"deg");});
+    hero.addEventListener("pointerleave",()=>{st.style.setProperty("--ry","0deg");st.style.setProperty("--rx","0deg");});
+  }})();
+
+/* ---------- header, reveal, active nav ---------- */
+addEventListener("scroll",()=>$("top").classList.toggle("scrolled",scrollY>8),{passive:true});
+if("IntersectionObserver" in window){
+  const rv=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");rv.unobserve(en.target);}}),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>rv.observe(el));
+  const links=[...document.querySelectorAll("#nav a,#tabbar a[href^='#']")];
+  const sec=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id));}),{rootMargin:"-45% 0px -50% 0px"});
+  ["fare","fixed","vehicles","report","safety","faq"].forEach(id=>sec.observe($(id)));
+}else document.querySelectorAll(".reveal").forEach(el=>el.classList.add("in"));
+
 /* ---------- events ---------- */
 $("lBn").onclick=()=>setLang("bn");$("lEn").onclick=()=>setLang("en");
-$("swapBtn").onclick=()=>{[state.from,state.to]=[state.to,state.from];renderPicks();resetResult();};
-$("vpick").addEventListener("click",e=>{const b=e.target.closest(".vp");if(!b)return;state.veh=b.dataset.v;renderVehPick();if(state.trip){state.trip.crowd=null;renderResult();loadCrowd(state.trip);}});
+$("swapBtn").onclick=()=>{if(isBus())[state.bfrom,state.bto]=[state.bto,state.bfrom];else [state.from,state.to]=[state.to,state.from];renderPicks();resetResult();};
+$("vpick").addEventListener("click",e=>{
+  const b=e.target.closest(".vp");if(!b)return;const was=isBus();state.veh=b.dataset.v;renderVehPick();
+  if(isBus()!==was){
+    if(isBus()){state.bfrom=placeToStop(state.from)||state.bfrom;state.bto=placeToStop(state.to)||state.bto;}
+    else{const f=stopToPlace(state.bfrom),t=stopToPlace(state.bto);if(f)state.from=f;if(t)state.to=t;}
+    renderPicks();renderChips();resetResult();
+  }else if(state.trip){state.trip.crowd=null;renderResult();loadCrowd(state.trip);}
+});
 $("pMinus").onclick=()=>{state.people=Math.max(1,state.people-1);$("pplOut").textContent=num(state.people);renderResult();};
 $("pPlus").onclick=()=>{state.people=Math.min(6,state.people+1);$("pplOut").textContent=num(state.people);renderResult();};
 $("lug").onchange=renderResult;
 $("goBtn").onclick=calculate;
 $("paidBtn").onclick=sharePaid;
-$("fixedGrid").addEventListener("click",e=>{const b=e.target.closest(".fx");if(!b)return;const f=DATA.fares[+b.dataset.i];state.from=f.from_place;state.to=f.to_place;if(f.vehicle_id)state.veh=f.vehicle_id;renderPicks();renderVehPick();location.hash="fare";setTimeout(calculate,300);});
-$("repJump").onclick=()=>{if(state.trip){$("rFrom").value=state.trip.from;$("rTo").value=state.trip.to;}$("rVeh").value=state.veh;setKind("overcharge");setTimeout(()=>{try{$("rAmt").focus({preventScroll:true});}catch(e){}},500);};
+function loadFixed(e){
+  const q=e.target.closest("button[data-q]");if(q){const r=BUS_QUICK[+q.dataset.q];state.bfrom=r[0];state.bto=r[1];renderPicks();calculate();return;}
+  const b=e.target.closest("button[data-i]");if(!b)return;const f=DATA.fares[+b.dataset.i];state.from=f.from_place;state.to=f.to_place;state.veh=f.vehicle_id||(isBus()?DATA.vehicles.find(v=>v.id!=="bus").id:state.veh);renderPicks();renderVehPick();if(e.currentTarget.id==="fixedGrid"){location.hash="fare";setTimeout(calculate,350);}else calculate();}
+$("fixedGrid").addEventListener("click",loadFixed);$("chips").addEventListener("click",loadFixed);
+$("repJump").onclick=()=>{const t=state.trip;if(t){$("rFrom").value=t.bus?stopToPlace(t.from):t.from;$("rTo").value=t.bus?stopToPlace(t.to):t.to;}$("rVeh").value=state.veh;setKind("overcharge");setTimeout(()=>{try{$("rAmt").focus({preventScroll:true});}catch(e){}},500);};
 $("kinds").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setKind(b.dataset.k);});
 $("camBtn").onclick=()=>$("camIn").click();$("galBtn").onclick=()=>$("galIn").click();
 $("camIn").onchange=e=>pickPhoto(e.target);$("galIn").onchange=e=>pickPhoto(e.target);
@@ -827,7 +1033,7 @@ $("lookBtn").onclick=lookUp;$("lookIn").addEventListener("keydown",e=>{if(e.key=
 $("yr").textContent=new Date().getFullYear();
 setWhenNow();setKind("overcharge");
 setLang(document.documentElement.dataset.lang);
-loadData();refreshMine();
+loadData();loadBus();refreshMine();
 setInterval(tickClock,60000);
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
