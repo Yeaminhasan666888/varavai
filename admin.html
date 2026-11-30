@@ -97,6 +97,7 @@ code{background:var(--mist);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
       <button role="tab" data-t="fares" aria-selected="false">নির্ধারিত ভাড়া</button>
       <button role="tab" data-t="places" aria-selected="false">জায়গা</button>
       <button role="tab" data-t="vehicles" aria-selected="false">যানবাহন ও রেট</button>
+      <button role="tab" data-t="bus" aria-selected="false">বাস রুট (BRTA)</button>
       <button role="tab" data-t="paid" aria-selected="false">যাত্রীদের দেওয়া ভাড়া</button>
     </div>
     <div class="msg" id="aMsg"></div>
@@ -123,6 +124,15 @@ code{background:var(--mist);padding:2px 6px;border-radius:6px;overflow-wrap:anyw
 
     <div data-p="vehicles" hidden>
       <div class="scroll"><table><thead><tr><th>আইডি</th><th>বাংলা</th><th>ইংরেজি</th><th>শুরুর ভাড়া ৳</th><th>প্রতি কিমি ৳</th><th>গতি কিমি/ঘণ্টা</th><th>চালু</th><th></th></tr></thead><tbody id="vehRows"></tbody></table></div>
+    </div>
+
+    <div data-p="bus" hidden>
+      <p class="hint" style="margin-bottom:10px">ভাড়া = দূরত্ব × প্রতি কিমি রেট, সর্বনিম্ন ভাড়ার নিচে নয়। প্রতিটা স্টপের “কিমি” হলো রুটের প্রথম স্টপ থেকে দূরত্ব, চার্টে যেমন লেখা। বিআরটিএ নতুন চার্ট দিলে এখানে বদলান।</p>
+      <div class="bar">
+        <select id="busSel" style="flex:1 1 260px"></select>
+        <button class="btn o sm" id="busNew">নতুন রুট</button>
+      </div>
+      <div id="busEd"></div>
     </div>
 
     <div data-p="paid" hidden>
@@ -177,7 +187,7 @@ document.querySelector(".tabs").addEventListener("click",e=>{
   document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
   document.querySelectorAll("[data-p]").forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);
   msg("aMsg");
-  ({reports:loadReports,fares:loadFares,places:renderPlaces,vehicles:renderVehicles,paid:loadPaid})[b.dataset.t]();
+  ({reports:loadReports,fares:loadFares,places:renderPlaces,vehicles:renderVehicles,bus:loadBus,paid:loadPaid})[b.dataset.t]();
 });
 async function loadRef(){
   const [p,v]=await Promise.all([sb.from("places").select("*").order("sort"),sb.from("vehicles").select("*").order("sort")]);
@@ -277,6 +287,47 @@ $("vehRows").addEventListener("click",async e=>{
   const {error}=await sb.from("vehicles").update(rec).eq("id",tr.dataset.id);
   if(error)return msg("aMsg","err",error.message);
   msg("aMsg","ok","রেট সংরক্ষিত হয়েছে।");await loadRef();renderVehicles();
+});
+
+/* ---------- bus routes ---------- */
+let buses=[],busCur=null;
+async function loadBus(keep){
+  const {data,error}=await sb.from("bus_routes").select("*").order("id");
+  if(error)return msg("aMsg","err",error.message);
+  buses=data;
+  $("busSel").innerHTML=buses.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.code+"  "+r.name_bn+(r.active?"":" (বন্ধ)"))+'</option>').join("");
+  const id=keep||busCur||(buses[0]&&buses[0].id);if(id){$("busSel").value=id;openBus(id);}
+}
+async function openBus(id){
+  busCur=id;const r=buses.find(x=>x.id===id)||{id:"",code:"",rate_per_km:2.7,min_fare:10,active:true,source:"",page:null};
+  let stops=[];
+  if(id){const {data,error}=await sb.from("bus_stops").select("*").eq("route_id",id).order("seq");if(error)return msg("aMsg","err",error.message);stops=data;}
+  const sr=s=>'<tr><td><input class="sN" value="'+esc(s.name_bn||"")+'"></td><td class="num"><input class="sK" type="number" min="0" step="0.1" value="'+esc(s.km==null?"":s.km)+'"></td><td><button class="btn r sm" data-a="rm">সরান</button></td></tr>';
+  $("busEd").innerHTML='<div class="scroll" style="margin-bottom:12px"><table><thead><tr><th>আইডি</th><th>কোড</th><th>প্রতি কিমি ৳</th><th>সর্বনিম্ন ৳</th><th>চালু</th></tr></thead><tbody><tr><td><input id="bI" value="'+esc(r.id)+'"'+(id?' disabled':' placeholder="a-500"')+' style="width:110px"></td><td><input id="bC" value="'+esc(r.code)+'" placeholder="এ-৫০০" style="width:110px"></td><td class="num"><input id="bR" type="number" step="0.01" min="0" value="'+esc(r.rate_per_km)+'"></td><td class="num"><input id="bM" type="number" min="0" value="'+esc(r.min_fare)+'"></td><td><input id="bA" type="checkbox" style="width:22px;min-height:22px"'+(r.active?' checked':'')+'></td></tr></tbody></table></div>'+
+    '<div class="scroll"><table><thead><tr><th>স্টপ (ক্রমানুসারে)</th><th>কিমি</th><th></th></tr></thead><tbody id="stopRows">'+stops.map(sr).join("")+(stops.length?"":sr({km:0}))+'</tbody></table></div>'+
+    '<div class="bar" style="margin-top:12px"><button class="btn o sm" data-a="add">স্টপ যোগ করুন</button><button class="btn g sm" data-a="save">রুট সংরক্ষণ</button>'+(id?'<button class="btn r sm" data-a="del" style="margin-left:auto">রুট মুছুন</button>':'')+'</div>';
+  $("busEd").dataset.row=sr({});
+}
+$("busSel").addEventListener("change",e=>openBus(e.target.value));
+$("busNew").addEventListener("click",()=>{busCur=null;openBus("");});
+$("busEd").addEventListener("click",async e=>{
+  const b=e.target.closest("button");if(!b)return;const a=b.dataset.a;
+  if(a==="rm")return b.closest("tr").remove();
+  if(a==="add")return $("stopRows").insertAdjacentHTML("beforeend",$("busEd").dataset.row);
+  if(a==="del"){if(!confirm("এই রুট আর এর সব স্টপ মুছে যাবে। নিশ্চিত?"))return;const {error}=await sb.from("bus_routes").delete().eq("id",busCur);if(error)return msg("aMsg","err",error.message);busCur=null;msg("aMsg","ok","রুট মুছে ফেলা হয়েছে।");return loadBus();}
+  if(a!=="save")return;
+  const id=($("bI").value||"").trim().toLowerCase(),code=$("bC").value.trim();
+  if(!/^[a-z0-9-]{2,40}$/.test(id))return msg("aMsg","err","আইডিতে শুধু ছোট ইংরেজি অক্ষর, সংখ্যা আর হাইফেন দিন (যেমন a-500)।");
+  if(!code)return msg("aMsg","err","রুটের কোড দিন।");
+  const stops=[...$("stopRows").querySelectorAll("tr")].map((tr,i)=>({route_id:id,seq:i,name_bn:tr.querySelector(".sN").value.trim(),km:+tr.querySelector(".sK").value})).filter(s=>s.name_bn);
+  if(stops.length<2)return msg("aMsg","err","কমপক্ষে দুইটা স্টপ দিন।");
+  for(let i=1;i<stops.length;i++)if(!(stops[i].km>stops[i-1].km))return msg("aMsg","err","“"+stops[i].name_bn+"”-এর কিমি আগের স্টপের চেয়ে বেশি হতে হবে।");
+  stops.forEach((s,i)=>s.seq=i);
+  const rec={id,code,name_bn:stops[0].name_bn+" – "+stops[stops.length-1].name_bn,total_km:stops[stops.length-1].km,rate_per_km:+$("bR").value||2.7,min_fare:Math.round(+$("bM").value)||10,active:$("bA").checked,updated_at:new Date().toISOString()};
+  let r=await sb.from("bus_routes").upsert(rec);if(r.error)return msg("aMsg","err",r.error.message);
+  r=await sb.from("bus_stops").delete().eq("route_id",id);if(r.error)return msg("aMsg","err",r.error.message);
+  r=await sb.from("bus_stops").insert(stops);if(r.error)return msg("aMsg","err",r.error.message);
+  msg("aMsg","ok","রুট সংরক্ষিত হয়েছে। সাইটে সাথে সাথে দেখাবে।");loadBus(id);
 });
 
 /* ---------- paid fares ---------- */
